@@ -46,50 +46,25 @@ Each hardware platform has its own documentation covering:
 
 ## Repository Structure
 
+Each platform has a top-level folder, with one folder per board. Minor revisions are covered inside the board's folder.
+
 ```text
 EmbeddedHub/
-│
 ├── README.md
 ├── LICENSE
-├── CONTRIBUTING.md
-│
-├── boards/
-│   ├── nvidia/
-│   │   └── jetson-nano/
-│   │       ├── README.md
-│   │       ├── specifications.md
-│   │       ├── setup.md
-│   │       ├── pinout.md
-│   │       └── resources.md
-│   │
-│   ├── raspberry-pi/
-│   │   ├── README.md
-│   │   ├── specifications.md
-│   │   ├── setup.md
-│   │   └── resources.md
-│   │
-│   ├── esp/
-│   └── arduino/
-│
-├── projects/
-│   ├── jetson-nano/
-│   ├── raspberry-pi/
-│   └── esp32/
-│
-├── resources/
-│   ├── datasheets/
-│   ├── documentation/
-│   ├── tutorials/
-│   └── development-tools.md
-│
-├── comparisons/
-│   ├── sbc-comparison.md
-│   └── microcontroller-comparison.md
-│
-└── templates/
-    ├── board-template.md
-    └── project-template.md
+└── jetson/
+    └── nano-4gb/
+        ├── README.md
+        ├── specifications.md
+        ├── pinout.md
+        ├── setup.md
+        ├── resources.md
+        └── projects/
 ```
+
+Boards: [Jetson Nano 4 GB](jetson/nano-4gb/README.md). Other platforms will get folders such as `raspberry-pi/`, `arduino/` and `esp32/` when they have content.
+
+---
 
 ## Board Documentation
 
