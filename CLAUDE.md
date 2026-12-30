@@ -1,14 +1,16 @@
 # EmbeddedHub
 
-A reference repository for embedded boards. Markdown only.
+A repository for learning embedded boards, and through them protocols and apps.
 
 ## Layout
 
-- One top-level folder per platform, one folder per board: `jetson/nano-4gb/`. No number prefixes.
+- `boards/<platform>/<board>/`: one folder per board. No number prefixes.
+- `protocols/<name>.md`: protocols that at least two documented boards have.
+- `apps/<name>/`: apps that run on at least two documented boards, with one code folder per platform.
+- A protocol only one board has goes in that board's `protocols/`; a single-board app or note goes in its `projects/`.
+- When a second board gains a board-specific protocol or app, move it to the top level and update links.
 - Cover minor revisions inside the board's folder. Split only when the hardware needs its own setup.
-- Each board has `README.md`, `specifications.md`, `pinout.md`, `setup.md`, `resources.md` and `projects/`.
-- Notes about one particular physical board go in `projects/`, not the reference pages.
-- Create a platform or board folder only when there is content for it.
+- Start from `templates/`. Create a folder only when there is content for it.
 
 ## Content
 
