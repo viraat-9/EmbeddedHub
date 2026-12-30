@@ -23,3 +23,9 @@ Details were taken from Raspberry Pi's documentation in December 2026 and have n
 | [Wi-Fi](../../../protocols/wifi.md) | onboard 802.11ac |
 | [Bluetooth](../../../protocols/bluetooth.md) | onboard 5.0 |
 | [Ethernet](../../../protocols/ethernet.md) | Gigabit port |
+
+## Apps
+
+| App | What it shows |
+|---|---|
+| [Blink](../../../apps/blink/README.md) | GPIO output |

@@ -33,3 +33,17 @@ TX to RX, RX to TX, and ground.
 - Connecting TX to TX
 - Mismatched baud rate
 - Mixing 5 V and 3.3 V without level shifting
+
+## Example: echo (Arduino)
+
+Open the serial monitor at 115200 baud. Whatever you type comes back.
+
+```cpp
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  if (Serial.available()) Serial.write(Serial.read());
+}
+```

@@ -22,6 +22,10 @@ A single-board computer with a quad-core Arm Cortex-A72. Predecessor of the [Ras
 | [Bluetooth](../../../protocols/bluetooth.md) | onboard 5.0 |
 | [Ethernet](../../../protocols/ethernet.md) | Gigabit port |
 
+## Apps
 
+| App | What it shows |
+|---|---|
+| [Blink](../../../apps/blink/README.md) | GPIO output |
 
 Sources checked: December 2026. Tested on hardware: no.

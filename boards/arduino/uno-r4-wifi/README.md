@@ -22,6 +22,10 @@ A 32-bit, 5 V board in the UNO shape, with Wi-Fi, Bluetooth and a 12×8 LED matr
 | [Wi-Fi](../../../protocols/wifi.md) | ESP32-S3 module, 2.4 GHz |
 | [Bluetooth](../../../protocols/bluetooth.md) | ESP32-S3 module, Bluetooth 5 |
 
+## Apps
 
+| App | What it shows |
+|---|---|
+| [Blink](../../../apps/blink/README.md) | GPIO output |
 
 Sources checked: December 2026. Tested on hardware: no.

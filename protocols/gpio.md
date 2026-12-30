@@ -33,3 +33,20 @@ One signal plus a shared ground, at the board's logic voltage.
 - Connecting 5 V to a 3.3 V input
 - Driving a motor or relay straight from a pin
 - Forgetting the LED resistor
+
+## Example: button controls LED (Arduino)
+
+```cpp
+const int BUTTON = 2;   // button between pin and GND
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, digitalRead(BUTTON) == LOW);
+}
+```
+
+See also the [blink app](../apps/blink/README.md).

@@ -19,6 +19,10 @@ A small, breadboard-friendly 5 V board with the ATmega328.
 | [SPI](../../../protocols/spi.md) | D10–D13 |
 | [PWM](../../../protocols/pwm.md) | D3, D5, D6, D9, D10, D11 |
 
+## Apps
 
+| App | What it shows |
+|---|---|
+| [Blink](../../../apps/blink/README.md) | GPIO output |
 
 Sources checked: December 2026. Tested on hardware: no.

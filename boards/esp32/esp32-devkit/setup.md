@@ -10,7 +10,18 @@ Follow the [ESP-IDF get started guide](https://docs.espressif.com/projects/esp-i
 
 ## 3. First run
 
-Build and flash the `hello_world` example, then open the serial monitor.
+In a terminal with the ESP-IDF environment activated:
+
+```bash
+mkdir -p ~/esp && cd ~/esp
+cp -r $IDF_PATH/examples/get-started/hello_world .
+cd hello_world
+idf.py set-target esp32
+idf.py build
+idf.py -p PORT flash monitor
+```
+
+Replace `PORT` with the serial port (`/dev/cu.*` on macOS, `/dev/tty*` on Linux). Exit the monitor with `Ctrl+]`.
 
 ## 4. Troubleshooting
 

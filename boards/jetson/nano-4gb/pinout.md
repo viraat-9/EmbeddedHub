@@ -13,7 +13,7 @@ The layout matches the Raspberry Pi-style header, but GPIO numbering, pin muxing
 | 5 | I²C SCL | 6 | GND |
 | 7 | GPIO | 8 | UART TX |
 | 9 | GND | 10 | UART RX |
-| 11 | GPIO | 12 | GPIO / PWM-capable |
+| 11 | GPIO | 12 | GPIO |
 | 13 | GPIO | 14 | GND |
 | 15 | GPIO | 16 | GPIO |
 | 17 | 3.3 V | 18 | GPIO |
@@ -29,6 +29,7 @@ The layout matches the Raspberry Pi-style header, but GPIO numbering, pin muxing
 | 37 | GPIO | 38 | I²S / audio |
 | 39 | GND | 40 | I²S / audio |
 
+- Hardware PWM is on pins 32 and 33, according to NVIDIA's Jetson.GPIO library.
 - Signal logic is **3.3 V**. Do not apply 5 V to GPIO inputs.
 - The 5 V and 3.3 V pins are power rails, not GPIOs.
 - These are typical roles. Actual functions depend on pin-mux configuration and software release.

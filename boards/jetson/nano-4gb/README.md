@@ -27,6 +27,12 @@ Check the revision printed on your board before wiring. The J40 pin mapping does
 | [UART](../../../protocols/uart.md) | pins 8, 10; console header J44 (A02) |
 | [I2C](../../../protocols/i2c.md) | pins 3/5 and 27/28 |
 | [SPI](../../../protocols/spi.md) | pins 19, 21, 23, 24, 26 |
-| [PWM](../../../protocols/pwm.md) | pins 12, 32, 33 |
+| [PWM](../../../protocols/pwm.md) | pins 32, 33 |
 | [Wi-Fi](../../../protocols/wifi.md) | add-on M.2 card or USB adapter |
 | [Ethernet](../../../protocols/ethernet.md) | Gigabit port (J43) |
+
+## Apps
+
+| App | What it shows |
+|---|---|
+| [Blink](../../../apps/blink/README.md) | GPIO output |

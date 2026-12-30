@@ -43,7 +43,7 @@ EmbeddedHub/
 │   ├── arduino/
 │   └── esp32/
 ├── protocols/     # shared by two or more boards
-├── apps/          # shared apps (none yet)
+├── apps/          # apps shared by two or more boards
 └── templates/     # starting point for new boards, protocols and apps
 ```
 

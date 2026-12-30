@@ -2,9 +2,11 @@
 
 | Area | Details |
 |---|---|
-| Memory | 8 GB (Orin Nano 8GB module) |
-| AI performance | Up to 67 TOPS (series figure) |
-| CPU and GPU | Not listed in the pages checked; see the module datasheet |
+| CPU | 6-core Arm Cortex-A78AE, up to 1.7 GHz |
+| GPU | NVIDIA Ampere, 1024 CUDA cores, 32 Tensor cores |
+| Memory | 8 GB 128-bit LPDDR5, 102 GB/s |
+| AI performance | 67 TOPS (sparse INT8) |
+| Power modes | 7 W, 15 W, 25 W |
 | Storage | microSD on the module; two M.2 Key-M slots for NVMe (PCIe 3.0 x4 and x2) |
 | USB | 4 × USB 3.2 Type-A (10 Gbps), USB-C (data only) |
 | Video | DisplayPort only, no HDMI |

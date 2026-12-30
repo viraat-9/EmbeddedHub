@@ -31,3 +31,18 @@ No wiring beyond an antenna or adapter.
 - Using a 5 GHz network with a 2.4 GHz-only board
 - Weak power supply during transmission
 - Committing Wi-Fi passwords to the repository
+
+## Example: join a network (ESP32, Arduino core)
+
+```cpp
+#include <WiFi.h>
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin("your-network", "your-password");   // never commit real values
+  while (WiFi.status() != WL_CONNECTED) delay(500);
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {}
+```
