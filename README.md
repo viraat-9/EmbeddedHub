@@ -25,8 +25,8 @@ Whether exploring a new development board, comparing hardware capabilities, sett
 
 | Platform | Category | Primary Focus |
 |---|---|---|
-| [NVIDIA Jetson Nano](jetson/nano-4gb/README.md) | SBC / Edge AI | AI, Computer Vision, Robotics |
-| [Raspberry Pi 5](raspberry-pi/pi-5/README.md) | SBC | Linux, IoT, Automation |
+| [NVIDIA Jetson Nano](boards/jetson/nano-4gb/README.md) | SBC / Edge AI | AI, Computer Vision, Robotics |
+| [Raspberry Pi 5](boards/raspberry-pi/pi-5/README.md) | SBC | Linux, IoT, Automation |
 | ESP32 | Microcontroller | IoT, Wireless, Embedded Applications |
 | Arduino | Microcontroller | Prototyping, Electronics |
 | BeagleBone | SBC | Embedded Linux, Hardware Control |
@@ -69,7 +69,7 @@ EmbeddedHub/
         └── resources.md
 ```
 
-Boards: [Jetson Nano 4 GB](jetson/nano-4gb/README.md), [Raspberry Pi 5](raspberry-pi/pi-5/README.md). Other platforms will get folders such as `arduino/` and `esp32/` when they have content.
+Boards: [Jetson Nano 4 GB](boards/jetson/nano-4gb/README.md), [Raspberry Pi 5](boards/raspberry-pi/pi-5/README.md). Other platforms will get folders such as `arduino/` and `esp32/` when they have content.
 
 ---
 
