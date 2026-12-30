@@ -23,53 +23,29 @@ Whether exploring a new development board, comparing hardware capabilities, sett
 
 ## Hardware Platforms
 
-| Platform | Category | Primary Focus |
+| Platform | Category | Boards |
 |---|---|---|
-| [NVIDIA Jetson Nano](boards/jetson/nano-4gb/README.md) | SBC / Edge AI | AI, Computer Vision, Robotics |
-| [Raspberry Pi 5](boards/raspberry-pi/pi-5/README.md) | SBC | Linux, IoT, Automation |
-| ESP32 | Microcontroller | IoT, Wireless, Embedded Applications |
-| Arduino | Microcontroller | Prototyping, Electronics |
-| BeagleBone | SBC | Embedded Linux, Hardware Control |
+| NVIDIA Jetson | SBC / Edge AI | [Orin Nano](boards/jetson/orin-nano/README.md), [Nano 4 GB](boards/jetson/nano-4gb/README.md), [Nano 2GB](boards/jetson/nano-2gb/README.md) |
+| Raspberry Pi | SBC | [Pi 5](boards/raspberry-pi/pi-5/README.md), [Pi 4](boards/raspberry-pi/pi-4/README.md) |
+| Arduino | Microcontroller | [UNO R3](boards/arduino/uno-r3/README.md), [UNO R4 WiFi](boards/arduino/uno-r4-wifi/README.md), [Nano](boards/arduino/nano/README.md) |
+| ESP32 | Microcontroller | [DevKitC](boards/esp32/esp32-devkit/README.md), [S3](boards/esp32/esp32-s3/README.md), [C3](boards/esp32/esp32-c3/README.md) |
+| BeagleBone | SBC | Not yet documented |
 
-*Additional platforms will be added as the collection grows.*
-
-## Repository Contents
-
-Each hardware platform has its own documentation covering:
-
-- **Hardware Specifications** – CPU, GPU, RAM, storage, connectivity, interfaces, and power requirements.
-- **Technical Documentation** – Official datasheets, user manuals, pinout diagrams, and hardware references.
-- **Software & Development** – Supported operating systems, SDKs, toolchains, drivers, and development environments.
-- **Getting Started** – Initial setup, configuration, installation, and troubleshooting.
-- **Projects & Experiments** – Small projects, prototypes, practical implementations, and useful repositories.
-- **Resources** – Tutorials, community resources, official documentation, and useful external links.
+See [Protocols](protocols/README.md) for how the boards communicate.
 
 ## Repository Structure
 
-Each platform has a top-level folder, with one folder per board. Minor revisions are covered inside the board's folder.
-
 ```text
 EmbeddedHub/
-├── README.md
-├── LICENSE
-├── jetson/
-│   └── nano-4gb/
-│       ├── README.md
-│       ├── specifications.md
-│       ├── pinout.md
-│       ├── setup.md
-│       ├── resources.md
-│       └── projects/
-└── raspberry-pi/
-    └── pi-5/
-        ├── README.md
-        ├── specifications.md
-        ├── pinout.md
-        ├── setup.md
-        └── resources.md
+├── boards/        # one folder per board, grouped by platform
+│   ├── jetson/
+│   ├── raspberry-pi/
+│   ├── arduino/
+│   └── esp32/
+├── protocols/     # shared by two or more boards
+├── apps/          # shared apps (none yet)
+└── templates/     # starting point for new boards, protocols and apps
 ```
-
-Boards: [Jetson Nano 4 GB](boards/jetson/nano-4gb/README.md), [Raspberry Pi 5](boards/raspberry-pi/pi-5/README.md). Other platforms will get folders such as `arduino/` and `esp32/` when they have content.
 
 ---
 

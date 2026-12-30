@@ -1,0 +1,24 @@
+# Arduino Nano
+
+A small, breadboard-friendly 5 V board with the ATmega328.
+
+| Page | Contents |
+|---|---|
+| [Specifications](specifications.md) | Processor, memory, connectors, power |
+| [Pinout](pinout.md) | Headers, pins, voltage levels |
+| [Setup](setup.md) | Power, toolchain, first run |
+| [Resources](resources.md) | Official documentation |
+
+## Protocols
+
+| Protocol | Pins or connector |
+|---|---|
+| [GPIO](../../../protocols/gpio.md) | D0–D13, A0–A5 |
+| [UART](../../../protocols/uart.md) | D0 (RX), D1 (TX) |
+| [I2C](../../../protocols/i2c.md) | A4 (SDA), A5 (SCL) |
+| [SPI](../../../protocols/spi.md) | D10–D13 |
+| [PWM](../../../protocols/pwm.md) | D3, D5, D6, D9, D10, D11 |
+
+
+
+Sources checked: December 2026. Tested on hardware: no.

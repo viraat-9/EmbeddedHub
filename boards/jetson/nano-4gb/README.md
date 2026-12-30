@@ -18,3 +18,15 @@ A compact Linux computer with a GPU compute module on a carrier board, used for 
 | Button header | J40, 8-pin | J50, different arrangement |
 
 Check the revision printed on your board before wiring. The J40 pin mapping does not apply to B01.
+
+## Protocols
+
+| Protocol | Pins or connector |
+|---|---|
+| [GPIO](../../../protocols/gpio.md) | 40-pin header (J41) |
+| [UART](../../../protocols/uart.md) | pins 8, 10; console header J44 (A02) |
+| [I2C](../../../protocols/i2c.md) | pins 3/5 and 27/28 |
+| [SPI](../../../protocols/spi.md) | pins 19, 21, 23, 24, 26 |
+| [PWM](../../../protocols/pwm.md) | pins 12, 32, 33 |
+| [Wi-Fi](../../../protocols/wifi.md) | add-on M.2 card or USB adapter |
+| [Ethernet](../../../protocols/ethernet.md) | Gigabit port (J43) |

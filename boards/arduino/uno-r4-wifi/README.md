@@ -1,0 +1,27 @@
+# Arduino UNO R4 WiFi
+
+A 32-bit, 5 V board in the UNO shape, with Wi-Fi, Bluetooth and a 12×8 LED matrix.
+
+| Page | Contents |
+|---|---|
+| [Specifications](specifications.md) | Processor, memory, connectors, power |
+| [Pinout](pinout.md) | Headers, pins, voltage levels |
+| [Setup](setup.md) | Power, toolchain, first run |
+| [Resources](resources.md) | Official documentation |
+
+## Protocols
+
+| Protocol | Pins or connector |
+|---|---|
+| [GPIO](../../../protocols/gpio.md) | D0–D13, A0–A5 |
+| [UART](../../../protocols/uart.md) | D0 (RX), D1 (TX) |
+| [I2C](../../../protocols/i2c.md) | A4/A5 (`Wire`), Qwiic connector (`Wire1`, 3.3 V) |
+| [SPI](../../../protocols/spi.md) | D10–D13, ICSP header |
+| [PWM](../../../protocols/pwm.md) | D3, D5, D6, D9, D10, D11 |
+| [CAN](../../../protocols/can.md) | needs an external transceiver |
+| [Wi-Fi](../../../protocols/wifi.md) | ESP32-S3 module, 2.4 GHz |
+| [Bluetooth](../../../protocols/bluetooth.md) | ESP32-S3 module, Bluetooth 5 |
+
+
+
+Sources checked: December 2026. Tested on hardware: no.
