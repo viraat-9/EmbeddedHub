@@ -2,6 +2,8 @@
 
 A single-board computer built around a quad-core Arm Cortex-A76, with most I/O handled by Raspberry Pi's RP1 chip. It comes with 1, 2, 4, 8 or 16 GB of RAM; these pages apply to all of them, including the 16 GB board.
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Processor, memory, models, power and limits |
@@ -14,6 +16,7 @@ A single-board computer built around a quad-core Arm Cortex-A76, with most I/O h
 | [Troubleshooting](troubleshooting.md) | LED codes and common problems |
 | [Resources](resources.md) | Official links |
 | [assets/ports.svg](assets/ports.svg) | Port diagram shown below |
+| [guide.html](guide.html) | All these pages for a browser |
 
 Details were taken from Raspberry Pi's documentation in December 2026 and have not been tested on a board here.
 

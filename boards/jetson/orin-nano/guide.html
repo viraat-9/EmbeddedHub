@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Jetson Orin Nano Developer Kit</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1 id="nvidia-jetson-orin-nano-developer-kit">NVIDIA Jetson Orin Nano Developer Kit</h1>
+<p>A current-generation Jetson for edge AI: an Orin Nano module on a reference carrier board.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">Page</th><th scope="col">Contents</th></tr><tr><td><a href="#specifications">Specifications</a></td><td>Processor, memory, connectors, power</td></tr><tr><td><a href="#pinout">Pinout</a></td><td>Headers, pins, voltage levels</td></tr><tr><td><a href="#setup">Setup</a></td><td>Power, toolchain, first run</td></tr><tr><td><a href="#resources">Resources</a></td><td>Official documentation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>All these pages for a browser</td></tr></table>
+<h2 id="protocols">Protocols</h2>
+<table><tr><th scope="col">Protocol</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../../protocols/gpio/README.md">GPIO</a></td><td>40-pin header</td></tr><tr><td><a href="../../../protocols/uart/README.md">UART</a></td><td>button header pins 3 (RXD), 4 (TXD)</td></tr><tr><td><a href="../../../protocols/spi/README.md">SPI</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../../protocols/pwm/README.md">PWM</a></td><td>pins 15, 32, 33</td></tr><tr><td><a href="../../../protocols/wifi/README.md">Wi-Fi</a></td><td>included M.2 Key-E module</td></tr><tr><td><a href="../../../protocols/ethernet/README.md">Ethernet</a></td><td>Gigabit port</td></tr><tr><td><a href="../../../protocols/usb/README.md">USB</a></td><td>4 × USB 3.2 Type-A, USB-C data</td></tr><tr><td><a href="../../../protocols/pcie/README.md">PCIe</a></td><td>two M.2 Key M (Gen 3 x4 and x2), one M.2 Key E</td></tr><tr><td><a href="../../../protocols/mipi-csi/README.md">Camera (MIPI CSI-2)</a></td><td>2 × 22-pin</td></tr></table>
+<h2 id="apps">Apps</h2>
+<table><tr><th scope="col">App</th><th scope="col">What it shows</th></tr><tr><td><a href="../../../apps/blink/README.md">Blink</a></td><td>GPIO output</td></tr></table>
+<p>Sources checked: December 2026. Tested on hardware: no.</p>
+<h2 id="specifications">Specifications</h2>
+<table><tr><th scope="col">Area</th><th scope="col">Details</th></tr><tr><td>CPU</td><td>6-core Arm Cortex-A78AE, up to 1.7 GHz</td></tr><tr><td>GPU</td><td>NVIDIA Ampere, 1024 CUDA cores, 32 Tensor cores</td></tr><tr><td>Memory</td><td>8 GB 128-bit LPDDR5, 102 GB/s</td></tr><tr><td>AI performance</td><td>67 TOPS (sparse INT8)</td></tr><tr><td>Power modes</td><td>7 W, 15 W, 25 W</td></tr><tr><td>Storage</td><td>microSD on the module; two M.2 Key-M slots for NVMe (PCIe 3.0 x4 and x2)</td></tr><tr><td>USB</td><td>4 × USB 3.2 Type-A (10 Gbps), USB-C (data only)</td></tr><tr><td>Video</td><td>DisplayPort only, no HDMI</td></tr><tr><td>Camera</td><td>2 × MIPI CSI, 22-pin</td></tr><tr><td>Wireless</td><td>M.2 Key-E module</td></tr></table>
+<h3 id="power">Power</h3>
+<p>Use the included 19 V supply (5.5 × 2.5 mm jack). The kit turns on when power is connected.</p>
+<h2 id="pinout">Pinout</h2>
+<p>Disconnect power before wiring. The hardware pages checked give no voltage limits. Read the <b>Carrier Board Specification</b> in the <a href="https://developer.nvidia.com/embedded/downloads">Jetson Download Center</a> before wiring.</p>
+<h3 id="button-header-serial-console">Button header, serial console</h3>
+<table><tr><th scope="col">Pin</th><th scope="col">Connect to</th></tr><tr><td>3 (RXD)</td><td>Adapter TX</td></tr><tr><td>4 (TXD)</td><td>Adapter RX</td></tr><tr><td>7</td><td>Ground</td></tr></table>
+<h3 id="cameras">Cameras</h3>
+<p><code>CAM0</code> supports CSI x2 and <code>CAM1</code> x2 or x4. A 15-pin camera needs a 15-to-22-pin cable.</p>
+<h3 id="40-pin-header-gpio-capable-pins">40-pin header: GPIO-capable pins</h3>
+<p>From NVIDIA's <a href="https://github.com/NVIDIA/jetson-gpio/blob/master/lib/python/Jetson/GPIO/gpio_pin_data.py">Jetson.GPIO pin data</a>. Numbers are physical pins. Pins not listed (power, ground and others) are not in that table.</p>
+<table><tr><th scope="col">Pin</th><th scope="col">Signal</th><th scope="col">Pin</th><th scope="col">Signal</th></tr><tr><td>7</td><td>GPIO</td><td>24</td><td>SPI1 CS0</td></tr><tr><td>11</td><td>UART1 RTS</td><td>26</td><td>SPI1 CS1</td></tr><tr><td>12</td><td>GPIO</td><td>29</td><td>GPIO</td></tr><tr><td>13</td><td>SPI3 CLK</td><td>31</td><td>GPIO</td></tr><tr><td>15</td><td>PWM</td><td>32</td><td>PWM</td></tr><tr><td>16</td><td>SPI3 CS1</td><td>33</td><td>PWM</td></tr><tr><td>18</td><td>SPI3 CS0</td><td>35</td><td>GPIO</td></tr><tr><td>19</td><td>SPI1 MOSI</td><td>36</td><td>UART1 CTS</td></tr><tr><td>21</td><td>SPI1 MISO</td><td>37</td><td>SPI3 MOSI</td></tr><tr><td>22</td><td>SPI3 MISO</td><td>38</td><td>GPIO</td></tr><tr><td>23</td><td>SPI1 CLK</td><td>40</td><td>GPIO</td></tr></table>
+<h2 id="setup">Setup</h2>
+<h3 id="1-what-you-need">1. What you need</h3>
+<ul><li>The included 19 V supply</li><li>A microSD card (64 GB UHS-1 or larger) or an NVMe SSD</li><li>A USB drive of 16 GB or more and a computer to write it</li></ul>
+<h3 id="2-install-jetpack-721">2. Install JetPack 7.2.1</h3>
+<ol start="1"><li>Press <b>Esc</b> at boot and check the UEFI firmware version. Older than 36.0 needs the JetPack 6.x update path first.</li></ol>
+<ol start="2"><li>Write the Jetson ISO to the USB drive with a tool such as Balena Etcher. Do not write it to a microSD card.</li></ol>
+<ol start="3"><li>Boot from the USB drive. If asked to update firmware, press <b>Y</b> within 30 seconds.</li></ol>
+<ol start="4"><li>Choose the install option and the target drive. <b>The drive is erased.</b></li></ol>
+<ol start="5"><li>Reboot and finish Ubuntu setup.</li></ol>
+<h3 id="3-first-run">3. First run</h3>
+<p>Connect a DisplayPort screen, or use USB-C device mode, where the board is at <code>192.168.55.1</code>.</p>
+<h2 id="resources">Resources</h2>
+<ul><li><a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html">Quick start</a></li><li><a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html">Hardware layout</a></li><li><a href="https://developer.nvidia.com/embedded/downloads">Jetson Download Center</a></li></ul>
+</main>
+</body>
+</html>

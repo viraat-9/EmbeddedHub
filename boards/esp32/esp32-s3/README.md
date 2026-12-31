@@ -2,12 +2,15 @@
 
 A dual-core ESP32 board with native USB, Wi-Fi and Bluetooth LE.
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Processor, memory, connectors, power |
 | [Pinout](pinout.md) | Headers, pins, voltage levels |
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
+| [guide.html](guide.html) | All these pages for a browser |
 
 ## Protocols
 

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi 5</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1 id="raspberry-pi-5">Raspberry Pi 5</h1>
+<p>A single-board computer built around a quad-core Arm Cortex-A76, with most I/O handled by Raspberry Pi's RP1 chip. It comes with 1, 2, 4, 8 or 16 GB of RAM; these pages apply to all of them, including the 16 GB board.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">Page</th><th scope="col">Contents</th></tr><tr><td><a href="#specifications">Specifications</a></td><td>Processor, memory, models, power and limits</td></tr><tr><td><a href="#pinout">Pinout</a></td><td>40-pin header and board connectors</td></tr><tr><td><a href="#getting-started">Getting started</a></td><td>First boot, desktop or headless</td></tr><tr><td><a href="software/operating-systems.md">Operating systems</a></td><td>Images to download</td></tr><tr><td><a href="software/boot.md">Boot and bootloader</a></td><td>Boot sources, NVMe, recovery, clock</td></tr><tr><td><a href="hardware/accessories.md">Accessories</a></td><td>Power, cooling, storage, cameras, HATs</td></tr><tr><td><a href="hardware/carrier-boards.md">Carrier boards</a></td><td>Compute Module 5 and its boards</td></tr><tr><td><a href="#troubleshooting">Troubleshooting</a></td><td>LED codes and common problems</td></tr><tr><td><a href="#resources">Resources</a></td><td>Official links</td></tr><tr><td><a href="assets/ports.svg">assets/ports.svg</a></td><td>Port diagram shown below</td></tr><tr><td><code>guide.html</code> (this page)</td><td>All these pages for a browser</td></tr></table>
+<p>Details were taken from Raspberry Pi's documentation in December 2026 and have not been tested on a board here.</p>
+<h2 id="ports">Ports</h2>
+<p><img src="assets/ports.svg" alt="Raspberry Pi 5 seen from the top, showing where each port is"></p>
+<table><tr><th scope="col">Port</th><th scope="col">Use</th></tr><tr><td>40-pin GPIO header</td><td>Sensors and add-on boards; see <a href="#pinout">pinout</a></td></tr><tr><td>USB-C</td><td>Power in</td></tr><tr><td>2 × micro-HDMI</td><td>Monitors</td></tr><tr><td>2 × USB 3.0 (blue) and 2 × USB 2.0</td><td>Keyboards, drives and other devices</td></tr><tr><td>Ethernet</td><td>Wired network</td></tr><tr><td>microSD slot (underneath)</td><td>Operating system card</td></tr><tr><td>PoE pins</td><td>Power over Ethernet with the matching HAT</td></tr><tr><td>2 camera/display connectors</td><td>Camera or display ribbon cables</td></tr><tr><td>PCIe connector</td><td>NVMe drives and other PCIe add-ons</td></tr><tr><td>Power button and status LED</td><td>Turn on and off; show activity</td></tr><tr><td>Fan connector</td><td>Cooling fan</td></tr><tr><td>UART connector</td><td>Serial debug console</td></tr><tr><td>RTC battery connector</td><td>Keeps the clock running without power</td></tr></table>
+<p>Positions follow the <a href="https://pip.raspberrypi.com/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf">official mechanical drawing</a>. Which socket or small connector is which is based on general knowledge of the board; check it against yours.</p>
+<h2 id="protocols">Protocols</h2>
+<table><tr><th scope="col">Protocol</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../../protocols/gpio/README.md">GPIO</a></td><td>40-pin header</td></tr><tr><td><a href="../../../protocols/uart/README.md">UART</a></td><td>pins 8, 10; debug connector</td></tr><tr><td><a href="../../../protocols/i2c/README.md">I2C</a></td><td>pins 3 (SDA), 5 (SCL)</td></tr><tr><td><a href="../../../protocols/spi/README.md">SPI</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../../protocols/pwm/README.md">PWM</a></td><td>pins 32, 33</td></tr><tr><td><a href="../../../protocols/wifi/README.md">Wi-Fi</a></td><td>onboard 802.11ac</td></tr><tr><td><a href="../../../protocols/bluetooth/README.md">Bluetooth</a></td><td>onboard 5.0</td></tr><tr><td><a href="../../../protocols/ethernet/README.md">Ethernet</a></td><td>Gigabit port</td></tr><tr><td><a href="../../../protocols/usb/README.md">USB</a></td><td>2 × USB 3.0, 2 × USB 2.0</td></tr><tr><td><a href="../../../protocols/pcie/README.md">PCIe</a></td><td>flat connector, Gen 2 x1</td></tr><tr><td><a href="../../../protocols/mipi-csi/README.md">Camera (MIPI CSI-2)</a></td><td>two four-lane camera or display connectors</td></tr></table>
+<h2 id="apps">Apps</h2>
+<table><tr><th scope="col">App</th><th scope="col">What it shows</th></tr><tr><td><a href="../../../apps/blink/README.md">Blink</a></td><td>GPIO output</td></tr></table>
+<h2 id="specifications">Specifications</h2>
+<table><tr><th scope="col">Area</th><th scope="col">Details</th></tr><tr><td>Processor</td><td>Broadcom BCM2712, 2.4 GHz quad-core 64-bit Cortex-A76, cryptography extension</td></tr><tr><td>Cache</td><td>512 KB L2 per core, 2 MB shared L3</td></tr><tr><td>GPU</td><td>VideoCore VII, OpenGL ES 3.1, Vulkan (see note)</td></tr><tr><td>Memory</td><td>LPDDR4X-4267: 1, 2, 4, 8 or 16 GB</td></tr><tr><td>Video</td><td>Dual 4Kp60 HDMI with HDR, 4Kp60 HEVC decoder</td></tr><tr><td>Wireless</td><td>Dual-band 802.11ac Wi-Fi, Bluetooth 5.0 / BLE</td></tr><tr><td>Ethernet</td><td>Gigabit, PoE+ with a separate HAT</td></tr><tr><td>USB</td><td>2 × USB 3.0 (5 Gbps), 2 × USB 2.0</td></tr><tr><td>Camera / display</td><td>2 × 4-lane MIPI transceivers, any mix of up to two</td></tr><tr><td>Expansion</td><td>PCIe 2.0 x1 (needs an M.2 HAT or adapter), 40-pin header</td></tr><tr><td>Storage</td><td>microSD (SDR104)</td></tr><tr><td>Other</td><td>Real-time clock with external battery, power button</td></tr></table>
+<p><b>Vulkan version:</b> the product brief says 1.2 and the product page says 1.3.</p>
+<h3 id="models">Models</h3>
+<table><tr><th scope="col">Memory</th><th scope="col">Revision code</th><th scope="col">Price</th></tr><tr><td>1 GB</td><td><code>a04171</code> (board 1.1)</td><td>$45, from news reports</td></tr><tr><td>2 GB</td><td><code>b04170</code> (1.0), <code>b04171</code> (1.1)</td><td>changed during 2026</td></tr><tr><td>4 GB</td><td><code>c04170</code>, <code>c04171</code></td><td>$60 at launch, raised in 2026</td></tr><tr><td>8 GB</td><td><code>d04170</code>, <code>d04171</code></td><td>$80 at launch, raised in 2026</td></tr><tr><td>16 GB</td><td><code>e04171</code></td><td><a href="https://www.raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/">$385 since November 2026</a></td></tr></table>
+<p>Memory shortages raised prices several times in 2026, so check a reseller for the current price. Find your revision with <code>grep Revision /proc/cpuinfo</code>.</p>
+<p>The Pi 5 was announced in September 2023, and production is promised until at least January 2036.</p>
+<h3 id="inside-the-board">Inside the board</h3>
+<table><tr><th scope="col">Chip</th><th scope="col">Job</th></tr><tr><td>Broadcom BCM2712</td><td>Processor and graphics</td></tr><tr><td>RP1</td><td>Raspberry Pi's own chip for USB, Ethernet, camera, display and GPIO, joined to the processor by PCIe</td></tr><tr><td>Renesas DA9091</td><td>Power management, clock and power button</td></tr></table>
+<p>Compared with the Pi 4, the headphone and composite jack is gone (composite video remains on solder pads), and hardware video decoding covers HEVC (H.265).</p>
+<h3 id="current-used">Current used</h3>
+<table><tr><th scope="col">Load</th><th scope="col">Typical</th></tr><tr><td>Board in use</td><td>about 800 mA</td></tr><tr><td>Camera module</td><td>about 250 mA</td></tr><tr><td>Case fan</td><td>about 60 mA</td></tr><tr><td>All GPIO pins together</td><td>at most 50 mA</td></tr><tr><td>One GPIO pin</td><td>at most 16 mA</td></tr></table>
+<h3 id="power">Power</h3>
+<p>USB-C, 5 V / 5 A, with Power Delivery. The official 27 W supply is recommended.</p>
+<table><tr><th scope="col">Supply</th><th scope="col">Total current for USB ports and fan</th></tr><tr><td>5 V, 5 A</td><td>1.6 A</td></tr><tr><td>Other compatible supplies, such as 5 V, 3 A</td><td>600 mA</td></tr></table>
+<p>With a 3 A supply, booting from USB is disabled by default.</p>
+<h3 id="environment-and-size">Environment and size</h3>
+<ul><li>Operating temperature: 0 °C to 70 °C</li><li>Board: about 85 × 56 mm</li><li>In production until at least January 2036</li></ul>
+<p>Use the board in a ventilated space on a non-conductive surface.</p>
+<h2 id="pinout">Pinout</h2>
+<p>Disconnect power before wiring.</p>
+<h3 id="40-pin-header">40-pin header</h3>
+<table><tr><th scope="col">Pin</th><th scope="col">Function</th><th scope="col">Pin</th><th scope="col">Function</th></tr><tr><td>1</td><td>3.3 V</td><td>2</td><td>5 V</td></tr><tr><td>3</td><td>GPIO2 (SDA)</td><td>4</td><td>5 V</td></tr><tr><td>5</td><td>GPIO3 (SCL)</td><td>6</td><td>GND</td></tr><tr><td>7</td><td>GPIO4 (GPCLK0)</td><td>8</td><td>GPIO14 (TXD)</td></tr><tr><td>9</td><td>GND</td><td>10</td><td>GPIO15 (RXD)</td></tr><tr><td>11</td><td>GPIO17</td><td>12</td><td>GPIO18 (PCM clock)</td></tr><tr><td>13</td><td>GPIO27</td><td>14</td><td>GND</td></tr><tr><td>15</td><td>GPIO22</td><td>16</td><td>GPIO23</td></tr><tr><td>17</td><td>3.3 V</td><td>18</td><td>GPIO24</td></tr><tr><td>19</td><td>GPIO10 (MOSI)</td><td>20</td><td>GND</td></tr><tr><td>21</td><td>GPIO9 (MISO)</td><td>22</td><td>GPIO25</td></tr><tr><td>23</td><td>GPIO11 (SCLK)</td><td>24</td><td>GPIO8 (CE0)</td></tr><tr><td>25</td><td>GND</td><td>26</td><td>GPIO7 (CE1)</td></tr><tr><td>27</td><td>GPIO0 (HAT ID, reserved)</td><td>28</td><td>GPIO1 (HAT ID, reserved)</td></tr><tr><td>29</td><td>GPIO5</td><td>30</td><td>GND</td></tr><tr><td>31</td><td>GPIO6</td><td>32</td><td>GPIO12 (PWM0)</td></tr><tr><td>33</td><td>GPIO13 (PWM1)</td><td>34</td><td>GND</td></tr><tr><td>35</td><td>GPIO19 (PCM frame)</td><td>36</td><td>GPIO16</td></tr><tr><td>37</td><td>GPIO26</td><td>38</td><td>GPIO20 (PCM in)</td></tr><tr><td>39</td><td>GND</td><td>40</td><td>GPIO21 (PCM out)</td></tr></table>
+<ul><li>Logic is <b>3.3 V and not 5 V tolerant</b>.</li><li>Total current across all GPIO pins: 50 mA.</li><li>GPIO2 and GPIO3 have fixed 1.8 kΩ pull-ups.</li><li>Physical pin numbers differ from GPIO numbers.</li></ul>
+<h3 id="fan-connector-4-pin-jst-sh">Fan connector (4-pin JST-SH)</h3>
+<table><tr><th scope="col">Pin</th><th scope="col">Signal</th></tr><tr><td>1</td><td>5 V</td></tr><tr><td>2</td><td>PWM</td></tr><tr><td>3</td><td>GND</td></tr><tr><td>4</td><td>Tachometer</td></tr></table>
+<p>By default the fan starts at 50 °C (30%) and reaches full speed at 75 °C.</p>
+<h3 id="other-connectors">Other connectors</h3>
+<ul><li><b>RTC battery (J5, labelled BAT):</b> use the official rechargeable lithium manganese cell. Never use lithium-ion; non-rechargeable cells are not recommended.</li><li><b>PCIe:</b> FPC connector, single lane.</li><li><b>Debug UART:</b> dedicated connector, 115200 8N1 by default.</li></ul>
+<h2 id="getting-started">Getting started</h2>
+<p>From a new board to a working system. You can use it with a screen and keyboard (<b>desktop</b>) or over the network from another computer (<b>headless</b>).</p>
+<h3 id="what-you-need">What you need</h3>
+<table><tr><th scope="col">Item</th><th scope="col">Notes</th></tr><tr><td>Raspberry Pi 5</td><td>Any memory size</td></tr><tr><td>Power supply</td><td>5 V, 5 A USB-C (official 27 W). A 3 A supply works but limits USB devices to 600 mA</td></tr><tr><td>microSD card</td><td>32 GB or more for the desktop system, 8 GB or more for Lite. Under 2 TB</td></tr><tr><td>Card reader</td><td>To write the card from your computer</td></tr><tr><td>Cooling</td><td><a href="hardware/accessories.md#cooling">Active Cooler or case with fan</a>, recommended</td></tr><tr><td>For desktop use</td><td>Micro-HDMI to HDMI cable, screen, USB keyboard and mouse</td></tr><tr><td>For headless use</td><td>Another computer, and Wi-Fi or an Ethernet cable</td></tr></table>
+<h3 id="1-write-the-operating-system">1. Write the operating system</h3>
+<ol start="1"><li>Install <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> on your computer (Windows, macOS or Linux).</li></ol>
+<ol start="2"><li><b>Device:</b> choose Raspberry Pi 5.</li></ol>
+<ol start="3"><li><b>OS:</b> choose Raspberry Pi OS, or Raspberry Pi OS Lite for headless. See <a href="software/operating-systems.md">operating systems</a>.</li></ol>
+<ol start="4"><li><b>Storage:</b> choose your card. Imager erases everything on it, so check twice.</li></ol>
+<ol start="5"><li><b>Customisation:</b> set the hostname, user name, password, location, Wi-Fi and SSH.</li></ol>
+<ol start="6"><li><b>Write</b>, and let it verify.</li></ol>
+<p>No second computer? Use <a href="software/boot.md#network-install">Network Install</a>.</p>
+<h3 id="2-assemble">2. Assemble</h3>
+<ol start="1"><li>Fit the cooler while the board is unpowered.</li></ol>
+<ol start="2"><li>Put the card in the slot on the underside, label facing away from the board.</li></ol>
+<ol start="3"><li>For desktop use, connect the screen to <b>HDMI0</b> (next to USB-C), then keyboard and mouse. Black USB ports are enough for these; keep the blue ones for drives.</li></ol>
+<ol start="4"><li>Connect Ethernet if you use it.</li></ol>
+<ol start="5"><li>Connect power last. The board starts by itself.</li></ol>
+<p>The LED is red at first, turns green as the firmware starts and stays green while running. The first start takes a few minutes.</p>
+<h3 id="3-connect">3. Connect</h3>
+<p><b>Desktop:</b> finish the on-screen setup if it appears.</p>
+<p><b>Headless:</b> from your computer:</p>
+<pre><code>ssh &lt;username&gt;@&lt;hostname&gt;.local</code></pre>
+<p><a href="https://www.raspberrypi.com/documentation/services/connect.html">Raspberry Pi Connect</a> is another way in, through a browser. VNC gives a remote desktop, and needs a desktop edition.</p>
+<h4 id="enabling-ssh-by-hand">Enabling SSH by hand</h4>
+<p>If you skipped customisation, put these on the card's <code>bootfs</code> partition:</p>
+<ol start="1"><li>An empty file named <code>ssh</code>.</li></ol>
+<ol start="2"><li>A file named <code>userconf.txt</code> containing one line, <code>&lt;username&gt;:&lt;encrypted-password&gt;</code>. Make the second part with <code>openssl passwd -6</code> (macOS needs Homebrew's OpenSSL).</li></ol>
+<h3 id="4-first-commands">4. First commands</h3>
+<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade
+cat /sys/firmware/devicetree/base/model
+vcgencmd measure_temp
+pinctrl get</code></pre>
+<p>Update often. To move to a new major version of the system, write a fresh card instead of upgrading in place.</p>
+<h3 id="5-settings">5. Settings</h3>
+<p>Run <code>sudo raspi-config</code> to turn on SSH, VNC, I2C, SPI or the serial port. Lower-level settings go in <code>/boot/firmware/config.txt</code>, followed by a restart.</p>
+<table><tr><th scope="col">Setting</th><th scope="col">Effect</th></tr><tr><td><code>dtparam=rtc_bbat_vchg=3000000</code></td><td>Charge a rechargeable clock battery</td></tr><tr><td><code>dtparam=pciex1</code></td><td>Turn on PCIe for hardware that is not HAT+</td></tr><tr><td><code>dtparam=pciex1_gen=3</code></td><td>PCIe Gen 3. Not certified, and may be unstable</td></tr><tr><td><code>dtparam=fan_temp0=55000</code></td><td>Start the fan at 55 °C instead of 50 °C</td></tr><tr><td><code>usb_max_current_enable=1</code></td><td>Allow full USB current and USB boot on a 3 A supply</td></tr></table>
+<h3 id="turning-it-off">Turning it off</h3>
+<p>Shut down from the desktop, run <code>sudo shutdown -h now</code>, or press the power button (twice on the desktop to skip the menu). Holding the button forces power off, which can lose data. Unplug only after the LED turns red.</p>
+<h3 id="next">Next</h3>
+<ul><li><a href="../../../apps/blink/README.md">Blink an LED</a></li><li><a href="#pinout">Pinout</a></li><li><a href="software/boot.md">Boot options</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+<h2 id="resources">Resources</h2>
+<ul><li><a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Product page</a></li><li><a href="https://pip.raspberrypi.com/documents/RP-008348-DS-raspberry-pi-5-product-brief.pdf">Product brief (PDF)</a></li><li><a href="https://pip.raspberrypi.com/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf">Mechanical drawing (PDF)</a></li><li><a href="https://pip.raspberrypi.com/documents/RP-008370-DS-1-rp1-peripherals.pdf">RP1 peripherals (PDF)</a></li><li><a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Getting started</a></li><li><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Hardware documentation</a></li><li><a href="https://www.raspberrypi.com/software/operating-systems/">Raspberry Pi OS images</a></li><li><a href="https://github.com/raspberrypi/documentation">Raspberry Pi documentation source</a>, CC BY-SA 4.0, which these pages summarise</li><li><a href="https://pip.raspberrypi.com/documents/RP-008298-DS">PCIe connector standard</a></li><li><a href="https://pip.raspberrypi.com/documents/RP-008281-DS">HAT+ specification</a></li><li><a href="https://pip.raspberrypi.com/documents/RP-008180-DS">CM5 datasheet</a></li></ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="the-status-led">The status LED</h3>
+<table><tr><th scope="col">You see</th><th scope="col">Meaning</th></tr><tr><td>Red</td><td>Power is connected, or the board is shut down</td></tr><tr><td>Green</td><td>Running</td></tr><tr><td>Green with short breaks</td><td>Reading the microSD card</td></tr></table>
+<h4 id="flash-codes">Flash codes</h4>
+<p>Long flashes come first, then short ones, then a pause.</p>
+<table><tr><th scope="col">Long</th><th scope="col">Short</th><th scope="col">Meaning</th></tr><tr><td>0</td><td>3</td><td>General failure to boot</td></tr><tr><td>0</td><td>4</td><td><code>start*.elf</code> not found</td></tr><tr><td>0</td><td>7</td><td>Kernel image not found</td></tr><tr><td>0</td><td>8</td><td>Memory failure</td></tr><tr><td>0</td><td>9</td><td>Not enough memory</td></tr><tr><td>0</td><td>10</td><td>Halted</td></tr><tr><td>1</td><td>2</td><td>microSD drawing too much current</td></tr><tr><td>2</td><td>1</td><td>Partition is not FAT</td></tr><tr><td>2</td><td>2</td><td>Cannot read the partition</td></tr><tr><td>2</td><td>3</td><td>Extended partition is not FAT</td></tr><tr><td>2</td><td>4</td><td>File signature mismatch</td></tr><tr><td>3</td><td>1</td><td>EEPROM error</td></tr><tr><td>3</td><td>2</td><td>EEPROM is write protected</td></tr><tr><td>3</td><td>3</td><td>I2C error</td></tr><tr><td>3</td><td>4</td><td>Secure boot settings not valid</td></tr><tr><td>4</td><td>3</td><td>RP1 chip not found</td></tr><tr><td>4</td><td>4</td><td>Unsupported board</td></tr><tr><td>4</td><td>5</td><td>Fatal firmware error</td></tr><tr><td>4</td><td>6 or 7</td><td>Power failure</td></tr></table>
+<h3 id="common-problems">Common problems</h3>
+<table><tr><th scope="col">Problem</th><th scope="col">Try</th></tr><tr><td>Nothing on screen</td><td>Use HDMI0, connect the screen before power, and check that the card was written</td></tr><tr><td>Restarts or warnings about power</td><td>Use the 5 A supply and a good cable</td></tr><tr><td>USB drive not working or not booting</td><td>A 3 A supply limits USB current</td></tr><tr><td>Slow under load</td><td>Check the temperature and fit cooling</td></tr><tr><td><code>.local</code> name not found</td><td>Use the IP address from your router</td></tr><tr><td>NVMe drive not seen</td><td>Reseat the flat cable; for adapters that are not HAT+, add <code>dtparam=pciex1</code></td></tr></table>
+<h3 id="useful-commands">Useful commands</h3>
+<pre><code>vcgencmd measure_temp
+vcgencmd get_throttled
+vcgencmd pmic_read_adc
+dmesg | tail -30
+lsblk
+lsusb
+lspci</code></pre>
+<p><code>get_throttled</code> returns a number whose bits mean:</p>
+<table><tr><th scope="col">Bit value</th><th scope="col">Meaning</th></tr><tr><td><code>0x1</code></td><td>Under-voltage now</td></tr><tr><td><code>0x2</code></td><td>Processor speed capped now</td></tr><tr><td><code>0x4</code></td><td>Throttled now</td></tr><tr><td><code>0x8</code></td><td>Soft temperature limit now</td></tr><tr><td><code>0x10000</code></td><td>Under-voltage has happened</td></tr><tr><td><code>0x20000</code></td><td>Speed capping has happened</td></tr><tr><td><code>0x40000</code></td><td>Throttling has happened</td></tr><tr><td><code>0x80000</code></td><td>Soft temperature limit has happened</td></tr></table>
+<p><code>throttled=0x0</code> means no problem since start.</p>
+<h3 id="still-stuck">Still stuck</h3>
+<p>Ask on the <a href="https://forums.raspberrypi.com/">Raspberry Pi forums</a>. For a serial view of the boot, connect a debug probe to the UART connector: see <a href="#pinout">pinout</a>.</p>
+</main>
+</body>
+</html>

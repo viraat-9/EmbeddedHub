@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-C3-DevKitM-1</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1 id="esp32-c3-devkitm-1">ESP32-C3-DevKitM-1</h1>
+<p>A small RISC-V ESP32 board with Wi-Fi and Bluetooth LE. The original part number is marked end-of-life.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">Page</th><th scope="col">Contents</th></tr><tr><td><a href="#specifications">Specifications</a></td><td>Processor, memory, connectors, power</td></tr><tr><td><a href="#pinout">Pinout</a></td><td>Headers, pins, voltage levels</td></tr><tr><td><a href="#setup">Setup</a></td><td>Power, toolchain, first run</td></tr><tr><td><a href="#resources">Resources</a></td><td>Official documentation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>All these pages for a browser</td></tr></table>
+<h2 id="protocols">Protocols</h2>
+<table><tr><th scope="col">Protocol</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../../protocols/gpio/README.md">GPIO</a></td><td>J1 and J3 headers</td></tr><tr><td><a href="../../../protocols/uart/README.md">UART</a></td><td>TX (GPIO21), RX (GPIO20)</td></tr><tr><td><a href="../../../protocols/i2c/README.md">I2C</a></td><td>SDA 8, SCL 9</td></tr><tr><td><a href="../../../protocols/spi/README.md">SPI</a></td><td>SS 7, MOSI 6, MISO 5, SCK 4</td></tr><tr><td><a href="../../../protocols/pwm/README.md">PWM</a></td><td>header GPIOs</td></tr><tr><td><a href="../../../protocols/wifi/README.md">Wi-Fi</a></td><td>onboard</td></tr><tr><td><a href="../../../protocols/bluetooth/README.md">Bluetooth</a></td><td>Bluetooth 5 LE</td></tr><tr><td><a href="../../../protocols/usb/README.md">USB</a></td><td>Micro-USB through a bridge; native pins 18, 19</td></tr></table>
+<h2 id="apps">Apps</h2>
+<table><tr><th scope="col">App</th><th scope="col">What it shows</th></tr><tr><td><a href="../../../apps/blink/README.md">Blink</a></td><td>GPIO output</td></tr></table>
+<p>Sources checked: December 2026. Tested on hardware: no.</p>
+<h2 id="specifications">Specifications</h2>
+<table><tr><th scope="col">Area</th><th scope="col">Details</th></tr><tr><td>Module</td><td>ESP32-C3-MINI-1 or -1U</td></tr><tr><td>CPU</td><td>Single-core 32-bit RISC-V up to 160 MHz</td></tr><tr><td>Memory</td><td>400 KB SRAM, 4 MB flash</td></tr><tr><td>Wireless</td><td>Wi-Fi, Bluetooth 5 LE</td></tr><tr><td>USB</td><td>Micro-USB through a USB-to-UART bridge</td></tr><tr><td>Logic voltage</td><td>3.3 V</td></tr></table>
+<h3 id="power">Power</h3>
+<p>Use <b>only one</b>: USB (default), the 5V and GND pins, or the 3V3 and GND pins. Combining them can damage the board or supply.</p>
+<h2 id="pinout">Pinout</h2>
+<p>Disconnect power before wiring. Logic is <b>3.3 V</b>.</p>
+<h3 id="headers">Headers</h3>
+<table><tr><th scope="col">GPIO</th><th scope="col">Notes</th></tr><tr><td>0, 1</td><td>ADC, 32 kHz crystal</td></tr><tr><td>2, 8, 9</td><td>Strapping pins: their level at reset changes boot behaviour</td></tr><tr><td>8</td><td>RGB LED</td></tr><tr><td>3, 4</td><td>ADC</td></tr><tr><td>5–7, 10</td><td>General I/O, JTAG and SPI functions</td></tr><tr><td>18, 19</td><td>USB D−, D+</td></tr><tr><td>20, 21</td><td>UART0 RX, TX</td></tr></table>
+<h3 id="default-pins-in-the-arduino-core">Default pins in the Arduino core</h3>
+<p>These can be moved in software. From the <a href="https://github.com/espressif/arduino-esp32/blob/master/variants/esp32c3/pins_arduino.h">Arduino core</a>:</p>
+<table><tr><th scope="col">Bus</th><th scope="col">Pins</th></tr><tr><td>I2C</td><td>SDA 8, SCL 9</td></tr><tr><td>SPI</td><td>SS 7, MOSI 6, MISO 5, SCK 4</td></tr></table>
+<p>GPIO8 is shared by I2C SDA and the RGB LED, and is also a strapping pin.</p>
+<h2 id="setup">Setup</h2>
+<h3 id="1-what-you-need">1. What you need</h3>
+<ul><li>A Micro-USB <b>data</b> cable (charge-only cables will not program the board)</li></ul>
+<h3 id="2-install-the-toolchain">2. Install the toolchain</h3>
+<p>Follow the <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html">ESP-IDF get started guide</a> and choose your chip.</p>
+<h3 id="3-first-run">3. First run</h3>
+<p>In a terminal with the ESP-IDF environment activated:</p>
+<pre><code>mkdir -p ~/esp &amp;&amp; cd ~/esp
+cp -r $IDF_PATH/examples/get-started/hello_world .
+cd hello_world
+idf.py set-target esp32c3
+idf.py build
+idf.py -p PORT flash monitor</code></pre>
+<p>Replace <code>PORT</code> with the serial port (<code>/dev/cu.*</code> on macOS, <code>/dev/tty*</code> on Linux). Exit the monitor with <code>Ctrl+]</code>.</p>
+<h3 id="4-troubleshooting">4. Troubleshooting</h3>
+<p>If flashing fails, hold <b>Boot</b>, press <b>Reset</b> (labelled EN on some boards), then release to enter download mode.</p>
+<h2 id="resources">Resources</h2>
+<ul><li><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html">Board user guide</a></li><li><a href="https://www.espressif.com/en/products/socs/esp32-c3">ESP32-C3 product page</a></li></ul>
+</main>
+</body>
+</html>

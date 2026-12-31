@@ -2,12 +2,15 @@
 
 <One or two sentences: what it is and what it is used for.>
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Processor, memory, connectors, power |
 | [Pinout](pinout.md) | Headers, pins, voltage levels |
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
+| [guide.html](guide.html) | All these pages for a browser |
 
 <If there are photos or drawings, put them in `assets/`. If there are more pages, group them in `software/` and `hardware/` folders. Delete this line.>
 

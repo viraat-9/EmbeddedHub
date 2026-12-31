@@ -2,12 +2,15 @@
 
 A single-board computer with a quad-core Arm Cortex-A72. Predecessor of the [Raspberry Pi 5](../pi-5/README.md).
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Processor, memory, connectors, power |
 | [Pinout](pinout.md) | Headers, pins, voltage levels |
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
+| [guide.html](guide.html) | All these pages for a browser |
 
 ## Ports
 

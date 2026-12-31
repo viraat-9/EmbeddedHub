@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blink from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Blink</h1>
+<h2>Goal</h2>
+<p>Turn an LED on and off: the first test that the toolchain, the board and a GPIO pin work.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">Contents</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="arduino/blink.ino">arduino/blink.ino</a></td><td>Arduino sketch</td></tr><tr><td><a href="esp32/blink.ino">esp32/blink.ino</a></td><td>ESP32 sketch</td></tr><tr><td><a href="raspberry-pi/blink.py">raspberry-pi/blink.py</a></td><td>Raspberry Pi script</td></tr><tr><td><a href="jetson/blink.py">jetson/blink.py</a></td><td>Jetson script</td></tr></table>
+<h2>Protocols used</h2>
+<p><a href="../../protocols/gpio/README.md">GPIO</a></p>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Code</th><th scope="col">Tested</th></tr><tr><td>Arduino UNO R3, UNO R4 WiFi, Nano</td><td><a href="arduino/blink.ino">arduino/blink.ino</a></td><td>no</td></tr><tr><td>ESP32 DevKitC, S3, C3</td><td><a href="esp32/blink.ino">esp32/blink.ino</a></td><td>no</td></tr><tr><td>Raspberry Pi 4, Pi 5</td><td><a href="raspberry-pi/blink.py">raspberry-pi/blink.py</a></td><td>no</td></tr><tr><td>Jetson Nano, Orin Nano</td><td><a href="jetson/blink.py">jetson/blink.py</a></td><td>no</td></tr></table>
+<h2>Parts and wiring</h2>
+<p>The Arduino boards use the onboard LED. For the others, wire a GPIO through a 330 Ω resistor to an LED, then to ground:</p>
+<table><tr><th scope="col">Board</th><th scope="col">Pin used by the code</th></tr><tr><td>ESP32 boards</td><td>GPIO4</td></tr><tr><td>Raspberry Pi</td><td>GPIO17 (physical pin 11)</td></tr><tr><td>Jetson</td><td>physical pin 12</td></tr></table>
+<p>A Jetson pin may not supply enough current to light an LED well; drive it through a transistor or buffer if it stays dim.</p>
+<h2>Run it</h2>
+<ul><li><b>Arduino and ESP32:</b> open the sketch in the Arduino IDE, choose the board and upload. ESP32 boards need the ESP32 board package.</li><li><b>Raspberry Pi:</b> <code>python3 raspberry-pi/blink.py</code> (uses <code>gpiozero</code>)</li><li><b>Jetson:</b> <code>python3 jetson/blink.py</code> (uses <code>Jetson.GPIO</code>)</li></ul>
+</main>
+</body>
+</html>

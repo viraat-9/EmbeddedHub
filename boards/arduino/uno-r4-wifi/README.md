@@ -2,12 +2,15 @@
 
 A 32-bit, 5 V board in the UNO shape, with Wi-Fi, Bluetooth and a 12×8 LED matrix.
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Processor, memory, connectors, power |
 | [Pinout](pinout.md) | Headers, pins, voltage levels |
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
+| [guide.html](guide.html) | All these pages for a browser |
 
 ## Protocols
 

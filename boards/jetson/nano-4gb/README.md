@@ -2,6 +2,8 @@
 
 A compact Linux computer with a GPU compute module on a carrier board, used for edge AI, computer vision and robotics. This page covers the original 4 GB kit, not the 2 GB model.
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Module, connectors, power, interfaces |
@@ -9,6 +11,7 @@ A compact Linux computer with a GPU compute module on a carrier board, used for 
 | [Setup](setup.md) | Power, OS, display, networking, diagnostics |
 | [Resources](resources.md) | Official documentation and downloads |
 | [Bring-up log](projects/bring-up-log.md) | Notes from one specific board |
+| [guide.html](guide.html) | All these pages, except the bring-up log, for a browser |
 
 ## Carrier-board revisions: A02 and B01
 

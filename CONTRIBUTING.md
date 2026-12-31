@@ -2,7 +2,7 @@
 
 ## Adding a board
 
-Copy [templates/board/](templates/board/) to `boards/<platform>/<board>/` and fill it in. With Claude Code, run `/add-board`.
+Copy [templates/board/](templates/board/) to `boards/<platform>/<board>/` and fill it in, then run `python3 tools/build_guides.py` to write its `guide.html`. With Claude Code, run `/add-board`.
 
 ## Protocols and apps
 

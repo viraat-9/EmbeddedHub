@@ -2,12 +2,15 @@
 
 A small RISC-V ESP32 board with Wi-Fi and Bluetooth LE. The original part number is marked end-of-life.
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Processor, memory, connectors, power |
 | [Pinout](pinout.md) | Headers, pins, voltage levels |
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
+| [guide.html](guide.html) | All these pages for a browser |
 
 ## Protocols
 

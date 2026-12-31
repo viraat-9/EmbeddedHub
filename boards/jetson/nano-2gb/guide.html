@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Jetson Nano 2GB Developer Kit</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1 id="nvidia-jetson-nano-2gb-developer-kit">NVIDIA Jetson Nano 2GB Developer Kit</h1>
+<p>A lower-cost Jetson Nano with 2 GB of memory. <b>End-of-life: no longer sold.</b> It differs from the <a href="../nano-4gb/README.md">4 GB kit</a> in power input, ports and button header.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">Page</th><th scope="col">Contents</th></tr><tr><td><a href="#specifications">Specifications</a></td><td>Processor, memory, connectors, power</td></tr><tr><td><a href="#pinout">Pinout</a></td><td>Headers, pins, voltage levels</td></tr><tr><td><a href="#setup">Setup</a></td><td>Power, toolchain, first run</td></tr><tr><td><a href="#resources">Resources</a></td><td>Official documentation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>All these pages for a browser</td></tr></table>
+<h2 id="protocols">Protocols</h2>
+<table><tr><th scope="col">Protocol</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../../protocols/gpio/README.md">GPIO</a></td><td>40-pin header (J6)</td></tr><tr><td><a href="../../../protocols/uart/README.md">UART</a></td><td>40-pin header; UART2 on J12 pins 3, 4</td></tr><tr><td><a href="../../../protocols/i2c/README.md">I2C</a></td><td>two buses on J6</td></tr><tr><td><a href="../../../protocols/spi/README.md">SPI</a></td><td>two buses on J6</td></tr><tr><td><a href="../../../protocols/wifi/README.md">Wi-Fi</a></td><td>USB adapter, included in some regions</td></tr><tr><td><a href="../../../protocols/ethernet/README.md">Ethernet</a></td><td>Gigabit port</td></tr><tr><td><a href="../../../protocols/usb/README.md">USB</a></td><td>1 × USB 3.0, 2 × USB 2.0, Micro-USB device</td></tr><tr><td><a href="../../../protocols/mipi-csi/README.md">Camera (MIPI CSI-2)</a></td><td>CSI camera connector</td></tr></table>
+<p>Sources checked: December 2026. Tested on hardware: no.</p>
+<h2 id="specifications">Specifications</h2>
+<table><tr><th scope="col">Area</th><th scope="col">Details</th></tr><tr><td>Module</td><td>P3448-0003 on carrier board P3542-0000</td></tr><tr><td>Memory</td><td>2 GB</td></tr><tr><td>CPU and GPU</td><td>Not listed in the user guide; see the module datasheet</td></tr><tr><td>Storage</td><td>microSD</td></tr><tr><td>USB</td><td>1 × USB 3.0, 2 × USB 2.0, Micro-USB (device mode only)</td></tr><tr><td>Video and camera</td><td>HDMI, MIPI CSI-2</td></tr><tr><td>Wired</td><td>Gigabit Ethernet</td></tr><tr><td>Logic voltage</td><td>3.3 V</td></tr></table>
+<h3 id="power">Power</h3>
+<p>USB-C (J2), 5 V ±5%, 3 A. USB Power Delivery is not supported. The board shuts down below 4.25 V, and Micro-USB cannot power it. Module modes: 10 W (default) or 5 W.</p>
+<p>Never power it through USB-C and the 40-pin header at the same time.</p>
+<h2 id="pinout">Pinout</h2>
+<p>Disconnect power before wiring. Signals are <b>3.3 V</b>.</p>
+<h3 id="40-pin-header-j6">40-pin header (J6)</h3>
+<p>Two 3.3 V and two 5 V power pins, 2 × I2C, 2 × SPI, UART, I2S and GPIO. I2C has 2.2 kΩ pull-ups; other signals pass through TXB0108 level shifters. Pins start as GPIO except I2C and UART; change functions with Jetson-IO. See the user guide for pin positions.</p>
+<h3 id="j12-button-header-1--12">J12 button header (1 × 12)</h3>
+<table><tr><th scope="col">Pins</th><th scope="col">Function</th></tr><tr><td>1 (−), 2 (+)</td><td>Power LED</td></tr><tr><td>3, 4</td><td>UART2 RX, TX</td></tr><tr><td>5–6</td><td>Disable auto power-on</td></tr><tr><td>7–8</td><td>Reset</td></tr><tr><td>9–10</td><td>Force Recovery (hold while powering on)</td></tr><tr><td>11–12</td><td>Power button</td></tr></table>
+<p>An optional solder-on J11 header (2 × 4) offers power (1–2), recovery (3–4), reset (5–6) and auto power-on disable (7–8).</p>
+<h2 id="setup">Setup</h2>
+<h3 id="1-what-you-need">1. What you need</h3>
+<ul><li>A 5 V / 3 A USB-C supply</li><li>A UHS-1 microSD card, at least 32 GB (64 GB or more recommended)</li></ul>
+<h3 id="2-install-the-os">2. Install the OS</h3>
+<p>Download the 2GB SD card image (JetPack 4.x) and write it to the card, for example with Etcher. Check the target disk first.</p>
+<h3 id="3-first-run">3. First run</h3>
+<p>With a display: connect monitor, keyboard and mouse, then power. Headless: connect a computer to Micro-USB, power on, wait about a minute and open the serial port at 115200 baud.</p>
+<h3 id="4-networking">4. Networking</h3>
+<p>Use Ethernet or the USB wireless adapter.</p>
+<h2 id="resources">Resources</h2>
+<ul><li><a href="https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-2gb-devkit">Getting started</a></li><li><a href="https://developer.nvidia.com/embedded/learn/jetson-nano-2gb-devkit-user-guide">User guide</a></li><li><a href="https://developer.nvidia.com/embedded/jetpack-archive">JetPack archive</a></li></ul>
+</main>
+</body>
+</html>

@@ -1,8 +1,8 @@
 """Build guide.html from the README.md beside it.
 
-Covers protocols/*/, the board_communications folders listed in EXTRA and
-the board folders listed in BUNDLES. A BUNDLES guide holds the README.md and
-then the other pages named there.
+Covers protocols/*/, the folders listed in EXTRA, every board folder and the
+folders listed in BUNDLES. A board or BUNDLES guide holds the README.md and
+then the other pages in the folder.
 
 Usage: python3 tools/build_guides.py          write the HTML files
        python3 tools/build_guides.py --check  fail if any is out of date
@@ -19,9 +19,12 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 EXTRA = (
+    "apps/blink",
     "board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic",
     "board_communications/01_ethernet/02_peer_serial_peer",
 )
+
+BOARD_PAGES = ("specifications", "pinout", "setup", "resources")
 
 BUNDLES = {
     "boards/raspberry-pi/pi-5/software": ("operating-systems", "boot"),
@@ -45,7 +48,8 @@ flex-wrap:wrap;margin:.6rem 0}
 .frame{display:flex;flex-wrap:wrap}
 .frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
 text-align:center;flex:1 1 auto}
-.frame small{display:block}"""
+.frame small{display:block}
+img{max-width:100%;height:auto}"""
 
 
 def inline(text):
@@ -64,6 +68,8 @@ def inline(text):
 
     text = re.sub(r"`([^`]+)`", keep, text)
     text = html.escape(text, quote=False)
+    text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)",
+                  r'<img src="\2" alt="\1">', text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"(?<!\w)\*([^*]+)\*(?!\w)", r"<i>\1</i>", text)
@@ -212,9 +218,16 @@ def anchor(title):
 
 def bundle(body, pages):
     """Add heading anchors and point links between pages at them."""
-    body = re.sub(
-        r"<h([1-6])>(.*?)</h\1>",
-        lambda m: f'<h{m[1]} id="{anchor(m[2])}">{m[2]}</h{m[1]}>', body)
+    seen = {}
+
+    def heading(match):
+        key = anchor(match[2])
+        count = seen.get(key, 0)
+        seen[key] = count + 1
+        key = f"{key}-{count}" if count else key
+        return f'<h{match[1]} id="{key}">{match[2]}</h{match[1]}>'
+
+    body = re.sub(r"<h([1-6])>(.*?)</h\1>", heading, body)
     for name, title in pages.items():
         body = body.replace(f"<code>{name}.md</code>", f"{name}.md")
         body = re.sub(rf'href="{name}\.md(#[^"]*)?"',
@@ -268,6 +281,19 @@ def build(readme, names=()):
 """
 
 
+def board_jobs():
+    """Return each board README with its pages, template pages first."""
+    jobs = []
+    for readme in sorted(ROOT.glob("boards/*/*/README.md")):
+        names = [p.stem for p in readme.parent.glob("*.md")
+                 if p.name != "README.md"]
+        last = len(BOARD_PAGES)
+        names.sort(key=lambda n: (
+            BOARD_PAGES.index(n) if n in BOARD_PAGES else last, n))
+        jobs.append((readme, names))
+    return jobs
+
+
 def main():
     """Write or check every generated guide."""
     check = "--check" in sys.argv[1:]
@@ -277,6 +303,7 @@ def main():
     jobs = [(readme, ()) for readme in readmes]
     jobs += [(ROOT / folder / "README.md", names)
              for folder, names in BUNDLES.items()]
+    jobs += board_jobs()
     for readme, names in jobs:
         target = readme.with_name("guide.html")
         page = build(readme, names)

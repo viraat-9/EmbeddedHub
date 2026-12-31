@@ -43,7 +43,7 @@
 | [ESP32-S3-DevKitC-1](boards/esp32/esp32-s3/README.md) | Dual-core Xtensa LX7, 240 MHz | 512 KB SRAM | 3.3 V | Wi-Fi, Bluetooth LE |
 | [ESP32-C3-DevKitM-1](boards/esp32/esp32-c3/README.md) | Single-core RISC-V, 160 MHz | 400 KB SRAM | 3.3 V | Wi-Fi, Bluetooth LE |
 
-Each board folder has an overview (`README.md`), `specifications.md`, `pinout.md`, `setup.md` and `resources.md`. The Jetson Nano 4 GB also has a [bring-up log](boards/jetson/nano-4gb/projects/bring-up-log.md). BeagleBone is not documented yet.
+Each board folder has an overview (`README.md`), `specifications.md`, `pinout.md`, `setup.md` and `resources.md`, with all of them in one `guide.html` for a browser. The Jetson Nano 4 GB also has a [bring-up log](boards/jetson/nano-4gb/projects/bring-up-log.md). BeagleBone is not documented yet.
 
 ## Protocols
 

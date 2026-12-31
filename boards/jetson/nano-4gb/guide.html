@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA Jetson Nano 4 GB Developer Kit</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1 id="nvidia-jetson-nano-4-gb-developer-kit">NVIDIA Jetson Nano 4 GB Developer Kit</h1>
+<p>A compact Linux computer with a GPU compute module on a carrier board, used for edge AI, computer vision and robotics. This page covers the original 4 GB kit, not the 2 GB model.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">Page</th><th scope="col">Contents</th></tr><tr><td><a href="#specifications">Specifications</a></td><td>Module, connectors, power, interfaces</td></tr><tr><td><a href="#pinout">Pinout</a></td><td>40-pin header, J40 buttons, J48 jumper</td></tr><tr><td><a href="#setup">Setup</a></td><td>Power, OS, display, networking, diagnostics</td></tr><tr><td><a href="#resources">Resources</a></td><td>Official documentation and downloads</td></tr><tr><td><a href="projects/bring-up-log.md">Bring-up log</a></td><td>Notes from one specific board</td></tr><tr><td><code>guide.html</code> (this page)</td><td>All these pages, except the bring-up log, for a browser</td></tr></table>
+<h2 id="carrier-board-revisions-a02-and-b01">Carrier-board revisions: A02 and B01</h2>
+<table><tr><th scope="col"></th><th scope="col">A02</th><th scope="col">B01</th></tr><tr><td>Camera connectors (MIPI CSI-2)</td><td>One (J13)</td><td>Two (J13, J49)</td></tr><tr><td>Button header</td><td>J40, 8-pin</td><td>J50, different arrangement</td></tr></table>
+<p>Check the revision printed on your board before wiring. The J40 pin mapping does not apply to B01.</p>
+<h2 id="protocols">Protocols</h2>
+<table><tr><th scope="col">Protocol</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../../protocols/gpio/README.md">GPIO</a></td><td>40-pin header (J41)</td></tr><tr><td><a href="../../../protocols/uart/README.md">UART</a></td><td>pins 8, 10; console header J44 (A02)</td></tr><tr><td><a href="../../../protocols/i2c/README.md">I2C</a></td><td>pins 3/5 and 27/28</td></tr><tr><td><a href="../../../protocols/spi/README.md">SPI</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../../protocols/pwm/README.md">PWM</a></td><td>pins 32, 33</td></tr><tr><td><a href="../../../protocols/wifi/README.md">Wi-Fi</a></td><td>add-on M.2 card or USB adapter</td></tr><tr><td><a href="../../../protocols/ethernet/README.md">Ethernet</a></td><td>Gigabit port (J43)</td></tr><tr><td><a href="../../../protocols/usb/README.md">USB</a></td><td>USB 3.0 Type-A, Micro-USB (J28)</td></tr><tr><td><a href="../../../protocols/pcie/README.md">PCIe</a></td><td>M.2 Key E (J18)</td></tr><tr><td><a href="../../../protocols/mipi-csi/README.md">Camera (MIPI CSI-2)</a></td><td>J13; B01 adds J49</td></tr></table>
+<h2 id="apps">Apps</h2>
+<table><tr><th scope="col">App</th><th scope="col">What it shows</th></tr><tr><td><a href="../../../apps/blink/README.md">Blink</a></td><td>GPIO output</td></tr></table>
+<h2 id="specifications">Specifications</h2>
+<h3 id="compute-module">Compute module</h3>
+<ul><li>NVIDIA Maxwell GPU with 128 CUDA cores</li><li>Quad-core ARM Cortex-A57 CPU</li><li>4 GB 64-bit LPDDR4 RAM</li><li>Hardware video encode and decode</li></ul>
+<p>Wi-Fi is not built in. It is added with compatible hardware.</p>
+<h3 id="connectors">Connectors</h3>
+<p>Check availability and numbering against the board diagram for your revision.</p>
+<table><tr><th scope="col">Connector</th><th scope="col">Function</th></tr><tr><td>J6</td><td>HDMI and DisplayPort</td></tr><tr><td>J13</td><td>MIPI CSI-2 camera (B01 adds J49)</td></tr><tr><td>J15</td><td>Fan header</td></tr><tr><td>J18</td><td>M.2 Key E expansion slot</td></tr><tr><td>J25</td><td>5 V DC barrel-jack power input</td></tr><tr><td>J28</td><td>Micro-USB 2.0: power input or USB device mode, depending on J48</td></tr><tr><td>J32 / J33</td><td>USB 3.0 Type-A port stacks</td></tr><tr><td>J38</td><td>PoE-related header, not a substitute for the normal power input</td></tr><tr><td>J40</td><td>8-pin button header (A02)</td></tr><tr><td>J41</td><td>40-pin expansion header</td></tr><tr><td>J43</td><td>Gigabit Ethernet (RJ45)</td></tr><tr><td>J44</td><td>3.3 V UART serial-console header (A02)</td></tr><tr><td>J48</td><td>Power-source selection jumper</td></tr><tr><td>microSD slot</td><td>Boot and operating-system storage</td></tr></table>
+<h3 id="power">Power</h3>
+<table><tr><th scope="col">Input</th><th scope="col">Supply</th><th scope="col">J48</th></tr><tr><td>Micro-USB (J28)</td><td>Regulated 5 V, at least 2 A</td><td>Open</td></tr><tr><td>Barrel jack (J25)</td><td>Regulated 5 V, 4 A recommended</td><td>Jumper installed</td></tr></table>
+<p>Barrel plug: 5.5 mm outer, 2.1 mm inner, center positive.</p>
+<h3 id="peripherals">Peripherals</h3>
+<table><tr><th scope="col">Interface</th><th scope="col">Typical use</th></tr><tr><td>USB Type-A</td><td>Storage, cameras, network adapters, keyboard, mouse</td></tr><tr><td>HDMI</td><td>Digital video and audio output</td></tr><tr><td>DisplayPort</td><td>Digital display output</td></tr><tr><td>MIPI CSI-2</td><td>Camera modules, such as compatible IMX219-based cameras</td></tr><tr><td>Fan header</td><td>Fan power, tachometer and PWM control</td></tr><tr><td>M.2 Key E</td><td>Wireless and related expansion modules</td></tr><tr><td>UART header</td><td>Serial console and low-level debugging</td></tr></table>
+<p>A camera that physically fits may still not work: it depends on the sensor, driver and software release.</p>
+<h2 id="pinout">Pinout</h2>
+<p>Disconnect power before wiring, and confirm pin 1 on your own board.</p>
+<h3 id="j41-40-pin-expansion-header">J41: 40-pin expansion header</h3>
+<p>The layout matches the Raspberry Pi-style header, but GPIO numbering, pin muxing and electrical details differ.</p>
+<table><tr><th scope="col">Pin</th><th scope="col">Function</th><th scope="col">Pin</th><th scope="col">Function</th></tr><tr><td>1</td><td>3.3 V</td><td>2</td><td>5 V</td></tr><tr><td>3</td><td>I²C SDA</td><td>4</td><td>5 V</td></tr><tr><td>5</td><td>I²C SCL</td><td>6</td><td>GND</td></tr><tr><td>7</td><td>GPIO</td><td>8</td><td>UART TX</td></tr><tr><td>9</td><td>GND</td><td>10</td><td>UART RX</td></tr><tr><td>11</td><td>GPIO</td><td>12</td><td>GPIO</td></tr><tr><td>13</td><td>GPIO</td><td>14</td><td>GND</td></tr><tr><td>15</td><td>GPIO</td><td>16</td><td>GPIO</td></tr><tr><td>17</td><td>3.3 V</td><td>18</td><td>GPIO</td></tr><tr><td>19</td><td>SPI MOSI</td><td>20</td><td>GND</td></tr><tr><td>21</td><td>SPI MISO</td><td>22</td><td>GPIO</td></tr><tr><td>23</td><td>SPI SCK</td><td>24</td><td>SPI chip select</td></tr><tr><td>25</td><td>GND</td><td>26</td><td>SPI chip select</td></tr><tr><td>27</td><td>I²C SDA</td><td>28</td><td>I²C SCL</td></tr><tr><td>29</td><td>GPIO</td><td>30</td><td>GND</td></tr><tr><td>31</td><td>GPIO</td><td>32</td><td>GPIO / PWM-capable</td></tr><tr><td>33</td><td>GPIO / PWM-capable</td><td>34</td><td>GND</td></tr><tr><td>35</td><td>I²S / audio</td><td>36</td><td>GPIO</td></tr><tr><td>37</td><td>GPIO</td><td>38</td><td>I²S / audio</td></tr><tr><td>39</td><td>GND</td><td>40</td><td>I²S / audio</td></tr></table>
+<ul><li>Hardware PWM is on pins 32 and 33, according to NVIDIA's Jetson.GPIO library.</li><li>Signal logic is <b>3.3 V</b>. Do not apply 5 V to GPIO inputs.</li><li>The 5 V and 3.3 V pins are power rails, not GPIOs.</li><li>These are typical roles. Actual functions depend on pin-mux configuration and software release.</li><li>Physical pin numbers are not Linux GPIO numbers.</li></ul>
+<h4 id="gpio-example">GPIO example</h4>
+<p>Uses NVIDIA's <code>Jetson.GPIO</code> library to toggle physical pin 12. Check the pin's current mux before connecting a circuit.</p>
+<pre><code>import Jetson.GPIO as GPIO
+import time
+
+PIN = 12  # BOARD (physical header) numbering
+
+GPIO.setmode(GPIO.BOARD)
+GPIO.setup(PIN, GPIO.OUT, initial=GPIO.LOW)
+
+try:
+    GPIO.output(PIN, GPIO.HIGH)
+    time.sleep(1)
+    GPIO.output(PIN, GPIO.LOW)
+finally:
+    GPIO.cleanup()</code></pre>
+<p>Library documentation on the board: <code>/opt/nvidia/jetson-gpio/doc/README.txt</code></p>
+<h3 id="j40-button-header-a02-only">J40: button header (A02 only)</h3>
+<table><tr><th scope="col">Pins</th><th scope="col">Function</th><th scope="col">Use</th></tr><tr><td>1–2</td><td>Power button</td><td>Momentary: powers on when auto power-on is disabled</td></tr><tr><td>3–4</td><td>Force recovery</td><td>Connect during power-on to enter recovery mode</td></tr><tr><td>5–6</td><td>Reset</td><td>Momentary: resets the system</td></tr><tr><td>7–8</td><td>Disable auto power-on</td><td>Jumper to require the power button</td></tr></table>
+<p>Use normally-open momentary buttons for power, reset and recovery. J40 is separate from the 40-pin header. The arrow mark on the board is a clue to pin 1; confirm it against NVIDIA's diagram.</p>
+<h3 id="j48-power-source-jumper">J48: power-source jumper</h3>
+<table><tr><th scope="col">J48</th><th scope="col">Power source</th></tr><tr><td>Open</td><td>Micro-USB</td></tr><tr><td>Jumper installed</td><td>Barrel jack (Micro-USB power disabled)</td></tr></table>
+<p>J48 selects the power source only. It does not disable USB in general.</p>
+<h2 id="setup">Setup</h2>
+<h3 id="1-power">1. Power</h3>
+<p>Choose one input and set J48 to match (<a href="#power">details</a>).</p>
+<ul><li><b>Micro-USB:</b> remove the J48 jumper. Use a good cable and supply, as voltage drop causes instability.</li><li><b>Barrel jack:</b> install the J48 jumper. Recommended for development, AI, cameras and USB peripherals.</li></ul>
+<p><b>Safety:</b> disconnect all power before changing J48. Never connect 12 V to the 5 V input. Do not connect more than one power source unless NVIDIA's documentation allows it. A lit power LED does not prove the supply is stable under load.</p>
+<h3 id="2-operating-system">2. Operating system</h3>
+<ol start="1"><li>Download an image (see <a href="#resources">Resources</a>) and write it to a microSD card.</li></ol>
+<ol start="2"><li>Insert the card, connect a display and power on.</li></ol>
+<ol start="3"><li>When asked for the APP partition size, the maximum uses the whole card. It does not add RAM or speed.</li></ol>
+<p>The Nano uses the older JetPack 4 / Jetson Linux R32 generation. Instructions for Orin or Xavier may not apply.</p>
+<p>Do not flash a QSPI image or update firmware just because an installer offers it. Confirm it is meant for your module and carrier board.</p>
+<pre><code>cat /etc/nv_tegra_release   # L4T release
+uname -a                    # kernel and architecture
+lsb_release -a              # Ubuntu release
+lsblk                       # block devices
+df -h /                     # root filesystem size
+nvcc --version              # CUDA compiler, if installed</code></pre>
+<h3 id="3-display">3. Display</h3>
+<p>HDMI and DisplayPort are available. If nothing appears, give the board time to boot, then check the monitor's input, cable, adapters and power before reflashing.</p>
+<h3 id="4-ethernet">4. Ethernet</h3>
+<p>The easiest way to get a reliable connection for downloads and SSH.</p>
+<pre><code>ip -br link                 # find the interface name
+sudo ethtool eth0           # link and speed (may need installing)
+ip addr show eth0
+ping -c 4 1.1.1.1           # connectivity
+ping -c 4 nvidia.com        # DNS</code></pre>
+<h3 id="5-wi-fi">5. Wi-Fi</h3>
+<p>Add an M.2 Key E card (may also provide Bluetooth) or a USB adapter, which is usually simpler. Check that the chipset has a driver for your JetPack release; some need extra drivers or firmware.</p>
+<pre><code>ip -br link
+iw dev                      # wireless devices
+rfkill list                 # radio status
+ip addr
+ip route
+nmcli device status
+nmcli device wifi list</code></pre>
+<p>If <code>iw dev</code> shows nothing, check the adapter, driver, firmware and kernel logs before changing network settings.</p>
+<h3 id="6-power-modes">6. Power modes</h3>
+<pre><code>sudo nvpmodel -q            # current mode
+sudo nvpmodel -h            # usage
+cat /etc/nvpmodel.conf      # mode definitions
+sudo tegrastats             # system statistics</code></pre>
+<p>Mode <code>0</code> is not necessarily the highest-performance mode. Check the definitions.</p>
+<h3 id="7-diagnostic-checklist">7. Diagnostic checklist</h3>
+<ul><li>[ ] Board revision (A02 or B01)</li><li>[ ] Power input and J48 setting</li><li>[ ] Power LED stays lit</li><li>[ ] microSD card and L4T version</li><li>[ ] HDMI or DisplayPort output</li><li>[ ] Ethernet and wireless interfaces</li><li>[ ] GPIO pin and voltage level before wiring</li><li>[ ] J40 pin numbering before attaching switches</li></ul>
+<pre><code>dmesg | tail -n 100         # kernel messages
+lsusb
+lspci
+lsblk
+df -h
+ip -br addr</code></pre>
+<h2 id="resources">Resources</h2>
+<ul><li><a href="https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit">Getting started, including the OS image download</a></li><li><a href="https://developer.download.nvidia.com/assets/embedded/secure/jetson/Nano/docs/NV_Jetson_Nano_Developer_Kit_User_Guide.pdf">Developer Kit User Guide (PDF)</a>: the reference for electrical limits and pinouts</li><li><a href="https://developer.nvidia.com/embedded/jetson-nano">Jetson Nano product specifications</a></li><li><a href="https://developer.nvidia.com/embedded/jetpack">JetPack SDK</a></li><li><a href="https://docs.nvidia.com/jetson/archives/">Jetson Linux documentation archive</a></li><li><a href="https://github.com/NVIDIA/jetson-gpio">Jetson.GPIO library</a></li></ul>
+</main>
+</body>
+</html>

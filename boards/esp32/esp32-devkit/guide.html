@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-DevKitC V4</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<h1 id="esp32-devkitc-v4">ESP32-DevKitC V4</h1>
+<p>The common starter board for the original ESP32, with Wi-Fi and Bluetooth.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">Page</th><th scope="col">Contents</th></tr><tr><td><a href="#specifications">Specifications</a></td><td>Processor, memory, connectors, power</td></tr><tr><td><a href="#pinout">Pinout</a></td><td>Headers, pins, voltage levels</td></tr><tr><td><a href="#setup">Setup</a></td><td>Power, toolchain, first run</td></tr><tr><td><a href="#resources">Resources</a></td><td>Official documentation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>All these pages for a browser</td></tr></table>
+<h2 id="protocols">Protocols</h2>
+<table><tr><th scope="col">Protocol</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../../protocols/gpio/README.md">GPIO</a></td><td>J2 and J3 headers</td></tr><tr><td><a href="../../../protocols/uart/README.md">UART</a></td><td>TX (GPIO1), RX (GPIO3)</td></tr><tr><td><a href="../../../protocols/i2c/README.md">I2C</a></td><td>SDA 21, SCL 22</td></tr><tr><td><a href="../../../protocols/spi/README.md">SPI</a></td><td>SS 5, MOSI 23, MISO 19, SCK 18</td></tr><tr><td><a href="../../../protocols/pwm/README.md">PWM</a></td><td>header GPIOs</td></tr><tr><td><a href="../../../protocols/wifi/README.md">Wi-Fi</a></td><td>onboard</td></tr><tr><td><a href="../../../protocols/bluetooth/README.md">Bluetooth</a></td><td>onboard, Classic and LE</td></tr><tr><td><a href="../../../protocols/can/README.md">CAN</a></td><td>TWAI controller, needs a transceiver</td></tr><tr><td><a href="../../../protocols/usb/README.md">USB</a></td><td>Micro-USB through a bridge</td></tr></table>
+<h2 id="apps">Apps</h2>
+<table><tr><th scope="col">App</th><th scope="col">What it shows</th></tr><tr><td><a href="../../../apps/blink/README.md">Blink</a></td><td>GPIO output</td></tr></table>
+<p>Sources checked: December 2026. Tested on hardware: no.</p>
+<h2 id="specifications">Specifications</h2>
+<table><tr><th scope="col">Area</th><th scope="col">Details</th></tr><tr><td>Module</td><td>ESP32-WROOM-32E (other variants differ)</td></tr><tr><td>CPU</td><td>Dual-core Xtensa LX6, up to 240 MHz</td></tr><tr><td>Memory</td><td>520 KB SRAM, 448 KB ROM, 16 KB RTC SRAM; 4, 8 or 16 MB flash; 2 MB PSRAM on R2 modules</td></tr><tr><td>Wireless</td><td>2.4 GHz Wi-Fi 802.11 b/g/n; Bluetooth 4.2 Classic and LE</td></tr><tr><td>Peripherals</td><td>3 × UART, 2 × I2C, SPI, I2S, LED and motor PWM, 12-bit ADC, two 8-bit DACs, touch, TWAI (CAN)</td></tr><tr><td>USB</td><td>Micro-USB through a USB-to-UART bridge</td></tr><tr><td>Logic voltage</td><td>3.3 V</td></tr></table>
+<h3 id="power">Power</h3>
+<p>Use <b>only one</b>: USB (default), the 5V and GND pins, or the 3V3 and GND pins. Combining them can damage the board or supply.</p>
+<h3 id="electrical-limits-module">Electrical limits (module)</h3>
+<ul><li>Supply 3.0–3.6 V; the supply should deliver at least 0.5 A</li><li>Input high from 0.75 × VDD, input low up to 0.25 × VDD</li><li>Wi-Fi transmit peaks reach about 380 mA</li></ul>
+<h2 id="pinout">Pinout</h2>
+<p>Disconnect power before wiring. Logic is <b>3.3 V</b>.</p>
+<h3 id="headers">Headers</h3>
+<table><tr><th scope="col">GPIO</th><th scope="col">Notes</th></tr><tr><td>34, 35, 36 (VP), 39 (VN)</td><td>Input only</td></tr><tr><td>25, 26</td><td>DAC</td></tr><tr><td>32, 33</td><td>ADC1, touch, 32 kHz crystal</td></tr><tr><td>1, 3</td><td>UART0 TX, RX</td></tr><tr><td>0</td><td>Boot</td></tr><tr><td>6–11</td><td>Connected to flash: do not use</td></tr><tr><td>16, 17</td><td>Free on WROOM and SOLO-1 modules, reserved on WROVER</td></tr><tr><td>2, 4, 12–15</td><td>ADC2 and touch</td></tr><tr><td>5, 18, 19, 21, 22, 23, 27</td><td>General I/O</td></tr></table>
+<h3 id="strapping-pins">Strapping pins</h3>
+<p>Their level at reset affects how the chip boots, so be careful what you wire to them.</p>
+<table><tr><th scope="col">GPIO</th><th scope="col">Default</th><th scope="col">Controls</th></tr><tr><td>0</td><td>pull-up</td><td>Boot mode: low with GPIO2 low enters download mode</td></tr><tr><td>2</td><td>pull-down</td><td>Boot mode</td></tr><tr><td>12</td><td>pull-down</td><td>Flash voltage: keep low at power-on</td></tr><tr><td>15</td><td>pull-up</td><td>Boot log on UART0</td></tr><tr><td>5</td><td>pull-up</td><td>SDIO timing</td></tr></table>
+<h3 id="default-pins-in-the-arduino-core">Default pins in the Arduino core</h3>
+<p>I2C, SPI and UART can be moved to other pins in software. The <a href="https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h">Arduino core</a> uses:</p>
+<table><tr><th scope="col">Bus</th><th scope="col">Pins</th></tr><tr><td>I2C</td><td>SDA 21, SCL 22</td></tr><tr><td>SPI</td><td>SS 5, MOSI 23, MISO 19, SCK 18</td></tr><tr><td>UART0</td><td>TX 1, RX 3</td></tr></table>
+<p>On R2 (PSRAM) modules GPIO16 is not available.</p>
+<h2 id="setup">Setup</h2>
+<h3 id="1-what-you-need">1. What you need</h3>
+<ul><li>A Micro-USB <b>data</b> cable (charge-only cables will not program the board)</li></ul>
+<h3 id="2-install-the-toolchain">2. Install the toolchain</h3>
+<p>Follow the <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html">ESP-IDF get started guide</a> and choose your chip.</p>
+<h3 id="3-first-run">3. First run</h3>
+<p>In a terminal with the ESP-IDF environment activated:</p>
+<pre><code>mkdir -p ~/esp &amp;&amp; cd ~/esp
+cp -r $IDF_PATH/examples/get-started/hello_world .
+cd hello_world
+idf.py set-target esp32
+idf.py build
+idf.py -p PORT flash monitor</code></pre>
+<p>Replace <code>PORT</code> with the serial port (<code>/dev/cu.*</code> on macOS, <code>/dev/tty*</code> on Linux). Exit the monitor with <code>Ctrl+]</code>.</p>
+<h3 id="4-troubleshooting">4. Troubleshooting</h3>
+<p>If flashing fails, hold <b>Boot</b>, press <b>Reset</b> (labelled EN on some boards), then release to enter download mode.</p>
+<h2 id="resources">Resources</h2>
+<ul><li><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html">Board user guide</a></li><li><a href="https://www.espressif.com/en/products/socs/esp32">ESP32 product page</a></li><li><a href="https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf">ESP32-WROOM-32E datasheet (PDF)</a></li><li><a href="https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h">Arduino core pin definitions</a></li></ul>
+</main>
+</body>
+</html>

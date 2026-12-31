@@ -4,6 +4,17 @@
 
 Turn an LED on and off: the first test that the toolchain, the board and a GPIO pin work.
 
+## Files in this folder
+
+| File | Contents |
+|---|---|
+| `README.md` (this page) | The full explanation |
+| [guide.html](guide.html) | The same explanation for a browser |
+| [arduino/blink.ino](arduino/blink.ino) | Arduino sketch |
+| [esp32/blink.ino](esp32/blink.ino) | ESP32 sketch |
+| [raspberry-pi/blink.py](raspberry-pi/blink.py) | Raspberry Pi script |
+| [jetson/blink.py](jetson/blink.py) | Jetson script |
+
 ## Protocols used
 
 [GPIO](../../protocols/gpio/README.md)

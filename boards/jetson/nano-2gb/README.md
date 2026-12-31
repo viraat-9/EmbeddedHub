@@ -2,12 +2,15 @@
 
 A lower-cost Jetson Nano with 2 GB of memory. **End-of-life: no longer sold.** It differs from the [4 GB kit](../nano-4gb/README.md) in power input, ports and button header.
 
+## Files in this folder
+
 | Page | Contents |
 |---|---|
 | [Specifications](specifications.md) | Processor, memory, connectors, power |
 | [Pinout](pinout.md) | Headers, pins, voltage levels |
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
+| [guide.html](guide.html) | All these pages for a browser |
 
 ## Protocols
 
