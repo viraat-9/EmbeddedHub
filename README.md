@@ -142,6 +142,7 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | DP | DisplayPort |
 | DSI | Display Serial Interface |
 | EEPROM | Electrically erasable programmable read-only memory |
+| ES | Embedded Systems, as in OpenGL ES |
 | EOF, SOF | End of frame, start of frame |
 | ESP-IDF | Espressif IoT Development Framework |
 | FCS | Frame check sequence |
@@ -156,6 +157,8 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | HAT | Hardware Attached on Top (Raspberry Pi add-on board) |
 | HCI | Host Controller Interface (Bluetooth) |
 | HDMI | High-Definition Multimedia Interface |
+| H.264, H.265 | Video compression standards |
+| HDR | High dynamic range |
 | HEVC | High Efficiency Video Coding (H.265) |
 | HTML | HyperText Markup Language |
 | I2C | Inter-Integrated Circuit |
