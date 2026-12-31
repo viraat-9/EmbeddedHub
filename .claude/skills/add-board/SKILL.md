@@ -11,7 +11,7 @@ Follow `CLAUDE.md` for layout and content rules.
 2. **Gather sources:** the user's notes and the manufacturer's documentation. Do not fill in specifications from memory.
 3. **Copy the template:** `templates/board/` to `boards/<platform>/<board>/`, in lowercase with hyphens. Fill every placeholder, and delete sections and folders that do not apply.
 4. **Sort protocols:** for each one the board has:
-   - `protocols/<name>.md` exists: add the board to its table and link it.
+   - `protocols/<name>.md` or `protocols/<name>/` exists: add the board to its table and link it.
    - Another board has it too: create the shared page from `templates/protocol.md` and link both boards.
    - Only this board has it: keep it in the board's `protocols/`.
 5. **Sort apps the same way,** using `apps/`, `templates/app.md` and the board's `projects/`.

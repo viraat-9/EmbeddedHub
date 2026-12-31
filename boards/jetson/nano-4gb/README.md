@@ -29,7 +29,7 @@ Check the revision printed on your board before wiring. The J40 pin mapping does
 | [SPI](../../../protocols/spi.md) | pins 19, 21, 23, 24, 26 |
 | [PWM](../../../protocols/pwm.md) | pins 32, 33 |
 | [Wi-Fi](../../../protocols/wifi.md) | add-on M.2 card or USB adapter |
-| [Ethernet](../../../protocols/ethernet.md) | Gigabit port (J43) |
+| [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port (J43) |
 
 ## Apps
 

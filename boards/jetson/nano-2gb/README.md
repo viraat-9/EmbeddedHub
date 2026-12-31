@@ -18,7 +18,7 @@ A lower-cost Jetson Nano with 2 GB of memory. **End-of-life: no longer sold.** I
 | [I2C](../../../protocols/i2c.md) | two buses on J6 |
 | [SPI](../../../protocols/spi.md) | two buses on J6 |
 | [Wi-Fi](../../../protocols/wifi.md) | USB adapter, included in some regions |
-| [Ethernet](../../../protocols/ethernet.md) | Gigabit port |
+| [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port |
 
 
 

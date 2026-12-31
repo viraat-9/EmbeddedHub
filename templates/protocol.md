@@ -4,7 +4,13 @@
 
 ## How it works
 
+## Basic words
+
 ## Wires and voltage
+
+## Frame
+
+## Try it
 
 ## Boards
 
@@ -15,3 +21,5 @@
 ## Common mistakes
 
 ## Apps that use it
+
+## Exercises

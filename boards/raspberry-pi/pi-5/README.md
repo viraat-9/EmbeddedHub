@@ -22,7 +22,7 @@ Details were taken from Raspberry Pi's documentation in December 2026 and have n
 | [PWM](../../../protocols/pwm.md) | pins 32, 33 |
 | [Wi-Fi](../../../protocols/wifi.md) | onboard 802.11ac |
 | [Bluetooth](../../../protocols/bluetooth.md) | onboard 5.0 |
-| [Ethernet](../../../protocols/ethernet.md) | Gigabit port |
+| [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port |
 
 ## Apps
 

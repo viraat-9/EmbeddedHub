@@ -12,6 +12,6 @@ Protocols and interfaces that at least two boards have.
 | [CAN](can.md) | 3 |
 | [Wi-Fi](wifi.md) | 9 |
 | [Bluetooth](bluetooth.md) | 6 |
-| [Ethernet](ethernet.md) | 5 |
+| [Ethernet](ethernet/README.md) | 5 |
 
 Camera (MIPI), PCIe and USB pages are not written yet.
