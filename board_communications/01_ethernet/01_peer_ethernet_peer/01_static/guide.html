@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect two boards with Ethernet, from the basics</title>
+<style>
+  :root { color-scheme: light dark; --line: #8886; --box: #8881; --accent: #2f7de1; }
+  body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { line-height: 1.25; }
+  h2 { margin-top: 2.5rem; border-bottom: 1px solid var(--line); }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 6px; padding: .8rem; overflow-x: auto; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid var(--line); padding: .35rem .7rem; text-align: left; vertical-align: top; }
+  .where { font-weight: 600; margin-bottom: -.5rem; }
+  svg { width: 100%; height: auto; fill: currentColor; }
+</style>
+</head>
+<body>
+
+<h1>Connect two boards with Ethernet, from the basics</h1>
+<p>You will join two boards with one cable, give each an address, and send data between them.
+These steps have not been tested on hardware yet.</p>
+
+<svg viewBox="0 0 640 150" role="img" aria-label="Board A at 192.168.50.1 joined by an Ethernet cable to board B at 192.168.50.2">
+  <rect x="10" y="30" width="200" height="90" rx="10" fill="none" stroke="currentColor"/>
+  <rect x="430" y="30" width="200" height="90" rx="10" fill="none" stroke="currentColor"/>
+  <line x1="210" y1="75" x2="430" y2="75" stroke="#2f7de1" stroke-width="4"/>
+  <g text-anchor="middle">
+    <text x="110" y="68" font-weight="bold">Board A</text><text x="110" y="94">192.168.50.1</text>
+    <text x="530" y="68" font-weight="bold">Board B</text><text x="530" y="94">192.168.50.2</text>
+    <text x="320" y="62">Ethernet cable</text>
+  </g>
+</svg>
+
+<h2>1. The basic ideas</h2>
+<table>
+  <tr><th>Word</th><th>Meaning</th></tr>
+  <tr><td>Network</td><td>Devices that can send data to each other. Two boards and a cable are already one.</td></tr>
+  <tr><td>Ethernet</td><td>The wired way of networking: the cable, the socket and the rules for sending data over them.</td></tr>
+  <tr><td>Interface</td><td>A network connection point on a board. The Ethernet socket is often called <code>eth0</code>, Wi-Fi <code>wlan0</code>.</td></tr>
+  <tr><td>IP address</td><td>The number that identifies an interface, such as <code>192.168.50.1</code>. Think of a house number.</td></tr>
+  <tr><td>Netmask, <code>/24</code></td><td>Says which part of the address names the street. With <code>/24</code> it is the first three numbers, <code>192.168.50</code>. The last number is the house.</td></tr>
+  <tr><td>Static address</td><td>You choose it, and it stays.</td></tr>
+  <tr><td>Dynamic address</td><td>A DHCP server, usually in your router, hands it out, and it can change.</td></tr>
+  <tr><td>Gateway</td><td>The way out to other networks. Two boards on one cable need none.</td></tr>
+  <tr><td>Port</td><td>A number that picks one program on a device, like a flat number in a building.</td></tr>
+</table>
+<p>There is no router between the two boards, so nobody hands out addresses. That is why we set static ones.</p>
+
+<h2>2. What you need</h2>
+<ul>
+  <li>Two boards with Ethernet, such as a Raspberry Pi 4, Raspberry Pi 5 or Jetson</li>
+  <li>One ordinary Ethernet cable</li>
+  <li>A way to type on each board: keyboard and screen, Wi-Fi or a serial console</li>
+</ul>
+
+<h2>3. Set it up</h2>
+<p>For Raspberry Pi OS Bookworm or later, and Jetson. If you are logged in over this Ethernet port, you will be disconnected.</p>
+<p>Plug in the cable, then on each board find the interface name:</p>
+<pre><code>nmcli device status</code></pre>
+<p>If it is not <code>eth0</code>, use your name in the commands below.</p>
+
+<p class="where">On board A</p>
+<pre><code>sudo nmcli connection add type ethernet ifname eth0 con-name peer-static \
+  ipv4.method manual ipv4.addresses 192.168.50.1/24 \
+  connection.autoconnect-priority 10
+sudo nmcli connection up peer-static</code></pre>
+
+<p class="where">On board B</p>
+<pre><code>sudo nmcli connection add type ethernet ifname eth0 con-name peer-static \
+  ipv4.method manual ipv4.addresses 192.168.50.2/24 \
+  connection.autoconnect-priority 10
+sudo nmcli connection up peer-static</code></pre>
+
+<table>
+  <tr><th>Part</th><th>What it does</th></tr>
+  <tr><td><code>sudo</code></td><td>Runs the command as administrator.</td></tr>
+  <tr><td><code>con-name peer-static</code></td><td>Names these saved settings.</td></tr>
+  <tr><td><code>ipv4.method manual</code></td><td>Static: do not ask a DHCP server.</td></tr>
+  <tr><td><code>autoconnect-priority 10</code></td><td>Prefer these settings over the default ones after a reboot.</td></tr>
+</table>
+<p>If your home network already uses <code>192.168.50.x</code>, pick another range, such as <code>192.168.60.x</code>.</p>
+
+<h2>4. Check the link</h2>
+<p class="where">On board A</p>
+<pre><code>ping -c 4 192.168.50.2</code></pre>
+<p><code>ping</code> sends a small message and waits for the answer. Lines beginning <code>64 bytes from 192.168.50.2</code> mean it works.</p>
+
+<h2>5. Use it</h2>
+<p>Replace <code>&lt;user&gt;</code> with the user name on board B.</p>
+
+<h3>Control board B from board A</h3>
+<p>SSH must be enabled on board B (on Raspberry Pi: <code>sudo raspi-config</code>, then Interface Options).</p>
+<pre><code>ssh &lt;user&gt;@192.168.50.2</code></pre>
+<p>Type <code>exit</code> to come back.</p>
+
+<h3>Copy a file to board B</h3>
+<pre><code>echo "hello" &gt; note.txt
+scp note.txt &lt;user&gt;@192.168.50.2:~/</code></pre>
+
+<h3>Send messages between your own programs</h3>
+<p class="where">On board B, save as <code>receiver.py</code></p>
+<pre><code>import socket
+
+with socket.create_server(("192.168.50.2", 5000)) as server:
+    print("Waiting for messages, Ctrl+C to stop")
+    while True:
+        connection, address = server.accept()
+        with connection, connection.makefile() as lines:
+            for line in lines:
+                print(address[0], "says:", line.strip())
+                connection.sendall(b"got it\n")</code></pre>
+
+<p class="where">On board A, save as <code>sender.py</code></p>
+<pre><code>import socket
+
+with socket.create_connection(("192.168.50.2", 5000), timeout=5) as connection:
+    connection.sendall(b"hello from board A\n")
+    print(connection.recv(1024).decode().strip())</code></pre>
+
+<p>Run <code>python3 receiver.py</code> on board B first, then <code>python3 sender.py</code> on board A. Board A prints <code>got it</code>.
+Here <code>5000</code> is the port. To send a sensor reading, put it in place of the hello text.</p>
+
+<h3>Measure the speed</h3>
+<p>Install <code>iperf3</code> on both boards while they have internet: <code>sudo apt install iperf3</code>.</p>
+<pre><code># board B
+iperf3 -s
+
+# board A
+iperf3 -c 192.168.50.2</code></pre>
+
+<h2>6. If it does not work</h2>
+<table>
+  <tr><th>You see</th><th>Try</th></tr>
+  <tr><td>No lights on the socket</td><td>Reseat or swap the cable, and check both boards have power.</td></tr>
+  <tr><td>No reply to <code>ping</code></td><td>Run <code>ip -4 addr show</code> on both and check the addresses and <code>/24</code>.</td></tr>
+  <tr><td>Address missing</td><td><code>sudo nmcli connection up peer-static</code></td></tr>
+  <tr><td><code>Connection refused</code></td><td>The network works, but the program (SSH or <code>receiver.py</code>) is not running on board B.</td></tr>
+</table>
+
+<h2>7. Undo it</h2>
+<pre><code>sudo nmcli connection delete peer-static</code></pre>
+
+<h2>Only one board?</h2>
+<p>Use your computer as the other end: set its Ethernet port to manual IPv4, address <code>192.168.50.2</code>, netmask <code>255.255.255.0</code>, router empty.
+On macOS: System Settings, Network, your Ethernet adapter, Details, TCP/IP. Then run <code>ping 192.168.50.1</code> from the computer.
+For the programs above, run <code>receiver.py</code> on the computer and <code>sender.py</code> on the board.</p>
+
+</body>
+</html>

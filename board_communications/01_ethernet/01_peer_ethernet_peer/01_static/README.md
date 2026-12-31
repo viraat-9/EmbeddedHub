@@ -2,6 +2,13 @@
 
 Two boards, one Ethernet cable, no router or switch.
 
+New to networking? Open [guide.html](guide.html) in a browser. It starts from the basics and shows how to use the link.
+
+```mermaid
+flowchart LR
+    A["Board A<br/>eth0: 192.168.50.1/24"] <-->|Ethernet cable| B["Board B<br/>eth0: 192.168.50.2/24"]
+```
+
 ## What "static" means
 
 Every device on an IP network needs an address. It can get one in two ways:
