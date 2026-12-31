@@ -1,3 +1,4 @@
+"""Blink an LED on GPIO17. Run: python3 blink.py"""
 from signal import pause
 
 from gpiozero import LED

@@ -17,7 +17,8 @@ def build_frame(destination, source, text):
     if len(payload) > 1500:
         raise ValueError("payload is limited to 1500 bytes")
     payload = payload.ljust(46, b"\x00")  # pad to the minimum size
-    return mac_bytes(destination) + mac_bytes(source) + ETHERTYPE.to_bytes(2, "big") + payload
+    header = mac_bytes(destination) + mac_bytes(source)
+    return header + ETHERTYPE.to_bytes(2, "big") + payload
 
 
 def main():

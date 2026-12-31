@@ -16,33 +16,35 @@ table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid var(--line);
 .frame small{display:block}.phy{background:#8883}.hdr{background:#2f7de144}.data{background:#2faa5544;flex-grow:4!important}</style>
 </head>
 <body>
+<main>
 <h1>Ethernet</h1>
 <p>Ethernet is the usual way to connect devices by cable. This page starts from zero and ends with you sending your own frame. It applies to any board; examples use a Raspberry Pi.</p>
-<p>The same text in Markdown is in <a href="README.md">README.md</a>.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col">When to use it</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation in Markdown</td><td>Reading on GitHub or in an editor</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation with a drawing of the frame</td><td>Reading offline in a browser</td></tr><tr><td><a href="examples/send_frame.py">examples/send_frame.py</a></td><td>Sends one frame</td><td>Section 9</td></tr><tr><td><a href="examples/receive_frame.py">examples/receive_frame.py</a></td><td>Prints the frames received</td><td>Section 9</td></tr></table>
 <h2>1. Basic words</h2>
-<table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Bit</td><td>A single 0 or 1</td></tr><tr><td>Byte</td><td>8 bits. Network documents also call it an octet</td></tr><tr><td>Hexadecimal</td><td>A short way to write bytes with 0-9 and a-f. One byte is two characters, so <code>ff</code> is 255. <code>0x</code> marks a hex number</td></tr><tr><td>Protocol</td><td>Rules that both sides follow so that bytes make sense</td></tr><tr><td>Frame</td><td>One package of bytes sent over Ethernet, with addresses on the front and a check on the end</td></tr><tr><td>Interface</td><td>A network connection point, such as <code>eth0</code>, the Ethernet socket on a Raspberry Pi</td></tr></table>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Bit</td><td>A single 0 or 1</td></tr><tr><td>Byte</td><td>8 bits. Network documents also call it an octet</td></tr><tr><td>Hexadecimal</td><td>A short way to write bytes with 0-9 and a-f. One byte is two characters, so <code>ff</code> is 255. <code>0x</code> marks a hex number</td></tr><tr><td>Protocol</td><td>Rules that both sides follow so that bytes make sense</td></tr><tr><td>Frame</td><td>One package of bytes sent over Ethernet, with addresses on the front and a check on the end</td></tr><tr><td>Interface</td><td>A network connection point, such as <code>eth0</code>, the Ethernet socket on a Raspberry Pi</td></tr></table>
 <p>Think of a frame as an envelope: it says who it is for and who sent it, holds some content, and can be checked for damage.</p>
 <h2>2. The cable and the link</h2>
 <p>An Ethernet cable holds four twisted pairs of wires and ends in an RJ45 plug. Twisting the pairs reduces interference. A copper cable run can be up to 100 m.</p>
-<table><tr><th>Name</th><th>Speed</th><th>Wire pairs used</th></tr><tr><td>10BASE-T</td><td>10 Mbit/s</td><td>2</td></tr><tr><td>100BASE-TX</td><td>100 Mbit/s</td><td>2</td></tr><tr><td>1000BASE-T (gigabit)</td><td>1000 Mbit/s</td><td>4</td></tr></table>
+<table><tr><th scope="col">Name</th><th scope="col">Speed</th><th scope="col">Wire pairs used</th></tr><tr><td>10BASE-T</td><td>10 Mbit/s</td><td>2</td></tr><tr><td>100BASE-TX</td><td>100 Mbit/s</td><td>2</td></tr><tr><td>1000BASE-T (gigabit)</td><td>1000 Mbit/s</td><td>4</td></tr></table>
 <p>When you plug in, the two ends agree on a speed. This is auto-negotiation. Modern links are full duplex: both ends can send at the same time.</p>
 <p>Two chips do the work on a board:</p>
 <ul><li><b>MAC</b> (media access controller): builds and checks frames</li><li><b>PHY</b> (physical layer chip): turns bits into electrical signals on the cable</li></ul>
 <h2>3. Who is connected to whom</h2>
-<div class="row"><div class="box ">Board A<br>Board B<br>Computer</div><span>&harr;</span><div class="box ">Switch</div><span>&harr;</span><div class="box ">Router</div><span>&harr;</span><div class="box ">Internet</div></div>
-<table><tr><th>Device</th><th>What it does</th></tr><tr><td>Switch</td><td>Connects devices in one local network. It learns which address is on which socket and forwards frames there</td></tr><tr><td>Router</td><td>Connects one network to another, such as your home to the internet</td></tr></table>
+<div class="row" role="img" aria-label="Board A, board B and a computer connect to a switch, then a router, then the internet"><div class="box ">Board A<br>Board B<br>Computer</div><span>&harr;</span><div class="box ">Switch</div><span>&harr;</span><div class="box ">Router</div><span>&harr;</span><div class="box ">Internet</div></div>
+<table><tr><th scope="col">Device</th><th scope="col">What it does</th></tr><tr><td>Switch</td><td>Connects devices in one local network. It learns which address is on which socket and forwards frames there</td></tr><tr><td>Router</td><td>Connects one network to another, such as your home to the internet</td></tr></table>
 <p>Two devices can also connect <a href="../../board_communications/01_ethernet/01_peer_ethernet_peer/01_static/guide.html">directly with one cable</a>.</p>
 <h2>4. MAC addresses</h2>
 <p>Every Ethernet interface has a MAC address of 6 bytes, written like <code>02:00:00:12:34:56</code>. The first 3 bytes of a factory address usually identify the manufacturer.</p>
-<table><tr><th>Kind</th><th>Looks like</th><th>Who receives it</th></tr><tr><td>Unicast</td><td>first byte is even</td><td>one interface</td></tr><tr><td>Multicast</td><td>first byte is odd</td><td>a group</td></tr><tr><td>Broadcast</td><td><code>ff:ff:ff:ff:ff:ff</code></td><td>everyone on the local network</td></tr></table>
+<table><tr><th scope="col">Kind</th><th scope="col">Looks like</th><th scope="col">Who receives it</th></tr><tr><td>Unicast</td><td>first byte is even</td><td>one interface</td></tr><tr><td>Multicast</td><td>first byte is odd</td><td>a group</td></tr><tr><td>Broadcast</td><td><code>ff:ff:ff:ff:ff:ff</code></td><td>everyone on the local network</td></tr></table>
 <p>A MAC address only matters inside the local network. A router does not carry it further.</p>
 <h2>5. The frame</h2>
-<div class="frame"><div class="phy"><b>Preamble</b><small>7</small></div><div class="phy"><b>SFD</b><small>1</small></div><div class="hdr"><b>Destination</b><small>6</small></div><div class="hdr"><b>Source</b><small>6</small></div><div class="hdr"><b>Type</b><small>2</small></div><div class="data"><b>Payload</b><small>46&ndash;1500</small></div><div class="hdr"><b>FCS</b><small>4</small></div></div><p><small>Sizes in bytes. The 64 to 1518 byte frame is everything after SFD.</small></p>
-<table><tr><th>Field</th><th>Size in bytes</th><th>What it holds</th></tr><tr><td>Preamble</td><td>7</td><td>A repeating pattern that lets the receiver get in step</td></tr><tr><td>Start frame delimiter</td><td>1</td><td>Marks that the frame starts now</td></tr><tr><td>Destination MAC</td><td>6</td><td>Who it is for</td></tr><tr><td>Source MAC</td><td>6</td><td>Who sent it</td></tr><tr><td>EtherType or length</td><td>2</td><td>What the payload is (1536 and above), or its length (1500 and below)</td></tr><tr><td>Payload</td><td>46 to 1500</td><td>The data. Short data is padded with zeros up to 46</td></tr><tr><td>FCS (frame check sequence)</td><td>4</td><td>A CRC-32 calculated over destination to payload</td></tr></table>
+<div class="frame" role="img" aria-label="Frame layout: preamble, SFD, destination, source, type, payload, FCS"><div class="phy"><b>Preamble</b><small>7</small></div><div class="phy"><b>SFD</b><small>1</small></div><div class="hdr"><b>Destination</b><small>6</small></div><div class="hdr"><b>Source</b><small>6</small></div><div class="hdr"><b>Type</b><small>2</small></div><div class="data"><b>Payload</b><small>46&ndash;1500</small></div><div class="hdr"><b>FCS</b><small>4</small></div></div><p><small>Sizes in bytes. The 64 to 1518 byte frame is everything after SFD.</small></p>
+<table><tr><th scope="col">Field</th><th scope="col">Size in bytes</th><th scope="col">What it holds</th></tr><tr><td>Preamble</td><td>7</td><td>A repeating pattern that lets the receiver get in step</td></tr><tr><td>Start frame delimiter</td><td>1</td><td>Marks that the frame starts now</td></tr><tr><td>Destination MAC</td><td>6</td><td>Who it is for</td></tr><tr><td>Source MAC</td><td>6</td><td>Who sent it</td></tr><tr><td>EtherType or length</td><td>2</td><td>What the payload is (1536 and above), or its length (1500 and below)</td></tr><tr><td>Payload</td><td>46 to 1500</td><td>The data. Short data is padded with zeros up to 46</td></tr><tr><td>FCS (frame check sequence)</td><td>4</td><td>A CRC-32 calculated over destination to payload</td></tr></table>
 <p>After each frame the line stays idle for at least 12 byte times, the interframe gap.</p>
 <p>A frame is <b>64 to 1518 bytes</b>, counted from destination to FCS. A VLAN tag, which splits one network into several, adds 4 bytes.</p>
 <p>Common EtherType values:</p>
-<table><tr><th>Value</th><th>Payload</th></tr><tr><td><code>0x0800</code></td><td>IPv4</td></tr><tr><td><code>0x0806</code></td><td>ARP</td></tr><tr><td><code>0x86dd</code></td><td>IPv6</td></tr><tr><td><code>0x8100</code></td><td>VLAN tag follows</td></tr><tr><td><code>0x88b5</code></td><td>Local experiments (used below)</td></tr></table>
+<table><tr><th scope="col">Value</th><th scope="col">Payload</th></tr><tr><td><code>0x0800</code></td><td>IPv4</td></tr><tr><td><code>0x0806</code></td><td>ARP</td></tr><tr><td><code>0x86dd</code></td><td>IPv6</td></tr><tr><td><code>0x8100</code></td><td>VLAN tag follows</td></tr><tr><td><code>0x88b5</code></td><td>Local experiments (used below)</td></tr></table>
 <p>If the receiver's CRC does not match the FCS, it throws the frame away. Ethernet does not send it again.</p>
 <h3>A real example</h3>
 <p>A frame carrying the text <code>hi</code>, sent to everyone:</p>
@@ -58,9 +60,9 @@ xx xx xx xx         FCS, added by the hardware</code></pre>
 <h2>6. What travels inside</h2>
 <p>Ethernet only moves frames between MAC addresses. Programs usually use more layers, each wrapped inside the one below.</p>
 <div class="col"><div class="box ">Your data</div><span>&darr;</span><div class="box ">TCP or UDP adds port numbers</div><span>&darr;</span><div class="box ">IP adds IP addresses</div><span>&darr;</span><div class="box ">Ethernet adds MAC addresses and FCS</div><span>&darr;</span><div class="box ">Signals on the cable</div></div>
-<table><tr><th>Protocol</th><th>Job</th></tr><tr><td>IP</td><td>Gets a packet to an address, even across networks</td></tr><tr><td>TCP</td><td>Reliable, ordered stream. Resends what is lost</td></tr><tr><td>UDP</td><td>Single messages, no resending. Low delay</td></tr><tr><td>ARP</td><td>Finds the MAC address that belongs to an IPv4 address</td></tr></table>
+<table><tr><th scope="col">Protocol</th><th scope="col">Job</th></tr><tr><td>IP</td><td>Gets a packet to an address, even across networks</td></tr><tr><td>TCP</td><td>Reliable, ordered stream. Resends what is lost</td></tr><tr><td>UDP</td><td>Single messages, no resending. Low delay</td></tr><tr><td>ARP</td><td>Finds the MAC address that belongs to an IPv4 address</td></tr></table>
 <p>Before board A can send to <code>192.168.50.2</code>, it asks who has that address:</p>
-<table><tr><th>Step</th><th>Direction</th><th>Message</th></tr><tr><td>1</td><td>A &rarr; everyone</td><td>ARP request: who has 192.168.50.2?</td></tr><tr><td>2</td><td>B &rarr; A</td><td>ARP reply: 192.168.50.2 is at my MAC address</td></tr><tr><td>3</td><td>A &rarr; B</td><td>IPv4 frame to that MAC address</td></tr></table>
+<table><tr><th scope="col">Step</th><th scope="col">Direction</th><th scope="col">Message</th></tr><tr><td>1</td><td>A &rarr; everyone</td><td>ARP request: who has 192.168.50.2?</td></tr><tr><td>2</td><td>B &rarr; A</td><td>ARP reply: 192.168.50.2 is at my MAC address</td></tr><tr><td>3</td><td>A &rarr; B</td><td>IPv4 frame to that MAC address</td></tr></table>
 <h2>7. Look at your link</h2>
 <p>On a Raspberry Pi with a cable connected:</p>
 <pre><code>ip link show eth0          # MAC address (after link/ether) and state
@@ -75,7 +77,7 @@ sudo tcpdump -i eth0 -e -XX -c 5</code></pre>
 <p><a href="https://www.wireshark.org/">Wireshark</a> shows the same thing with each field labelled.</p>
 <p>A capture usually has <b>no preamble and no FCS</b>, because the hardware removes or adds them. Frames your own board sends can also look shorter than 64 bytes, because padding may be added after the capture point.</p>
 <h2>9. Send your own frame</h2>
-<p>This needs two Linux devices on the same cable or switch. No IP addresses are needed. Copy <a href="send_frame.py">send_frame.py</a> and <a href="receive_frame.py">receive_frame.py</a>.</p>
+<p>This needs two Linux devices on the same cable or switch. No IP addresses are needed. Copy <a href="examples/send_frame.py">send_frame.py</a> and <a href="examples/receive_frame.py">receive_frame.py</a>.</p>
 <pre><code># receiver
 sudo python3 receive_frame.py eth0
 
@@ -104,9 +106,10 @@ sudo python3 send_frame.py eth0 &quot;hello&quot;</code></pre>
 <p>An ARP request to <code>ff:ff:ff:ff:ff:ff</code>, then a reply to your MAC address.</p>
 </details></li></ol>
 <h2>Boards</h2>
-<table><tr><th>Board</th><th>Pins or connector</th></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>Gigabit port</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>Gigabit port (J43)</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>Gigabit port</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>Gigabit port</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>Gigabit port</td></tr></table>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>Gigabit port</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>Gigabit port (J43)</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>Gigabit port</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>Gigabit port</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>Gigabit port</td></tr></table>
 <h2>References</h2>
 <ul><li><a href="https://www.ieee802.org/3/">IEEE 802.3 working group</a></li><li><a href="https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml">IANA list of EtherType values</a></li></ul>
 <p><i>The commands have not been tested on a board.</i></p>
+</main>
 </body>
 </html>

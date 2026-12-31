@@ -9,6 +9,13 @@ flowchart LR
     A["Board A<br/>eth0: 192.168.50.1/24"] <-->|Ethernet cable| B["Board B<br/>eth0: 192.168.50.2/24"]
 ```
 
+## Files in this folder
+
+| File | What it is |
+|---|---|
+| `README.md` (this page) | Short setup steps |
+| [guide.html](guide.html) | The longer beginner version, with Linux, Windows and how to use the link; opens in a browser |
+
 ## What "static" means
 
 Every device on an IP network needs an address. It can get one in two ways:

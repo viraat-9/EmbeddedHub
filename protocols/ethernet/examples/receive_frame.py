@@ -19,13 +19,16 @@ def parse_frame(frame):
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    with socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(ETHERTYPE)) as sock:
+    protocol = socket.htons(ETHERTYPE)
+    with socket.socket(socket.AF_PACKET, socket.SOCK_RAW, protocol) as sock:
         sock.bind((sys.argv[1], 0))
         print("Waiting for frames, Ctrl+C to stop")
         while True:
-            destination, source, ethertype, payload = parse_frame(sock.recv(2000))
+            frame = sock.recv(2000)
+            destination, source, ethertype, payload = parse_frame(frame)
             text = payload.rstrip(b"\x00").decode(errors="replace")
-            print(f"{source} -> {destination}  type 0x{ethertype:04x}  {text!r}")
+            print(f"{source} -> {destination}  "
+                  f"type 0x{ethertype:04x}  {text!r}")
 
 
 if __name__ == "__main__":

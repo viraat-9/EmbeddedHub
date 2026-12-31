@@ -2,7 +2,14 @@
 
 Ethernet is the usual way to connect devices by cable. This page starts from zero and ends with you sending your own frame. It applies to any board; examples use a Raspberry Pi.
 
-A copy that opens in a browser, with a drawing of the frame, is in [guide.html](guide.html).
+## Files in this folder
+
+| File | What it is | When to use it |
+|---|---|---|
+| `README.md` (this page) | The full explanation | Start here, reading on GitHub or in an editor |
+| [guide.html](guide.html) | The same explanation with a drawing of the frame | Reading offline in a browser |
+| [examples/send_frame.py](examples/send_frame.py) | Sends one frame | Section 9 |
+| [examples/receive_frame.py](examples/receive_frame.py) | Prints the frames received | Section 9 |
 
 ## 1. Basic words
 
@@ -168,7 +175,7 @@ A capture usually has **no preamble and no FCS**, because the hardware removes o
 
 ## 9. Send your own frame
 
-This needs two Linux devices on the same cable or switch. No IP addresses are needed. Copy [send_frame.py](send_frame.py) and [receive_frame.py](receive_frame.py).
+This needs two Linux devices on the same cable or switch. No IP addresses are needed. Copy [send_frame.py](examples/send_frame.py) and [receive_frame.py](examples/receive_frame.py).
 
 ```bash
 # receiver

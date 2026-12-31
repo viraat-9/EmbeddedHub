@@ -1,3 +1,4 @@
+"""Blink an LED on physical pin 12. Run: python3 blink.py"""
 import time
 
 import Jetson.GPIO as GPIO

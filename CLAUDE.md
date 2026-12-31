@@ -20,3 +20,24 @@ A repository for learning embedded boards, and through them protocols and apps.
 - Check that relative links resolve.
 - Draw diagrams in Markdown with Mermaid by default. If Mermaid cannot show something well, draw it in an HTML page, or explain it in text or a table.
 - Explain protocols from the basics (frames included) for complete beginners, with Raspberry Pi for examples and small exercises at the end. Keep a full Markdown copy and a full HTML copy, as in `protocols/ethernet/`.
+
+## Topic folders
+
+A topic with more than one file gets its own folder:
+
+```text
+<topic>/
+├── README.md    entry point, with a "Files in this folder" table
+├── guide.html   the same content for a browser
+└── examples/    code the README refers to
+```
+
+- Every file is linked from the `README.md`, and `guide.html` links back to it.
+- Change `README.md` and `guide.html` together.
+
+## Standards
+
+- Markdown: one `#` title, no skipped heading levels, a language on every code fence, relative links.
+- HTML: valid HTML5 with `lang`, `charset`, `viewport`, `<title>` and `<main>`, `<th scope>` on table headers, a text label on every drawing, no external assets.
+- Python: PEP 8, with a docstring saying what the script does and how to run it.
+- Arduino: the Arduino style used in `apps/blink/`.
