@@ -49,6 +49,8 @@ These steps have not been tested on hardware yet.</p>
 </table>
 <p>There is no router between the two boards, so nobody hands out addresses. That is why we set static ones.</p>
 
+<p>Connecting a board to a computer? Go to <a href="#linux">Linux desktop</a> or <a href="#windows">Windows</a> after reading this section.</p>
+
 <h2>2. What you need</h2>
 <ul>
   <li>Two boards with Ethernet, such as a Raspberry Pi 4, Raspberry Pi 5 or Jetson</li>
@@ -143,10 +145,63 @@ iperf3 -c 192.168.50.2</code></pre>
 <h2>7. Undo it</h2>
 <pre><code>sudo nmcli connection delete peer-static</code></pre>
 
-<h2>Only one board?</h2>
-<p>Use your computer as the other end: set its Ethernet port to manual IPv4, address <code>192.168.50.2</code>, netmask <code>255.255.255.0</code>, router empty.
-On macOS: System Settings, Network, your Ethernet adapter, Details, TCP/IP. Then run <code>ping 192.168.50.1</code> from the computer.
-For the programs above, run <code>receiver.py</code> on the computer and <code>sender.py</code> on the board.</p>
+<h2 id="computer">Board and a computer</h2>
+<p>With one board, your computer can be the other end. The board is <code>192.168.50.1</code> (the board A steps in section 3),
+and the computer is <code>192.168.50.2</code>. Join them with the same ordinary cable.
+Keep the computer's internet on Wi-Fi, because its Ethernet port now goes to the board.</p>
+
+<h2 id="linux">Board and a Linux desktop</h2>
+<p>These commands suit desktops that use NetworkManager, such as Ubuntu and Fedora. On the desktop, find the wired interface.
+It often has a name like <code>enp3s0</code>:</p>
+<pre><code>nmcli device status</code></pre>
+<p>Then, with your name in place of <code>enp3s0</code>:</p>
+<pre><code>sudo nmcli connection add type ethernet ifname enp3s0 con-name peer-static \
+  ipv4.method manual ipv4.addresses 192.168.50.2/24 \
+  connection.autoconnect-priority 10
+sudo nmcli connection up peer-static</code></pre>
+<p>Without commands: Settings, Network, the gear beside Wired, IPv4, Manual. Enter address <code>192.168.50.2</code>,
+netmask <code>255.255.255.0</code>, leave the gateway empty, apply, then switch the connection off and on.</p>
+<p>Test from the desktop:</p>
+<pre><code>ping -c 4 192.168.50.1
+ssh &lt;user&gt;@192.168.50.1</code></pre>
+<p>If you use the <code>ufw</code> firewall and the board cannot reach your programs, allow it:</p>
+<pre><code>sudo ufw allow from 192.168.50.1</code></pre>
+<p>To undo: <code>sudo nmcli connection delete peer-static</code>, and <code>sudo ufw delete allow from 192.168.50.1</code> if you added the rule.</p>
+
+<h2 id="windows">Board and Windows</h2>
+<h3>Set the address</h3>
+<p>Windows 11: Settings, Network &amp; internet, Ethernet, then Edit beside IP assignment. Choose Manual, turn on IPv4, and enter:</p>
+<table>
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td>IP address</td><td><code>192.168.50.2</code></td></tr>
+  <tr><td>Subnet mask (or prefix length)</td><td><code>255.255.255.0</code> (or <code>24</code>)</td></tr>
+  <tr><td>Gateway and DNS</td><td>leave empty</td></tr>
+</table>
+<h3>Test</h3>
+<p>In PowerShell:</p>
+<pre><code>ping 192.168.50.1
+ssh &lt;user&gt;@192.168.50.1
+scp note.txt &lt;user&gt;@192.168.50.1:~/</code></pre>
+<p>Windows 10 and 11 include <code>ssh</code> and <code>scp</code> as the OpenSSH client.</p>
+<h3>Let the board reach Windows</h3>
+<p>Windows Firewall may block the board's <code>ping</code> and your <code>receiver.py</code>, even though Windows can reach the board.
+In PowerShell opened as administrator, allow only the board:</p>
+<pre><code>New-NetFirewallRule -DisplayName "Board ping" -Direction Inbound -Protocol ICMPv4 -IcmpType 8 -RemoteAddress 192.168.50.1 -Action Allow
+New-NetFirewallRule -DisplayName "Board messages" -Direction Inbound -Protocol TCP -LocalPort 5000 -RemoteAddress 192.168.50.1 -Action Allow</code></pre>
+<p>If Windows asks whether Python may accept connections, a "block" answer creates a rule that overrides these.</p>
+<h3>Undo</h3>
+<p>Set IP assignment back to Automatic (DHCP). In administrator PowerShell, remove the rules:</p>
+<pre><code>Remove-NetFirewallRule -DisplayName "Board ping", "Board messages"</code></pre>
+
+<h2>Board and macOS</h2>
+<p>System Settings, Network, your Ethernet adapter, Details, TCP/IP. Configure IPv4 manually: address <code>192.168.50.2</code>,
+netmask <code>255.255.255.0</code>, router empty. Test with <code>ping -c 4 192.168.50.1</code>.</p>
+
+<h2>Messages between a board and a computer</h2>
+<p>Use the programs from section 5. To send from the board to the computer, run <code>receiver.py</code> on the computer
+(it already listens on <code>192.168.50.2</code>) and <code>sender.py</code> on the board.
+To send the other way, change the address in both files to <code>192.168.50.1</code>, run <code>receiver.py</code> on the board
+and <code>sender.py</code> on the computer. On Windows, run them with <code>py</code> in place of <code>python3</code>.</p>
 
 </body>
 </html>

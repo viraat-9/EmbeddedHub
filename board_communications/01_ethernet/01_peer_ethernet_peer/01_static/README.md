@@ -91,6 +91,19 @@ sudo nmcli connection delete peer-static
 
 ## Using a computer as one end
 
-With only one board, set your computer's Ethernet port to manual IPv4, address `192.168.50.2`, netmask `255.255.255.0`, and leave the router field empty. On macOS this is under System Settings → Network → your Ethernet adapter → Details → TCP/IP.
+```mermaid
+flowchart LR
+    A["Board<br/>192.168.50.1/24"] <-->|Ethernet cable| C["Linux, Windows or macOS<br/>192.168.50.2/24"]
+```
+
+Set up the board as board A above. Set the computer to `192.168.50.2`, with no gateway:
+
+| Computer | Where to set it |
+|---|---|
+| Linux desktop | Settings → Network → Wired (gear) → IPv4 → Manual, or the board B command with your interface name |
+| Windows 11 | Settings → Network & internet → Ethernet → IP assignment → Edit → Manual → IPv4 |
+| macOS | System Settings → Network → your Ethernet adapter → Details → TCP/IP |
+
+Then run `ping 192.168.50.1` from the computer. Windows Firewall may block connections from the board; the [guide](guide.html) gives the rules to allow them, and the full steps for each system.
 
 *These steps have not been tested on hardware yet.*
