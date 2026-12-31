@@ -11,7 +11,7 @@ A single-board computer with a quad-core Arm Cortex-A72. Predecessor of the [Ras
 
 ## Ports
 
-![Raspberry Pi 4 Model B seen from the top, showing where each port is](ports.svg)
+![Raspberry Pi 4 Model B seen from the top, showing where each port is](assets/ports.svg)
 
 | Port | Use |
 |---|---|

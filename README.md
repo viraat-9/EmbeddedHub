@@ -87,6 +87,7 @@ The code and commands have mostly not been run on hardware yet. Pages say what i
 ```text
 EmbeddedHub/
 ├── boards/                # one folder per board, grouped by platform
+                          # (images in assets/; extra pages in software/, hardware/)
 │   ├── jetson/
 │   ├── raspberry-pi/
 │   ├── arduino/
@@ -95,7 +96,7 @@ EmbeddedHub/
 ├── apps/                  # apps shared by two or more boards
 ├── board_communications/  # connecting boards to each other and to computers
 ├── templates/             # starting point for new boards, protocols and apps
-├── tools/                 # builds the protocol HTML guides
+├── tools/                 # builds the HTML guides
 ├── .claude/skills/        # the add-board skill for Claude Code
 ├── CLAUDE.md              # layout, content and writing rules
 ├── CONTRIBUTING.md
@@ -107,7 +108,7 @@ EmbeddedHub/
 - Add a board: copy [templates/board/](templates/board/README.md), or run `/add-board` in Claude Code.
 - Add a protocol or app: start from [templates/protocol/](templates/protocol/README.md) or [templates/app.md](templates/app.md).
 - A protocol or app that only one board has stays in that board's folder until a second board has it.
-- After editing a protocol `README.md`, rebuild its HTML (needs Python 3):
+- After editing a page that has a generated `guide.html`, rebuild the HTML (needs Python 3):
 
 ```bash
 python3 tools/build_guides.py

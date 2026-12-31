@@ -1,6 +1,8 @@
 """Build guide.html from the README.md beside it.
 
-Covers protocols/*/ and the board_communications folders listed in EXTRA.
+Covers protocols/*/, the board_communications folders listed in EXTRA and
+the board folders listed in BUNDLES. A BUNDLES guide holds the README.md and
+then the other pages named there.
 
 Usage: python3 tools/build_guides.py          write the HTML files
        python3 tools/build_guides.py --check  fail if any is out of date
@@ -20,6 +22,11 @@ EXTRA = (
     "board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic",
     "board_communications/01_ethernet/02_peer_serial_peer",
 )
+
+BUNDLES = {
+    "boards/raspberry-pi/pi-5/software": ("operating-systems", "boot"),
+    "boards/raspberry-pi/pi-5/hardware": ("accessories", "carrier-boards"),
+}
 
 STYLE = """:root{color-scheme:light dark;--line:#8886;--fill:#8881}
 body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
@@ -197,20 +204,57 @@ def convert(lines):
     return "\n".join(out)
 
 
-def build(readme):
-    """Return the HTML page for one README.md."""
+def anchor(title):
+    """Return the GitHub style anchor for a heading."""
+    words = re.sub(r"<[^>]+>", "", title).lower()
+    return re.sub(r"[^\w\- ]", "", html.unescape(words)).replace(" ", "-")
+
+
+def bundle(body, pages):
+    """Add heading anchors and point links between pages at them."""
+    body = re.sub(
+        r"<h([1-6])>(.*?)</h\1>",
+        lambda m: f'<h{m[1]} id="{anchor(m[2])}">{m[2]}</h{m[1]}>', body)
+    for name, title in pages.items():
+        body = body.replace(f"<code>{name}.md</code>", f"{name}.md")
+        body = re.sub(rf'href="{name}\.md(#[^"]*)?"',
+                      lambda m: f'href="{m[1] or "#" + title}"', body)
+    return body
+
+
+def demote(page):
+    """Push each heading down a level, leaving code blocks alone."""
+    lines, fenced = page.split("\n"), False
+    for i, line in enumerate(lines):
+        if line.strip().startswith("```"):
+            fenced = not fenced
+        elif not fenced and line.startswith("#"):
+            lines[i] = "#" + line
+    return "\n".join(lines)
+
+
+def build(readme, names=()):
+    """Return the HTML page for one README.md and any pages bundled in."""
     text = readme.read_text()
     title = text.split("\n", 1)[0].lstrip("# ")
     text = text.replace("`README.md` (this page)", "[README.md](README.md)")
     text = text.replace("| [guide.html](guide.html) |",
                         "| `guide.html` (this page) |")
+    pages = {}
+    for name in names:
+        page = readme.with_name(f"{name}.md").read_text()
+        pages[name] = anchor(page.split("\n", 1)[0].lstrip("# "))
+        text += "\n" + demote(page)
     body = convert(text.split("\n"))
+    if names:
+        body = bundle(body, pages)
+    suffix = "" if names else " from the basics"
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} from the basics</title>
+<title>{html.escape(title)}{suffix}</title>
 <style>
 {STYLE}
 </style>
@@ -230,9 +274,12 @@ def main():
     stale = []
     readmes = sorted(ROOT.glob("protocols/*/README.md"))
     readmes += [ROOT / folder / "README.md" for folder in EXTRA]
-    for readme in readmes:
+    jobs = [(readme, ()) for readme in readmes]
+    jobs += [(ROOT / folder / "README.md", names)
+             for folder, names in BUNDLES.items()]
+    for readme, names in jobs:
         target = readme.with_name("guide.html")
-        page = build(readme)
+        page = build(readme, names)
         if not check:
             target.write_text(page)
         elif not target.exists() or target.read_text() != page:

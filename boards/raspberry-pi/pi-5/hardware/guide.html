@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi 5 hardware</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1 id="raspberry-pi-5-hardware">Raspberry Pi 5 hardware</h1>
+<p>What you can add to the board, and the boards built for its compute module. Back to the <a href="../README.md">Raspberry Pi 5 pages</a>.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">Contents</th></tr><tr><td><a href="README.md">README.md</a></td><td>Index</td></tr><tr><td><a href="#accessories-and-add-on-boards">accessories.md</a></td><td>Power, cooling, storage, cameras, HATs</td></tr><tr><td><a href="#carrier-boards-and-compute-module-5">carrier-boards.md</a></td><td>Compute Module 5 and its boards</td></tr><tr><td><code>guide.html</code> (this page)</td><td>Both pages for a browser</td></tr></table>
+<h2 id="accessories-and-add-on-boards">Accessories and add-on boards</h2>
+<p>Official parts for the Raspberry Pi 5. Disconnect power before fitting anything.</p>
+<h3 id="power">Power</h3>
+<table><tr><th scope="col">Part</th><th scope="col">Notes</th></tr><tr><td><a href="https://www.raspberrypi.com/products/27w-power-supply/">27 W USB-C supply</a></td><td>5 V, 5 A. Recommended</td></tr><tr><td><a href="https://www.raspberrypi.com/products/poe-plus-hat/">PoE+ HAT</a></td><td>Power over the Ethernet cable. Older PoE HATs made for the Pi 4 layout do not fit</td></tr><tr><td>Clock battery</td><td>Rechargeable cell for the <code>BAT</code> connector</td></tr></table>
+<h3 id="cooling">Cooling</h3>
+<p>The fan plugs into the four-pin connector between the GPIO header and the USB 2.0 ports. It shares the current limit of the USB ports.</p>
+<table><tr><th scope="col">Part</th><th scope="col">Notes</th></tr><tr><td><a href="https://www.raspberrypi.com/products/active-cooler/">Active Cooler</a></td><td>Heatsink and fan for use without a case. Best for heavy work and overclocking</td></tr><tr><td><a href="https://www.raspberrypi.com/products/raspberry-pi-5-case/">Case for Raspberry Pi 5</a></td><td>Case with a built-in fan</td></tr></table>
+<table><tr><th scope="col">Temperature</th><th scope="col">Fan speed</th></tr><tr><td>below 50 °C</td><td>off</td></tr><tr><td>50 °C</td><td>30%</td></tr><tr><td>60 °C</td><td>50%</td></tr><tr><td>67.5 °C</td><td>70%</td></tr><tr><td>75 °C</td><td>100%</td></tr></table>
+<p>It slows again 5 °C below each step. The processor slows itself between 80 and 85 °C.</p>
+<h3 id="storage">Storage</h3>
+<table><tr><th scope="col">Part</th><th scope="col">Notes</th></tr><tr><td><a href="https://www.raspberrypi.com/products/sd-cards/">microSD cards</a></td><td>32, 64 or 128 GB, A2 rated, up to SDR104 speed</td></tr><tr><td><a href="https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html">M.2 HAT+</a></td><td>M Key slot for 2230 and 2242 drives. The Active Cooler fits under it</td></tr><tr><td>M.2 HAT+ Compact</td><td>2230 drives only. Fits around the case fan, but not over the Active Cooler</td></tr><tr><td><a href="https://www.raspberrypi.com/documentation/accessories/ssd-kit.html">SSD Kit</a></td><td>M.2 HAT+ with a Raspberry Pi SSD</td></tr></table>
+<p>The standard M.2 HAT+ fits in the official case only with the lid and case fan removed.</p>
+<h3 id="cameras">Cameras</h3>
+<p>The board has two camera or display connectors with 22 narrow pins. Cameras with a 15-pin socket need the 22-to-15-pin cable.</p>
+<table><tr><th scope="col">Camera</th><th scope="col">Sensor picture size</th></tr><tr><td>Camera Module 2 (8 MP)</td><td>3280 × 2464</td></tr><tr><td>Camera Module 3, standard and wide (12 MP)</td><td>4608 × 2592</td></tr><tr><td>High Quality Camera (12 MP, separate lens)</td><td>4056 × 3040</td></tr><tr><td>AI Camera (IMX500, runs AI on the sensor)</td><td>4056 × 3040</td></tr><tr><td>Global Shutter Camera (for moving things)</td><td>1456 × 1088</td></tr></table>
+<p>See <a href="../../../../protocols/mipi-csi/README.md">camera protocol</a> for wiring and code.</p>
+<h3 id="displays">Displays</h3>
+<table><tr><th scope="col">Part</th><th scope="col">Notes</th></tr><tr><td>Two micro-HDMI ports</td><td>Up to two screens at 4Kp60</td></tr><tr><td><a href="https://www.raspberrypi.com/products/touch-display-2/">Touch Display 2</a></td><td>5, 7 or 10 inch touchscreen on a camera or display connector</td></tr></table>
+<h3 id="ai">AI</h3>
+<table><tr><th scope="col">Part</th><th scope="col">Notes</th></tr><tr><td><a href="https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html">AI HAT+</a></td><td>Hailo accelerator, 13 or 26 TOPS</td></tr><tr><td>AI HAT+ 2</td><td>40 TOPS</td></tr><tr><td>AI Kit</td><td>No longer made; use an AI HAT+</td></tr></table>
+<p>These need the PCIe connector, so they cannot share it with an M.2 HAT+. TOPS means trillions of operations per second.</p>
+<h3 id="hats">HATs</h3>
+<p>A HAT is a board that sits on the 40-pin header. <b>HAT+</b> is the newer standard, which the system detects automatically. Official ones include the <a href="https://www.raspberrypi.com/documentation/accessories/sense-hat.html">Sense HAT</a> (sensors and LED grid), <a href="https://www.raspberrypi.com/documentation/accessories/build-hat.html">Build HAT</a> (LEGO Technic motors) and <a href="https://www.raspberrypi.com/documentation/accessories/tv-hat.html">TV HAT</a> (digital TV). Check that a third-party HAT supports the Pi 5, since its GPIO chip differs from earlier boards.</p>
+<h2 id="carrier-boards-and-compute-module-5">Carrier boards and Compute Module 5</h2>
+<p><b>The Raspberry Pi 5 does not use a carrier board.</b> It is a complete computer. Its add-ons are <a href="#accessories-and-add-on-boards">HATs and M.2 boards</a>.</p>
+<p>Carrier boards are for the <b>Compute Module 5 (CM5)</b>: the same processor as the Pi 5 on a small module without sockets. A carrier (or IO) board adds the sockets you need. Choose it for a product or a custom board.</p>
+<div class="row" role="img" aria-label="CM5 module to Carrier board; Carrier board to USB, Ethernet, HDMI, GPIO"><div class="box">CM5 module</div><span>&harr; two 100-pin connectors</span><div class="box">Carrier board</div><span>&rarr; </span><div class="box">USB, Ethernet, HDMI, GPIO</div></div>
+<h3 id="compute-module-5-variants">Compute Module 5 variants</h3>
+<table><tr><th scope="col">Choice</th><th scope="col">Options</th></tr><tr><td>Memory</td><td>2, 4, 8 or 16 GB</td></tr><tr><td>Built-in eMMC storage</td><td>none (<b>Lite</b>), 16, 32 or 64 GB</td></tr><tr><td>Wireless</td><td>with or without Wi-Fi and Bluetooth</td></tr></table>
+<p>Only Lite modules use a microSD card on the carrier.</p>
+<h3 id="official-cm5-io-board">Official CM5 IO Board</h3>
+<table><tr><th scope="col">Feature</th><th scope="col">Details</th></tr><tr><td>Size</td><td>160 × 90 mm</td></tr><tr><td>Power</td><td>USB-C, 5 V 5 A (3 A limits USB devices to 600 mA)</td></tr><tr><td>Video</td><td>2 full-size HDMI</td></tr><tr><td>Camera and display</td><td>2 × 22-pin</td></tr><tr><td>USB</td><td>2 × USB 3.0, plus USB-C 2.0 for writing the eMMC</td></tr><tr><td>Network</td><td>Gigabit Ethernet with PoE header</td></tr><tr><td>Storage</td><td>M.2 M Key (2230 to 2280), microSD for Lite</td></tr><tr><td>Header</td><td>40-pin GPIO, selectable 1.8 V or 3.3 V</td></tr><tr><td>Other</td><td>Power button, clock battery socket, four-pin fan, jumpers for eMMC boot, EEPROM write and wireless</td></tr></table>
+<p>Links: <a href="https://www.raspberrypi.com/products/compute-module-5-io-board/">product page</a>, <a href="https://datasheets.raspberrypi.com/cm5/cm5io-datasheet.pdf">datasheet</a>, <a href="https://rpltd.co/cm5io-design-files">design files</a>.</p>
+<p>The older CM4 IO Board works with a CM5 with reduced functions, and so does the CM5 IO Board with a CM4.</p>
+<h3 id="other-official-parts">Other official parts</h3>
+<table><tr><th scope="col">Part</th><th scope="col">Purpose</th></tr><tr><td>CM5 IO Case</td><td>Metal case with a fan</td></tr><tr><td>CM5 Cooler</td><td>Passive heatsink</td></tr><tr><td>Antenna Kit</td><td>External Wi-Fi antenna; add <code>dtparam=ant2</code> to <code>config.txt</code></td></tr><tr><td><a href="https://www.raspberrypi.com/documentation/accessories/smart-display-module.html">Smart Display Module</a></td><td>For signage displays with an Intel SDM slot</td></tr></table>
+<h3 id="third-party-carriers">Third-party carriers</h3>
+<p>These are not made by Raspberry Pi and have not been checked here. Read the maker's page before buying.</p>
+<table><tr><th scope="col">Board</th><th scope="col">Stated purpose</th></tr><tr><td><a href="https://www.waveshare.com/wiki/CM5-IO-BASE-B">Waveshare CM5-IO-BASE-B</a></td><td>Bank-card size</td></tr><tr><td><a href="https://www.waveshare.com/cm5-poe-base-a.htm">Waveshare CM5-PoE-BASE-A</a></td><td>Built-in PoE and M.2</td></tr><tr><td><a href="https://docs.waveshare.com/CM5-IO-WIRELESS-BASE">Waveshare CM5-IO-WIRELESS-BASE</a></td><td>Industrial, cellular modem slot, RS485 and CAN</td></tr></table>
+<p>More are in the <a href="https://www.raspberrypi.com/for-industry/powered-by/product-catalogue/?category=Compute+Modules">Powered by Raspberry Pi catalogue</a>.</p>
+<h3 id="writing-the-system-to-a-cm5">Writing the system to a CM5</h3>
+<p>A Lite module boots from microSD like a Pi 5. For eMMC, set the carrier's boot-disable jumper, connect its USB-C port to a computer and use <a href="https://github.com/raspberrypi/usbboot"><code>rpiboot</code></a> to make the eMMC appear as a drive, then write it with Imager. See <a href="https://www.raspberrypi.com/documentation/computers/compute-module.html">Compute Module documentation</a>.</p>
+</main>
+</body>
+</html>

@@ -10,7 +10,7 @@ From a new board to a working system. You can use it with a screen and keyboard 
 | Power supply | 5 V, 5 A USB-C (official 27 W). A 3 A supply works but limits USB devices to 600 mA |
 | microSD card | 32 GB or more for the desktop system, 8 GB or more for Lite. Under 2 TB |
 | Card reader | To write the card from your computer |
-| Cooling | [Active Cooler or case with fan](accessories.md#cooling), recommended |
+| Cooling | [Active Cooler or case with fan](hardware/accessories.md#cooling), recommended |
 | For desktop use | Micro-HDMI to HDMI cable, screen, USB keyboard and mouse |
 | For headless use | Another computer, and Wi-Fi or an Ethernet cable |
 
@@ -18,12 +18,12 @@ From a new board to a working system. You can use it with a screen and keyboard 
 
 1. Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer (Windows, macOS or Linux).
 2. **Device:** choose Raspberry Pi 5.
-3. **OS:** choose Raspberry Pi OS, or Raspberry Pi OS Lite for headless. See [operating systems](operating-systems.md).
+3. **OS:** choose Raspberry Pi OS, or Raspberry Pi OS Lite for headless. See [operating systems](software/operating-systems.md).
 4. **Storage:** choose your card. Imager erases everything on it, so check twice.
 5. **Customisation:** set the hostname, user name, password, location, Wi-Fi and SSH.
 6. **Write**, and let it verify.
 
-No second computer? Use [Network Install](boot.md#network-install).
+No second computer? Use [Network Install](software/boot.md#network-install).
 
 ## 2. Assemble
 
@@ -85,5 +85,5 @@ Shut down from the desktop, run `sudo shutdown -h now`, or press the power butto
 
 - [Blink an LED](../../../apps/blink/README.md)
 - [Pinout](pinout.md)
-- [Boot options](boot.md)
+- [Boot options](software/boot.md)
 - [Troubleshooting](troubleshooting.md)

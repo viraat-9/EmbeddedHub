@@ -36,7 +36,7 @@ sudo rpi-eeprom-config --edit      # change them, then reboot
 
 ## Booting from NVMe
 
-1. Fit an [M.2 HAT+ and drive](accessories.md#storage).
+1. Fit an [M.2 HAT+ and drive](../hardware/accessories.md#storage).
 2. Start from a microSD card, update the system and check the drive shows with `ls /dev/nvme*`.
 3. Write the system to the drive with Imager.
 4. Run `sudo raspi-config`, then Advanced Options, Boot Order, and choose NVMe.

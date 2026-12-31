@@ -7,19 +7,19 @@ A single-board computer built around a quad-core Arm Cortex-A76, with most I/O h
 | [Specifications](specifications.md) | Processor, memory, models, power and limits |
 | [Pinout](pinout.md) | 40-pin header and board connectors |
 | [Getting started](setup.md) | First boot, desktop or headless |
-| [Operating systems](operating-systems.md) | Images to download |
-| [Boot and bootloader](boot.md) | Boot sources, NVMe, recovery, clock |
-| [Accessories](accessories.md) | Power, cooling, storage, cameras, HATs |
-| [Carrier boards](carrier-boards.md) | Compute Module 5 and its boards |
+| [Operating systems](software/operating-systems.md) | Images to download |
+| [Boot and bootloader](software/boot.md) | Boot sources, NVMe, recovery, clock |
+| [Accessories](hardware/accessories.md) | Power, cooling, storage, cameras, HATs |
+| [Carrier boards](hardware/carrier-boards.md) | Compute Module 5 and its boards |
 | [Troubleshooting](troubleshooting.md) | LED codes and common problems |
 | [Resources](resources.md) | Official links |
-| [ports.svg](ports.svg) | Port diagram shown below |
+| [assets/ports.svg](assets/ports.svg) | Port diagram shown below |
 
 Details were taken from Raspberry Pi's documentation in December 2026 and have not been tested on a board here.
 
 ## Ports
 
-![Raspberry Pi 5 seen from the top, showing where each port is](ports.svg)
+![Raspberry Pi 5 seen from the top, showing where each port is](assets/ports.svg)
 
 | Port | Use |
 |---|---|

@@ -9,6 +9,8 @@
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
 
+<If there are photos or drawings, put them in `assets/`. If there are more pages, group them in `software/` and `hardware/` folders. Delete this line.>
+
 ## Protocols
 
 | Protocol | Pins or connector | Page |

@@ -52,7 +52,7 @@ The board has two camera or display connectors with 22 narrow pins. Cameras with
 | AI Camera (IMX500, runs AI on the sensor) | 4056 × 3040 |
 | Global Shutter Camera (for moving things) | 1456 × 1088 |
 
-See [camera protocol](../../../protocols/mipi-csi/README.md) for wiring and code.
+See [camera protocol](../../../../protocols/mipi-csi/README.md) for wiring and code.
 
 ## Displays
 

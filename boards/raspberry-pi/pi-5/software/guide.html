@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi 5 software</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1 id="raspberry-pi-5-software">Raspberry Pi 5 software</h1>
+<p>What runs on the board and how it starts. Back to the <a href="../README.md">Raspberry Pi 5 pages</a>.</p>
+<h2 id="files-in-this-folder">Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">Contents</th></tr><tr><td><a href="README.md">README.md</a></td><td>Index</td></tr><tr><td><a href="#operating-systems">operating-systems.md</a></td><td>Images to download</td></tr><tr><td><a href="#boot-and-bootloader">boot.md</a></td><td>Boot sources, NVMe, recovery, clock</td></tr><tr><td><code>guide.html</code> (this page)</td><td>Both pages for a browser</td></tr></table>
+<h2 id="operating-systems">Operating systems</h2>
+<p>Images that run on the Raspberry Pi 5. Checked 31 December 2026; new releases appear often, so take the current file from the download page.</p>
+<h3 id="raspberry-pi-os">Raspberry Pi OS</h3>
+<p>The official system, based on Debian. Download from <a href="https://www.raspberrypi.com/software/operating-systems/">Raspberry Pi OS images</a>, or let Imager do it.</p>
+<table><tr><th scope="col">Image</th><th scope="col">Debian</th><th scope="col">Release date</th><th scope="col">Download</th><th scope="col">Space needed</th></tr><tr><td>Raspberry Pi OS, 64-bit</td><td>13 Trixie</td><td>31 Dec 2026</td><td>1,109 MB</td><td>5,552 MB</td></tr><tr><td>Raspberry Pi OS Full, 64-bit</td><td>13 Trixie</td><td>31 Dec 2026</td><td>3,467 MB</td><td>15,816 MB</td></tr><tr><td>Raspberry Pi OS Lite, 64-bit</td><td>13 Trixie</td><td>24 Dec 2026</td><td>530 MB</td><td>2,976 MB</td></tr><tr><td>Raspberry Pi OS, 32-bit</td><td>13 Trixie</td><td>30 Dec 2026</td><td>1,104 MB</td><td>4,928 MB</td></tr><tr><td>Raspberry Pi OS Full, 32-bit</td><td>13 Trixie</td><td>30 Dec 2026</td><td>1,863 MB</td><td>8,392 MB</td></tr><tr><td>Raspberry Pi OS Lite, 32-bit</td><td>13 Trixie</td><td>30 Dec 2026</td><td>539 MB</td><td>2,688 MB</td></tr><tr><td>Legacy, 64-bit</td><td>12 Bookworm</td><td>31 Dec 2026</td><td>1,174 MB</td><td>5,968 MB</td></tr><tr><td>Legacy Full, 64-bit</td><td>12 Bookworm</td><td>31 Dec 2026</td><td>3,457 MB</td><td>15,912 MB</td></tr><tr><td>Legacy Lite, 64-bit</td><td>12 Bookworm</td><td>31 Dec 2026</td><td>427 MB</td><td>2,616 MB</td></tr></table>
+<h3 id="which-one">Which one</h3>
+<table><tr><th scope="col">You want</th><th scope="col">Choose</th></tr><tr><td>A desktop computer</td><td>Raspberry Pi OS 64-bit</td></tr><tr><td>Office, browsers, KiCad and more preinstalled</td><td>Full</td></tr><tr><td>A server or embedded device</td><td>Lite</td></tr><tr><td>Software that only works on Bookworm</td><td>Legacy</td></tr></table>
+<p>Use 64-bit on this board unless something needs 32-bit.</p>
+<h3 id="turning-lite-into-a-desktop">Turning Lite into a desktop</h3>
+<pre><code>sudo apt install rpd-wayland-core rpd-theme rpd-preferences
+sudo apt install rpd-applications rpd-utilities
+sudo reboot</code></pre>
+<h3 id="other-systems">Other systems</h3>
+<table><tr><th scope="col">System</th><th scope="col">Notes</th></tr><tr><td><a href="https://ubuntu.com/download/raspberry-pi">Ubuntu</a></td><td>26.04.1 LTS desktop (2.6 GB, needs 4 GB RAM and 16 GB storage) and server (1.1 GB); 26.10 desktop and server; Ubuntu Core 24. Pi 5 is certified for 26.04 LTS</td></tr><tr><td>Others</td><td>Imager lists more, including media centre and gaming systems. Support for them comes from their own projects</td></tr></table>
+<p>Some systems need a recent bootloader. <a href="#bootloader">Update it</a> first if one does not start.</p>
+<h3 id="checking-a-download">Checking a download</h3>
+<p>Each official image page gives a SHA-256 value. Compare it before writing the image by hand:</p>
+<pre><code>shasum -a 256 &lt;file&gt;.img.xz</code></pre>
+<p>Imager checks this itself.</p>
+<h2 id="boot-and-bootloader">Boot and bootloader</h2>
+<p>The Raspberry Pi 5 keeps its bootloader in a memory chip on the board, called the EEPROM. It decides where to load the operating system from.</p>
+<h3 id="where-it-can-boot-from">Where it can boot from</h3>
+<table><tr><th scope="col">Code</th><th scope="col">Source</th></tr><tr><td><code>1</code></td><td>microSD card</td></tr><tr><td><code>2</code></td><td>Network</td></tr><tr><td><code>4</code></td><td>USB drive</td></tr><tr><td><code>6</code></td><td>NVMe drive on PCIe</td></tr><tr><td><code>7</code></td><td>HTTP</td></tr><tr><td><code>e</code></td><td>Stop</td></tr><tr><td><code>f</code></td><td>Start the list again</td></tr></table>
+<p>The <code>BOOT_ORDER</code> setting lists these codes, read <b>from right to left</b>. The default <code>0xf41</code> tries the card, then USB, then repeats. <code>0xf416</code> tries NVMe first.</p>
+<h3 id="bootloader">Bootloader</h3>
+<pre><code>vcgencmd bootloader_version        # current version
+sudo rpi-eeprom-update             # is there an update?
+sudo rpi-eeprom-update -a          # install it, then reboot
+rpi-eeprom-config                  # show the settings
+sudo rpi-eeprom-config --edit      # change them, then reboot</code></pre>
+<table><tr><th scope="col">Setting</th><th scope="col">Effect</th></tr><tr><td><code>BOOT_ORDER=0xf416</code></td><td>Try NVMe first</td></tr><tr><td><code>PCIE_PROBE=1</code></td><td>Look for an NVMe drive on an adapter that is not HAT+</td></tr><tr><td><code>POWER_OFF_ON_HALT=1</code></td><td>Use much less power when shut down (about 0.01 W instead of 1 W or more)</td></tr><tr><td><code>WAKE_ON_GPIO=0</code></td><td>Needed with the line above for clock wake alarms</td></tr><tr><td><code>PSU_MAX_CURRENT=5000</code></td><td>Tell the board the supply can give 5 A, if it cannot ask the supply itself. Only if that is true</td></tr></table>
+<h3 id="booting-from-nvme">Booting from NVMe</h3>
+<ol start="1"><li>Fit an <a href="../hardware/accessories.md#storage">M.2 HAT+ and drive</a>.</li></ol>
+<ol start="2"><li>Start from a microSD card, update the system and check the drive shows with <code>ls /dev/nvme*</code>.</li></ol>
+<ol start="3"><li>Write the system to the drive with Imager.</li></ol>
+<ol start="4"><li>Run <code>sudo raspi-config</code>, then Advanced Options, Boot Order, and choose NVMe.</li></ol>
+<ol start="5"><li>Shut down, remove the card and start.</li></ol>
+<h3 id="network-install">Network Install</h3>
+<p>Writes an operating system without a second computer.</p>
+<ol start="1"><li>Connect a screen, keyboard, <b>wired</b> Ethernet and the blank storage.</li></ol>
+<ol start="2"><li>Hold <b>Shift</b> and connect power. Keep holding until it starts.</li></ol>
+<ol start="3"><li>Imager downloads and runs. It erases the storage you choose.</li></ol>
+<h3 id="recovering-the-bootloader">Recovering the bootloader</h3>
+<ol start="1"><li>In Imager choose Raspberry Pi 5, then <i>Misc utility images</i>, <i>Bootloader</i>, <i>SD Card Boot</i>.</li></ol>
+<ol start="2"><li>Write it to a spare card, insert it and connect power.</li></ol>
+<ol start="3"><li>Wait for the green LED to flash steadily (the screen turns green), then unplug.</li></ol>
+<p>This resets the bootloader settings too.</p>
+<h3 id="clock-and-wake-alarm">Clock and wake alarm</h3>
+<p>The board has a real-time clock. A battery on the <code>BAT</code> connector keeps the time without power: use the official rechargeable lithium-manganese cell, never lithium-ion. To wake after 10 minutes:</p>
+<pre><code>echo +600 | sudo tee /sys/class/rtc/rtc0/wakealarm
+sudo halt</code></pre>
+<p>It needs <code>POWER_OFF_ON_HALT=1</code> and <code>WAKE_ON_GPIO=0</code>.</p>
+<p>Full reference: <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi bootloader documentation</a>.</p>
+</main>
+</body>
+</html>
