@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" height="660" font-family="system-ui, sans-serif" fill="#111" role="img">
+<title>Raspberry Pi 5: ports, viewed from the top</title>
+<rect width="900" height="660" fill="#fff"/>
+<rect x="120" y="70" width="680" height="448" rx="24" fill="#cde8d2" stroke="#222"/>
+<circle cx="148" cy="490" r="11" fill="#fff" stroke="#e8c24a" stroke-width="4"/><circle cx="148" cy="98" r="11" fill="#fff" stroke="#e8c24a" stroke-width="4"/><circle cx="612" cy="490" r="11" fill="#fff" stroke="#e8c24a" stroke-width="4"/><circle cx="612" cy="98" r="11" fill="#fff" stroke="#e8c24a" stroke-width="4"/>
+<rect x="176" y="78" width="408" height="40" rx="3" fill="#333" stroke="#222"/><rect x="183" y="104" width="8" height="8" fill="#e8c24a"/><circle cx="187" cy="88" r="4" fill="#e8c24a"/><circle cx="208" cy="108" r="4" fill="#e8c24a"/><circle cx="208" cy="88" r="4" fill="#e8c24a"/><circle cx="228" cy="108" r="4" fill="#e8c24a"/><circle cx="228" cy="88" r="4" fill="#e8c24a"/><circle cx="248" cy="108" r="4" fill="#e8c24a"/><circle cx="248" cy="88" r="4" fill="#e8c24a"/><circle cx="268" cy="108" r="4" fill="#e8c24a"/><circle cx="268" cy="88" r="4" fill="#e8c24a"/><circle cx="289" cy="108" r="4" fill="#e8c24a"/><circle cx="289" cy="88" r="4" fill="#e8c24a"/><circle cx="309" cy="108" r="4" fill="#e8c24a"/><circle cx="309" cy="88" r="4" fill="#e8c24a"/><circle cx="329" cy="108" r="4" fill="#e8c24a"/><circle cx="329" cy="88" r="4" fill="#e8c24a"/><circle cx="350" cy="108" r="4" fill="#e8c24a"/><circle cx="350" cy="88" r="4" fill="#e8c24a"/><circle cx="370" cy="108" r="4" fill="#e8c24a"/><circle cx="370" cy="88" r="4" fill="#e8c24a"/><circle cx="390" cy="108" r="4" fill="#e8c24a"/><circle cx="390" cy="88" r="4" fill="#e8c24a"/><circle cx="411" cy="108" r="4" fill="#e8c24a"/><circle cx="411" cy="88" r="4" fill="#e8c24a"/><circle cx="431" cy="108" r="4" fill="#e8c24a"/><circle cx="431" cy="88" r="4" fill="#e8c24a"/><circle cx="451" cy="108" r="4" fill="#e8c24a"/><circle cx="451" cy="88" r="4" fill="#e8c24a"/><circle cx="472" cy="108" r="4" fill="#e8c24a"/><circle cx="472" cy="88" r="4" fill="#e8c24a"/><circle cx="492" cy="108" r="4" fill="#e8c24a"/><circle cx="492" cy="88" r="4" fill="#e8c24a"/><circle cx="512" cy="108" r="4" fill="#e8c24a"/><circle cx="512" cy="88" r="4" fill="#e8c24a"/><circle cx="533" cy="108" r="4" fill="#e8c24a"/><circle cx="533" cy="88" r="4" fill="#e8c24a"/><circle cx="553" cy="108" r="4" fill="#e8c24a"/><circle cx="553" cy="88" r="4" fill="#e8c24a"/><circle cx="573" cy="108" r="4" fill="#e8c24a"/><circle cx="573" cy="88" r="4" fill="#e8c24a"/><line x1="360" y1="78" x2="360" y2="34" stroke="#777"/><text x="360" y="28" text-anchor="middle" font-size="13">40-pin GPIO header</text><line x1="187" y1="108" x2="136" y2="52" stroke="#777"/><text x="136" y="46" text-anchor="end" font-size="13">pin 1</text>
+<rect x="672" y="84" width="152" height="116" rx="3" fill="#9aa0a8" stroke="#222"/><text x="748" y="142" text-anchor="middle" font-size="13">USB 2.0</text><text x="748" y="157" text-anchor="middle" font-size="13">2 ports</text>
+<rect x="672" y="227" width="152" height="116" rx="3" fill="#7fb0f0" stroke="#222"/><text x="748" y="285" text-anchor="middle" font-size="13">USB 3.0</text><text x="748" y="300" text-anchor="middle" font-size="13">2 ports</text>
+<rect x="672" y="378" width="152" height="116" rx="3" fill="#cfd3d8" stroke="#222"/><text x="748" y="436" text-anchor="middle" font-size="13">Ethernet</text>
+<rect x="174" y="466" width="72" height="60" rx="3" fill="#cfd3d8" stroke="#222"/>
+<line x1="210" y1="518" x2="168" y2="549" stroke="#777"/><text x="168" y="563" text-anchor="middle" font-size="13">USB-C</text><text x="168" y="578" text-anchor="middle" font-size="13">power</text>
+<rect x="256" y="466" width="32" height="24" rx="3" fill="#9aa0a8" stroke="#222"/>
+<line x1="272" y1="478" x2="256" y2="579" stroke="#777"/><text x="256" y="593" text-anchor="middle" font-size="13">RTC</text><text x="256" y="608" text-anchor="middle" font-size="13">battery</text>
+<rect x="298" y="466" width="56" height="60" rx="3" fill="#cfd3d8" stroke="#222"/>
+<line x1="326" y1="518" x2="336" y2="549" stroke="#777"/><text x="336" y="563" text-anchor="middle" font-size="13">micro-HDMI</text><text x="336" y="578" text-anchor="middle" font-size="13">0</text>
+<rect x="358" y="474" width="40" height="24" rx="3" fill="#9aa0a8" stroke="#222"/>
+<line x1="378" y1="486" x2="408" y2="589" stroke="#777"/><text x="408" y="603" text-anchor="middle" font-size="13">UART</text>
+<rect x="406" y="466" width="56" height="60" rx="3" fill="#cfd3d8" stroke="#222"/>
+<line x1="434" y1="518" x2="464" y2="549" stroke="#777"/><text x="464" y="563" text-anchor="middle" font-size="13">micro-HDMI</text><text x="464" y="578" text-anchor="middle" font-size="13">1</text>
+<rect x="498" y="382" width="24" height="128" rx="3" fill="#f3e3b5" stroke="#222"/>
+<rect x="548" y="382" width="24" height="128" rx="3" fill="#f3e3b5" stroke="#222"/>
+<line x1="536" y1="510" x2="584" y2="574" stroke="#777"/><text x="584" y="588" text-anchor="middle" font-size="13">2 camera/display</text><text x="584" y="603" text-anchor="middle" font-size="13">connectors</text>
+<rect x="592" y="422" width="40" height="40" rx="3" fill="#9aa0a8" stroke="#222"/>
+<text x="612" y="406" text-anchor="middle" font-size="13">PoE pins</text>
+<rect x="130" y="234" width="28" height="88" rx="3" fill="#f3e3b5" stroke="#222"/>
+<line x1="144" y1="278" x2="112" y2="250" stroke="#777"/><text x="108" y="254" text-anchor="end" font-size="13">PCIe connector</text>
+<line x1="120" y1="190" x2="112" y2="154" stroke="#777"/><text x="108" y="158" text-anchor="end" font-size="13">microSD slot</text><text x="108" y="173" text-anchor="end" font-size="13">(underneath)</text>
+<rect x="118" y="353" width="20" height="36" rx="3" fill="#cfd3d8" stroke="#222"/>
+<line x1="120" y1="371" x2="112" y2="354" stroke="#777"/><text x="108" y="358" text-anchor="end" font-size="13">Power button</text>
+<rect x="120" y="402" width="16" height="20" rx="3" fill="#e66" stroke="#222"/>
+<line x1="120" y1="412" x2="112" y2="442" stroke="#777"/><text x="108" y="446" text-anchor="end" font-size="13">Status LED</text>
+<rect x="640" y="122" width="32" height="56" rx="3" fill="#9aa0a8" stroke="#222"/>
+<text x="616" y="158" text-anchor="middle" font-size="13">Fan</text>
+<rect x="308" y="274" width="136" height="136" rx="3" fill="#e4e7eb" stroke="#222"/>
+<text x="376" y="342" text-anchor="middle" font-size="13">Processor</text>
+<rect x="316" y="158" width="120" height="80" rx="3" fill="#e4e7eb" stroke="#222"/>
+<text x="376" y="198" text-anchor="middle" font-size="13">RAM</text>
+<rect x="540" y="194" width="96" height="96" rx="3" fill="#e4e7eb" stroke="#222"/>
+<text x="588" y="242" text-anchor="middle" font-size="13">RP1 I/O</text>
+<text x="450" y="648" text-anchor="middle" font-size="12">Raspberry Pi 5, top view. Simplified drawing, not to exact scale.</text>
+</svg>

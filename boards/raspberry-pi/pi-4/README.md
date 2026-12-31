@@ -9,6 +9,25 @@ A single-board computer with a quad-core Arm Cortex-A72. Predecessor of the [Ras
 | [Setup](setup.md) | Power, toolchain, first run |
 | [Resources](resources.md) | Official documentation |
 
+## Ports
+
+![Raspberry Pi 4 Model B seen from the top, showing where each port is](ports.svg)
+
+| Port | Use |
+|---|---|
+| 40-pin GPIO header | Sensors and add-on boards; see [pinout](pinout.md) |
+| USB-C | Power in |
+| 2 × micro-HDMI | Monitors |
+| 2 × USB 3.0 (blue) and 2 × USB 2.0 | Keyboards, drives and other devices |
+| Ethernet | Wired network |
+| microSD slot (underneath) | Operating system card |
+| PoE pins | Power over Ethernet with the matching HAT |
+| Camera (CSI) | Camera ribbon cable |
+| Display (DSI) | Display ribbon cable |
+| 3.5 mm jack | Audio and composite video |
+
+Positions follow the [official mechanical drawing](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf). Which socket is which is based on general knowledge of the board; check it against yours.
+
 ## Protocols
 
 | Protocol | Pins or connector |

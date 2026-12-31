@@ -11,6 +11,28 @@ A single-board computer built around a quad-core Arm Cortex-A76, with most I/O h
 
 Details were taken from Raspberry Pi's documentation in December 2026 and have not been tested on a board here.
 
+## Ports
+
+![Raspberry Pi 5 seen from the top, showing where each port is](ports.svg)
+
+| Port | Use |
+|---|---|
+| 40-pin GPIO header | Sensors and add-on boards; see [pinout](pinout.md) |
+| USB-C | Power in |
+| 2 × micro-HDMI | Monitors |
+| 2 × USB 3.0 (blue) and 2 × USB 2.0 | Keyboards, drives and other devices |
+| Ethernet | Wired network |
+| microSD slot (underneath) | Operating system card |
+| PoE pins | Power over Ethernet with the matching HAT |
+| 2 camera/display connectors | Camera or display ribbon cables |
+| PCIe connector | NVMe drives and other PCIe add-ons |
+| Power button and status LED | Turn on and off; show activity |
+| Fan connector | Cooling fan |
+| UART connector | Serial debug console |
+| RTC battery connector | Keeps the clock running without power |
+
+Positions follow the [official mechanical drawing](https://pip.raspberrypi.com/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf). Which socket or small connector is which is based on general knowledge of the board; check it against yours.
+
 ## Protocols
 
 | Protocol | Pins or connector |
