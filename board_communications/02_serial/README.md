@@ -1,6 +1,6 @@
 # Peer-to-peer serial link
 
-Two boards joined by three wires, sending text to each other over [UART](../../../protocols/uart/README.md). No network or IP address is needed.
+Two boards joined by three wires, sending text to each other over [UART](../../protocols/uart/README.md). No network or IP address is needed.
 
 ## Files in this folder
 
@@ -132,7 +132,7 @@ Keep serial wires short.
 
 ## Specifications and references
 
-- [UART in this repository](../../../protocols/uart/README.md)
+- [UART in this repository](../../protocols/uart/README.md)
 - [pySerial documentation](https://pyserial.readthedocs.io/)
 - [Arduino Serial](https://docs.arduino.cc/language-reference/en/functions/communication/serial/)
 

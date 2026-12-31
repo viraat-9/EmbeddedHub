@@ -76,7 +76,7 @@ Each protocol folder has a `README.md`, a `guide.html` for the browser and code 
 |---|---|
 | [Ethernet, static IP](board_communications/01_ethernet/01_peer_ethernet_peer/01_static/README.md) | Written, also covers board to computer ([browser version](board_communications/01_ethernet/01_peer_ethernet_peer/01_static/guide.html)) |
 | [Ethernet, dynamic IP](board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic/README.md) | Written, also covers board to computer ([browser version](board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic/guide.html)) |
-| [Serial](board_communications/01_ethernet/02_peer_serial_peer/README.md) | Written, also covers board to computer ([browser version](board_communications/01_ethernet/02_peer_serial_peer/guide.html)) |
+| [Serial](board_communications/02_serial/README.md) | Written, also covers board to computer ([browser version](board_communications/02_serial/guide.html)) |
 
 ## Status
 

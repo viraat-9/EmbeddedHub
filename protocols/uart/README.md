@@ -90,7 +90,7 @@ python3 uart_loopback.py /dev/ttyAMA0
 
 `/dev/ttyAMA0` is the header UART on a Raspberry Pi 5. On a Pi 4 use `/dev/serial0`. For an Arduino, open [examples/uart_echo/uart_echo.ino](examples/uart_echo/uart_echo.ino) and the serial monitor at 115200.
 
-To connect two boards, see the [serial link guide](../../board_communications/01_ethernet/02_peer_serial_peer/README.md).
+To connect two boards, see the [serial link guide](../../board_communications/02_serial/README.md).
 
 ## Common mistakes
 

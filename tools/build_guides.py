@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXTRA = (
     "apps/blink",
     "board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic",
-    "board_communications/01_ethernet/02_peer_serial_peer",
+    "board_communications/02_serial",
 )
 
 BOARD_PAGES = ("specifications", "pinout", "setup", "resources")
