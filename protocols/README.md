@@ -19,3 +19,4 @@ Camera (MIPI), PCIe and USB pages are not written yet.
 ## External references
 
 - [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya: an interactive site about internet protocols, including IP, TCP, UDP, DHCP, DNS, SSH and WPA3.
+- [ByteLens](https://bytelens.dev/): protocol visualizer and packet parser for Ethernet, IPv4, IPv6, TCP, UDP and DNS

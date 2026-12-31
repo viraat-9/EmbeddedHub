@@ -269,6 +269,7 @@ The receiver prints the source, destination, type and text. `sudo` is needed bec
 
 ## Specifications and references
 
+- [ByteLens](https://bytelens.dev/): inspect the bytes of a frame. Do not paste captures that contain private data into a website
 - [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya: an interactive site about internet protocols
 - [IEEE 802.3 working group](https://www.ieee802.org/3/)
 - [IANA list of EtherType values](https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml)
