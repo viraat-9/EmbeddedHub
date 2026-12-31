@@ -26,3 +26,5 @@ Standard Ethernet cable.
 
 - Assuming PoE works without the required HAT
 - Not checking the link with `ip -br link`
+
+See also: [peer-to-peer Ethernet with static IP addresses](../board_communications/01_ethernet/01_peer_ethernet_peer/01_static/README.md).
