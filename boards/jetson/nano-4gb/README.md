@@ -23,12 +23,12 @@ Check the revision printed on your board before wiring. The J40 pin mapping does
 
 | Protocol | Pins or connector |
 |---|---|
-| [GPIO](../../../protocols/gpio.md) | 40-pin header (J41) |
-| [UART](../../../protocols/uart.md) | pins 8, 10; console header J44 (A02) |
-| [I2C](../../../protocols/i2c.md) | pins 3/5 and 27/28 |
-| [SPI](../../../protocols/spi.md) | pins 19, 21, 23, 24, 26 |
-| [PWM](../../../protocols/pwm.md) | pins 32, 33 |
-| [Wi-Fi](../../../protocols/wifi.md) | add-on M.2 card or USB adapter |
+| [GPIO](../../../protocols/gpio/README.md) | 40-pin header (J41) |
+| [UART](../../../protocols/uart/README.md) | pins 8, 10; console header J44 (A02) |
+| [I2C](../../../protocols/i2c/README.md) | pins 3/5 and 27/28 |
+| [SPI](../../../protocols/spi/README.md) | pins 19, 21, 23, 24, 26 |
+| [PWM](../../../protocols/pwm/README.md) | pins 32, 33 |
+| [Wi-Fi](../../../protocols/wifi/README.md) | add-on M.2 card or USB adapter |
 | [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port (J43) |
 
 ## Apps

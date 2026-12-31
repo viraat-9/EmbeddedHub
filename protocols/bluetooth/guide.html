@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Bluetooth</h1>
+<p>Bluetooth is short-range wireless. This page concentrates on Bluetooth Low Energy (LE), used by sensors and wearables.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/ble_hello/ble_hello.ino">examples/ble_hello/ble_hello.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Classic / LE</td><td>Two different radios under one name. Classic suits audio and serial streams; LE suits small, infrequent data</td></tr><tr><td>Peripheral</td><td>Advertises itself, such as a sensor</td></tr><tr><td>Central</td><td>Scans and connects, such as a phone</td></tr><tr><td>GATT</td><td>How LE organises data into services and characteristics</td></tr><tr><td>UUID</td><td>A long number that identifies a service or characteristic</td></tr></table>
+<h2>How two devices talk</h2>
+<table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>Sensor</td><td>Phone</td><td>advertisement: here I am</td></tr><tr><td>2</td><td>Phone</td><td>Sensor</td><td>connect</td></tr><tr><td>3</td><td>Phone</td><td>Sensor</td><td>which services do you have?</td></tr><tr><td>4</td><td>Sensor</td><td>Phone</td><td>services and characteristics</td></tr><tr><td>5</td><td>Phone</td><td>Sensor</td><td>read a characteristic</td></tr><tr><td>6</td><td>Sensor</td><td>Phone</td><td>value</td></tr></table>
+<p>A <b>service</b> groups related values. A <b>characteristic</b> is one value you can read, write or be notified about.</p>
+<h2>The packet</h2>
+<p>An LE packet on the basic 1 Mbit/s radio:</p>
+<div class="frame" role="img" aria-label="Frame: Preamble 1, Access address 4, PDU 2-257, CRC 3"><div><b>Preamble</b><small>1</small></div><div><b>Access address</b><small>4</small></div><div><b>PDU</b><small>2-257</small></div><div><b>CRC</b><small>3</small></div></div>
+<table><tr><th scope="col">Field</th><th scope="col">Size in bytes</th><th scope="col">Job</th></tr><tr><td>Preamble</td><td>1</td><td>Lets the receiver get in step</td></tr><tr><td>Access address</td><td>4</td><td>Identifies the connection, or advertising</td></tr><tr><td>PDU</td><td>2 to 257</td><td>A header and the data</td></tr><tr><td>CRC</td><td>3</td><td>Error check</td></tr></table>
+<p>The radio works at 2.4 GHz and hops between channels to avoid interference.</p>
+<h2>Try it</h2>
+<p>Put the sketch <a href="examples/ble_hello/ble_hello.ino">examples/ble_hello/ble_hello.ino</a> on an ESP32, then scan from the Pi:</p>
+<pre><code>bluetoothctl --timeout 10 scan on</code></pre>
+<p>Look for <code>EmbeddedHub</code>. A phone app that browses LE services can connect and read the value <code>hello</code>. Anyone nearby can read it.</p>
+<h2>Common mistakes</h2>
+<ul><li>Using Classic code on an LE-only chip: of the ESP32 boards here, only the classic ESP32 has both</li><li>Trying to pair when the device only needs to be connected</li><li>Weak power supply</li><li>Sending secrets over an unencrypted characteristic</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>Which side advertises, the peripheral or the central?<details><summary>Answer</summary>
+<p>The peripheral.</p>
+</details></li></ol>
+<ol start="2"><li>What is the difference between a service and a characteristic?<details><summary>Answer</summary>
+<p>A service is a group; a characteristic is one value inside it.</p>
+</details></li></ol>
+<ol start="3"><li>Can an ESP32-C3 use Bluetooth Classic?<details><summary>Answer</summary>
+<p>No, it supports LE only.</p>
+</details></li></ol>
+<ol start="4"><li>Change the value the board offers and read it again.<details><summary>Answer</summary>
+<p>Edit the text in <code>setValue</code>, upload, and reconnect.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>ESP32-S3 module, Bluetooth 5</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>Bluetooth 5 LE</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>onboard, Classic and LE</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>Bluetooth 5 LE</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>onboard 5.0</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>onboard 5.0</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>

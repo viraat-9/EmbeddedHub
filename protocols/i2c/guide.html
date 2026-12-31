@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I2C from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>I2C</h1>
+<p>I2C connects a controller to many chips, such as sensors and small displays, over just two wires. Each chip has its own address.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/i2c_scan.py">examples/i2c_scan.py</a></td><td>Raspberry Pi example</td></tr><tr><td><a href="examples/i2c_scan/i2c_scan.ino">examples/i2c_scan/i2c_scan.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Controller</td><td>The device that starts each exchange and drives the clock</td></tr><tr><td>Target</td><td>A chip that answers, such as a sensor</td></tr><tr><td>SDA / SCL</td><td>The data wire and the clock wire</td></tr><tr><td>Address</td><td>A number, usually 7 bits, that picks one target</td></tr><tr><td>ACK</td><td>A "got it" bit: the receiver pulls the data line low</td></tr></table>
+<h2>Wiring</h2>
+<div role="img" aria-label="Controller to Sensor at 0x48; Controller to Display at 0x3C"><div class="row"><div class="box">Controller</div><span>&mdash; SDA and SCL</span><div class="box">Sensor at 0x48</div></div><div class="row"><div class="box">Controller</div><span>&mdash; SDA and SCL</span><div class="box">Display at 0x3C</div></div></div>
+<p>All devices share SDA, SCL and ground. The wires need <b>pull-up resistors</b>, because devices only ever pull them low. Many sensor boards already include them.</p>
+<p>Common speeds are 100 kbit/s (standard) and 400 kbit/s (fast).</p>
+<h2>The frame</h2>
+<p>A transfer begins with a <b>start</b> condition (SDA falls while SCL is high) and ends with a <b>stop</b> (SDA rises while SCL is high).</p>
+<div class="frame" role="img" aria-label="Frame: Start S, Address 7 bits, R/W 1 bit, ACK 1 bit, Data 8 bits, ACK 1 bit, Stop P"><div><b>Start</b><small>S</small></div><div><b>Address</b><small>7 bits</small></div><div><b>R/W</b><small>1 bit</small></div><div><b>ACK</b><small>1 bit</small></div><div><b>Data</b><small>8 bits</small></div><div><b>ACK</b><small>1 bit</small></div><div><b>Stop</b><small>P</small></div></div>
+<table><tr><th scope="col">Part</th><th scope="col">Job</th></tr><tr><td>Address</td><td>Which chip</td></tr><tr><td>R/W</td><td>0 writes to the chip, 1 reads from it</td></tr><tr><td>ACK</td><td>The receiver confirms each byte. No ACK after the address means no chip answered</td></tr><tr><td>Data</td><td>One or more bytes, each followed by an ACK</td></tr></table>
+<p>Data is sent with the highest bit first.</p>
+<h3>Reading a sensor register</h3>
+<table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>Controller</td><td>Sensor</td><td>start, address + write, register number</td></tr><tr><td>2</td><td>Controller</td><td>Sensor</td><td>repeated start, address + read</td></tr><tr><td>3</td><td>Sensor</td><td>Controller</td><td>data byte</td></tr><tr><td>4</td><td>Controller</td><td>Sensor</td><td>no ACK, then stop</td></tr></table>
+<h2>Try it</h2>
+<p>Enable I2C with <code>sudo raspi-config</code> (Interface Options). Connect a sensor to SDA (pin 3), SCL (pin 5), 3.3 V and ground.</p>
+<pre><code>sudo apt install i2c-tools python3-smbus2
+i2cdetect -y 1
+python3 i2c_scan.py</code></pre>
+<p>The last command runs <a href="examples/i2c_scan.py">examples/i2c_scan.py</a>. On an Arduino or ESP32, open <a href="examples/i2c_scan/i2c_scan.ino">examples/i2c_scan/i2c_scan.ino</a>.</p>
+<h2>Common mistakes</h2>
+<ul><li>Missing pull-ups</li><li>Two chips with the same address</li><li>Mixing 5 V and 3.3 V without a level shifter</li><li>Using the 8-bit form of an address where the 7-bit form is expected</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>How many wires does I2C need, not counting power?<details><summary>Answer</summary>
+<p>Two signals, SDA and SCL, plus a shared ground.</p>
+</details></li></ol>
+<ol start="2"><li>What is the first byte on the wire to read from address 0x48?<details><summary>Answer</summary>
+<p>0x91: the address shifted left once, with the read bit set.</p>
+</details></li></ol>
+<ol start="3"><li>Nothing shows in the scan. Name two causes.<details><summary>Answer</summary>
+<p>Wrong wiring, no power, I2C not enabled, or missing pull-ups.</p>
+</details></li></ol>
+<ol start="4"><li>How many addresses can 7 bits hold?<details><summary>Answer</summary>
+<p>128, of which some are reserved.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>A4 (SDA), A5 (SCL)</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>A4 (SDA), A5 (SCL)</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>A4/A5 (<code>Wire</code>), Qwiic connector (<code>Wire1</code>, 3.3 V)</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>SDA 8, SCL 9</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>SDA 21, SCL 22</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>SDA 8, SCL 9</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>two buses on J6</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>pins 3/5 and 27/28</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>pins 3 (SDA), 5 (SCL)</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>pins 3 (SDA), 5 (SCL)</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>

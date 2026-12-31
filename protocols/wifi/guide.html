@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Wi-Fi</h1>
+<p>Wi-Fi is wireless networking, defined by the IEEE 802.11 standards. It carries the same IP traffic as <a href="../ethernet/README.md">Ethernet</a> over radio.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/wifi_join/wifi_join.ino">examples/wifi_join/wifi_join.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Access point</td><td>The device others connect to, usually part of a router</td></tr><tr><td>Station</td><td>A device that joins, such as your board</td></tr><tr><td>SSID</td><td>The network name</td></tr><tr><td>Channel</td><td>The slice of radio spectrum in use</td></tr><tr><td>WPA2 / WPA3</td><td>Security that requires a password and encrypts traffic</td></tr></table>
+<h2>Joining a network</h2>
+<table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>Access point</td><td>Board</td><td>beacon with the network name</td></tr><tr><td>2</td><td>Board</td><td>Access point</td><td>authentication and association</td></tr><tr><td>3</td><td>Access point</td><td>Board</td><td>key handshake (password check)</td></tr><tr><td>4</td><td>Board</td><td>Access point</td><td>DHCP request</td></tr><tr><td>5</td><td>Access point</td><td>Board</td><td>IP address</td></tr></table>
+<h2>The frame</h2>
+<p>A Wi-Fi data frame differs from an Ethernet frame: it needs more addresses, because the access point relays it.</p>
+<div class="frame" role="img" aria-label="Frame: Frame control 2, Duration 2, Address 1 6, Address 2 6, Address 3 6, Sequence 2, Body 0-2304, FCS 4"><div><b>Frame control</b><small>2</small></div><div><b>Duration</b><small>2</small></div><div><b>Address 1</b><small>6</small></div><div><b>Address 2</b><small>6</small></div><div><b>Address 3</b><small>6</small></div><div><b>Sequence</b><small>2</small></div><div><b>Body</b><small>0-2304</small></div><div><b>FCS</b><small>4</small></div></div>
+<table><tr><th scope="col">Field</th><th scope="col">Job</th></tr><tr><td>Frame control</td><td>Frame type and flags</td></tr><tr><td>Duration</td><td>How long the air will be busy</td></tr><tr><td>Addresses</td><td>Receiver, transmitter, and the original source or final destination</td></tr><tr><td>Sequence</td><td>Spots repeated frames</td></tr><tr><td>Body</td><td>The encrypted data</td></tr><tr><td>FCS</td><td>CRC-32 check</td></tr></table>
+<p>Sizes are in bytes, and newer frame types add fields.</p>
+<p>Radio is shared, so a device listens before sending, and the receiver sends an acknowledgement. Without one, the frame is sent again.</p>
+<h2>Bands</h2>
+<p>2.4 GHz reaches further and is crowded. 5 GHz is faster with shorter range. The ESP32 boards here use 2.4 GHz only.</p>
+<h2>Try it</h2>
+<pre><code>nmcli device wifi list
+sudo nmcli device wifi connect &quot;your-network&quot; password &quot;your-password&quot;
+ip -4 addr show wlan0</code></pre>
+<p>The password typed this way is kept in your shell history. On an ESP32, open <a href="examples/wifi_join/wifi_join.ino">examples/wifi_join/wifi_join.ino</a>, and do not commit real credentials.</p>
+<h2>Common mistakes</h2>
+<ul><li>A 2.4 GHz-only board looking for a 5 GHz network</li><li>Committing the network password to Git</li><li>Weak power supply during transmit</li><li>Assuming the IP address never changes</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>What does SSID mean in plain words?<details><summary>Answer</summary>
+<p>The name of the network.</p>
+</details></li></ol>
+<ol start="2"><li>Your ESP32 cannot see a network that your laptop can. Name a likely cause.<details><summary>Answer</summary>
+<p>The network is 5 GHz only.</p>
+</details></li></ol>
+<ol start="3"><li>Why does a Wi-Fi receiver acknowledge frames when Ethernet does not?<details><summary>Answer</summary>
+<p>Radio loses frames much more often, and the sender cannot detect collisions.</p>
+</details></li></ol>
+<ol start="4"><li>Find the signal strength of networks near your Pi.<details><summary>Answer</summary>
+<p>The SIGNAL column of <code>nmcli device wifi list</code>.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>ESP32-S3 module, 2.4 GHz</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>onboard</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>onboard</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>2.4 GHz 802.11 b/g/n</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>USB adapter, included in some regions</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>add-on M.2 card or USB adapter</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>included M.2 Key-E module</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>onboard 802.11ac</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>onboard 802.11ac</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>

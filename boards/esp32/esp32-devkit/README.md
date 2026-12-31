@@ -13,14 +13,14 @@ The common starter board for the original ESP32, with Wi-Fi and Bluetooth.
 
 | Protocol | Pins or connector |
 |---|---|
-| [GPIO](../../../protocols/gpio.md) | J2 and J3 headers |
-| [UART](../../../protocols/uart.md) | TX (GPIO1), RX (GPIO3) |
-| [I2C](../../../protocols/i2c.md) | SDA 21, SCL 22 |
-| [SPI](../../../protocols/spi.md) | SS 5, MOSI 23, MISO 19, SCK 18 |
-| [PWM](../../../protocols/pwm.md) | header GPIOs |
-| [Wi-Fi](../../../protocols/wifi.md) | onboard |
-| [Bluetooth](../../../protocols/bluetooth.md) | onboard, Classic and LE |
-| [CAN](../../../protocols/can.md) | TWAI controller, needs a transceiver |
+| [GPIO](../../../protocols/gpio/README.md) | J2 and J3 headers |
+| [UART](../../../protocols/uart/README.md) | TX (GPIO1), RX (GPIO3) |
+| [I2C](../../../protocols/i2c/README.md) | SDA 21, SCL 22 |
+| [SPI](../../../protocols/spi/README.md) | SS 5, MOSI 23, MISO 19, SCK 18 |
+| [PWM](../../../protocols/pwm/README.md) | header GPIOs |
+| [Wi-Fi](../../../protocols/wifi/README.md) | onboard |
+| [Bluetooth](../../../protocols/bluetooth/README.md) | onboard, Classic and LE |
+| [CAN](../../../protocols/can/README.md) | TWAI controller, needs a transceiver |
 
 ## Apps
 

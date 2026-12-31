@@ -72,6 +72,8 @@ A MAC address only matters inside the local network. A router does not carry it 
 
 ## 5. The frame
 
+<!-- frame: Preamble:7, SFD:1, Destination:6, Source:6, Type:2, Payload:46-1500, FCS:4 -->
+
 | Field | Size in bytes | What it holds |
 |---|---|---|
 | Preamble | 7 | A repeating pattern that lets the receiver get in step |

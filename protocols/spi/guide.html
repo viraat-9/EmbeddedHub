@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPI from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>SPI</h1>
+<p>SPI is a fast bus for displays, memory cards and sensors. It uses a clock wire and sends in both directions at once.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/spi_loopback.py">examples/spi_loopback.py</a></td><td>Raspberry Pi example</td></tr><tr><td><a href="examples/spi_loopback/spi_loopback.ino">examples/spi_loopback/spi_loopback.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Controller</td><td>The device that drives the clock</td></tr><tr><td>Peripheral</td><td>The chip that answers</td></tr><tr><td>SCK</td><td>Clock</td></tr><tr><td>MOSI / MISO</td><td>Data out of the controller / data into the controller. Newer documents may say COPI and CIPO</td></tr><tr><td>CS or SS</td><td>Chip select: held low to pick one peripheral</td></tr></table>
+<h2>Wiring</h2>
+<div role="img" aria-label="Controller to Peripheral A; Controller to Peripheral B; Controller to Peripheral A; Controller to Peripheral B"><div class="row"><div class="box">Controller</div><span>&mdash; SCK, MOSI, MISO</span><div class="box">Peripheral A</div></div><div class="row"><div class="box">Controller</div><span>&mdash; SCK, MOSI, MISO</span><div class="box">Peripheral B</div></div><div class="row"><div class="box">Controller</div><span>&rarr; CS0</span><div class="box">Peripheral A</div></div><div class="row"><div class="box">Controller</div><span>&rarr; CS1</span><div class="box">Peripheral B</div></div></div>
+<p>The clock and data wires are shared. Each peripheral needs its own chip-select wire.</p>
+<h2>The transfer</h2>
+<p>SPI has no addresses, ACK or fixed frame. The controller pulls CS low, gives 8 clock pulses for each byte, and releases CS. On every pulse one bit goes out on MOSI and one comes back on MISO.</p>
+<div class="frame" role="img" aria-label="Frame: CS low start, Byte 1 8 clocks, Byte 2 8 clocks, CS high end"><div><b>CS low</b><small>start</small></div><div><b>Byte 1</b><small>8 clocks</small></div><div><b>Byte 2</b><small>8 clocks</small></div><div><b>CS high</b><small>end</small></div></div>
+<p>What the bytes mean is defined by each chip's datasheet.</p>
+<h3>Modes</h3>
+<p>Both sides must agree when data is read. CPOL is the clock's resting level; CPHA says which edge samples.</p>
+<table><tr><th scope="col">Mode</th><th scope="col">CPOL</th><th scope="col">CPHA</th><th scope="col">Clock rests</th><th scope="col">Data read on</th></tr><tr><td>0</td><td>0</td><td>0</td><td>low</td><td>rising edge</td></tr><tr><td>1</td><td>0</td><td>1</td><td>low</td><td>falling edge</td></tr><tr><td>2</td><td>1</td><td>0</td><td>high</td><td>falling edge</td></tr><tr><td>3</td><td>1</td><td>1</td><td>high</td><td>rising edge</td></tr></table>
+<h2>Try it</h2>
+<p>Enable SPI with <code>sudo raspi-config</code> (Interface Options). Join MOSI (pin 19) to MISO (pin 21) with a jumper, then run <a href="examples/spi_loopback.py">examples/spi_loopback.py</a>:</p>
+<pre><code>sudo apt install python3-spidev
+python3 spi_loopback.py</code></pre>
+<p>On an Arduino, join MOSI to MISO and open <a href="examples/spi_loopback/spi_loopback.ino">examples/spi_loopback/spi_loopback.ino</a>.</p>
+<h2>Common mistakes</h2>
+<ul><li>Wrong mode or bit order for the chip</li><li>Clock faster than the chip or the wires allow</li><li>Forgetting a chip-select wire</li><li>Swapping MOSI and MISO</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>How many wires are needed for one controller and three peripherals?<details><summary>Answer</summary>
+<p>Six signals: SCK, MOSI, MISO and three chip-selects, plus ground.</p>
+</details></li></ol>
+<ol start="2"><li>How long do 1000 bytes take at 1 MHz, ignoring gaps?<details><summary>Answer</summary>
+<p>8000 clocks, so 8 ms.</p>
+</details></li></ol>
+<ol start="3"><li>With the jumper in place, what does the program print?<details><summary>Answer</summary>
+<p><code>received: [165, 60]</code>, the bytes it sent.</p>
+</details></li></ol>
+<ol start="4"><li>Remove the jumper. What changes?<details><summary>Answer</summary>
+<p>The values no longer match what was sent; often 0 or 255.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>D10–D13</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>D10 (SS), D11 (MOSI), D12 (MISO), D13 (SCK)</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>D10–D13, ICSP header</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>SS 7, MOSI 6, MISO 5, SCK 4</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>SS 5, MOSI 23, MISO 19, SCK 18</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>SS 10, MOSI 11, MISO 13, SCK 12</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>two buses on J6</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>pins 19, 21, 23, 24, 26</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>

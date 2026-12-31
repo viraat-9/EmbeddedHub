@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWM from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>PWM</h1>
+<p>PWM (pulse-width modulation) switches a pin on and off quickly so that a digital pin can act like a variable one: dimming LEDs, setting motor speed, positioning servos.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/fade.py">examples/fade.py</a></td><td>Raspberry Pi example</td></tr><tr><td><a href="examples/fade/fade.ino">examples/fade/fade.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Period</td><td>The time of one on-off cycle</td></tr><tr><td>Frequency</td><td>Cycles per second, in hertz (Hz). It is 1 / period</td></tr><tr><td>Duty cycle</td><td>The share of each period that the pin is high</td></tr><tr><td>Servo</td><td>A motor that moves to an angle set by the pulse width</td></tr></table>
+<h2>How it works</h2>
+<p>PWM has no frames or addresses. It is a repeating pulse whose width carries the value.</p>
+<table><tr><th scope="col">Duty cycle</th><th scope="col">Each period</th><th scope="col">Average on a 3.3 V pin</th></tr><tr><td>0%</td><td>always low</td><td>0 V</td></tr><tr><td>25%</td><td>high a quarter of the time</td><td>about 0.8 V</td></tr><tr><td>50%</td><td>high half the time</td><td>about 1.65 V</td></tr><tr><td>100%</td><td>always high</td><td>3.3 V</td></tr></table>
+<p>The pin is never at 1.65 V: it alternates between 0 and 3.3 V, and the LED or motor responds to the average.</p>
+<h2>Hardware and software PWM</h2>
+<p><b>Hardware PWM</b> is made by a timer and stays steady. Only some pins have it. <b>Software PWM</b> is made by the program; it works on any pin but can jitter.</p>
+<h2>Servos</h2>
+<p>A hobby servo usually expects a pulse every 20 ms (50 Hz) about 1 to 2 ms wide, which sets the angle. Check its datasheet, and power it separately from the board with a shared ground.</p>
+<h2>Try it</h2>
+<p>Wire an LED with a 330 Ω resistor from GPIO18 (pin 12) to ground and run <a href="examples/fade.py">examples/fade.py</a>:</p>
+<pre><code>python3 fade.py</code></pre>
+<p>The library's default makes the pulses in software, which is enough for an LED. On an Arduino, open <a href="examples/fade/fade.ino">examples/fade/fade.ino</a>.</p>
+<h2>Common mistakes</h2>
+<ul><li>Expecting a smooth voltage without a filter</li><li>Using a pin without PWM</li><li>Powering a motor or servo from a signal pin</li><li>A frequency so low that an LED visibly flickers</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>What is the period of a 50 Hz signal?<details><summary>Answer</summary>
+<p>20 ms.</p>
+</details></li></ol>
+<ol start="2"><li>A pulse is high 1.5 ms of every 20 ms. What is the duty cycle?<details><summary>Answer</summary>
+<p>7.5%.</p>
+</details></li></ol>
+<ol start="3"><li><code>analogWrite(9, 64)</code> gives about what duty cycle?<details><summary>Answer</summary>
+<p>25%, since the range is 0 to 255.</p>
+</details></li></ol>
+<ol start="4"><li>Set the LED to a steady 10% brightness.<details><summary>Answer</summary>
+<p>Use <code>led.value = 0.1</code> in place of <code>led.pulse(...)</code>.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>D3, D5, D6, D9, D10, D11</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>D3, D5, D6, D9, D10, D11</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>D3, D5, D6, D9, D10, D11</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>header GPIOs</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>header GPIOs</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>header GPIOs</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>pins 32, 33</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>pins 15, 32, 33</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>pins 32, 33</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>pins 32, 33</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>

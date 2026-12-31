@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPIO from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>GPIO</h1>
+<p>GPIO (general-purpose input/output) means pins that your program controls directly. It is the first thing to learn on any board.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/button_led.py">examples/button_led.py</a></td><td>Raspberry Pi example</td></tr><tr><td><a href="examples/button_led/button_led.ino">examples/button_led/button_led.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Pin</td><td>A metal contact on the board</td></tr><tr><td>Voltage</td><td>The electrical "pressure" on a pin, in volts (V)</td></tr><tr><td>Ground (GND)</td><td>The 0 V reference that both sides of a circuit share</td></tr><tr><td>High / low</td><td>A pin at the supply voltage (1) or at 0 V (0)</td></tr><tr><td>Current</td><td>How much electricity flows, in milliamps (mA)</td></tr></table>
+<h2>How it works</h2>
+<p>A pin is either an <b>output</b> (your program sets it high or low) or an <b>input</b> (your program reads it). GPIO has no frames: it is just one level on one wire. Other protocols are patterns of highs and lows on such pins.</p>
+<div class="row" role="img" aria-label="Button to Board; Board to Resistor and LED"><div class="box">Button</div><span>&rarr; input pin</span><div class="box">Board</div><span>&rarr; output pin</span><div class="box">Resistor and LED</div></div>
+<h2>Floating inputs and pull resistors</h2>
+<p>An input with nothing connected <b>floats</b>: it reads random values. A resistor to the supply (pull-up) or to ground (pull-down) gives it a resting level. With a pull-up and a button to ground, the pin reads high until you press, then low.</p>
+<p>Buttons also <b>bounce</b>: one press can read as several. Ignore changes for a few tens of milliseconds.</p>
+<h2>Wiring and safety</h2>
+<ul><li>Know your voltage: the Raspberry Pi, Jetson and ESP32 use 3.3 V; the UNO R3 and Nano use 5 V. 5 V on a 3.3 V pin can destroy it</li><li>Put a resistor, such as 330 Ω, in series with an LED</li><li>A pin supplies only a little current. Drive motors and relays through a transistor or driver</li></ul>
+<h2>Try it</h2>
+<p>Wire a button between GPIO2 (pin 3) and ground, and an LED with a 330 Ω resistor from GPIO17 (pin 11) to ground. Run <a href="examples/button_led.py">examples/button_led.py</a>:</p>
+<pre><code>python3 button_led.py</code></pre>
+<p>On an Arduino, open <a href="examples/button_led/button_led.ino">examples/button_led/button_led.ino</a>. The <a href="../../apps/blink/README.md">blink app</a> covers more boards.</p>
+<h2>Common mistakes</h2>
+<ul><li>Forgetting the shared ground</li><li>Using physical pin numbers where the code expects GPIO numbers, or the reverse</li><li>Leaving an input floating</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>A button connects a pin with a pull-up to ground. What does the pin read when pressed?<details><summary>Answer</summary>
+<p>Low (0).</p>
+</details></li></ol>
+<ol start="2"><li>Why does an LED need a resistor?<details><summary>Answer</summary>
+<p>To limit the current, which protects the LED and the pin.</p>
+</details></li></ol>
+<ol start="3"><li>Physical pin 11 of a Raspberry Pi is which GPIO?<details><summary>Answer</summary>
+<p>GPIO17.</p>
+</details></li></ol>
+<ol start="4"><li>Change the program so that pressing the button turns the LED off.<details><summary>Answer</summary>
+<p>Swap <code>led.on</code> and <code>led.off</code>, and call <code>led.on()</code> at the start.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>D0–D13, A0–A5</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>D0–D13, A0–A5</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>D0–D13, A0–A5</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>J1 and J3 headers</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>J2 and J3 headers</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>J1 and J3 headers</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>40-pin header (J6)</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>40-pin header (J41)</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>40-pin header</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>40-pin header</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>40-pin header</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>

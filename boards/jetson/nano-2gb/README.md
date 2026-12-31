@@ -13,11 +13,11 @@ A lower-cost Jetson Nano with 2 GB of memory. **End-of-life: no longer sold.** I
 
 | Protocol | Pins or connector |
 |---|---|
-| [GPIO](../../../protocols/gpio.md) | 40-pin header (J6) |
-| [UART](../../../protocols/uart.md) | 40-pin header; UART2 on J12 pins 3, 4 |
-| [I2C](../../../protocols/i2c.md) | two buses on J6 |
-| [SPI](../../../protocols/spi.md) | two buses on J6 |
-| [Wi-Fi](../../../protocols/wifi.md) | USB adapter, included in some regions |
+| [GPIO](../../../protocols/gpio/README.md) | 40-pin header (J6) |
+| [UART](../../../protocols/uart/README.md) | 40-pin header; UART2 on J12 pins 3, 4 |
+| [I2C](../../../protocols/i2c/README.md) | two buses on J6 |
+| [SPI](../../../protocols/spi/README.md) | two buses on J6 |
+| [Wi-Fi](../../../protocols/wifi/README.md) | USB adapter, included in some regions |
 | [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port |
 
 

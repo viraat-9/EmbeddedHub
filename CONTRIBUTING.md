@@ -6,7 +6,7 @@ Copy [templates/board/](templates/board/) to `boards/<platform>/<board>/` and fi
 
 ## Protocols and apps
 
-Put them in `protocols/` or `apps/` when at least two boards have them; otherwise keep them in the board's folder. Start from [templates/protocol.md](templates/protocol.md) or [templates/app.md](templates/app.md).
+Put them in `protocols/` or `apps/` when at least two boards have them; otherwise keep them in the board's folder. Start from [templates/protocol/README.md](templates/protocol/README.md) or [templates/app.md](templates/app.md).
 
 ## Content rules
 

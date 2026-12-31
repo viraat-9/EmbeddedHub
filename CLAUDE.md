@@ -5,7 +5,7 @@ A repository for learning embedded boards, and through them protocols and apps.
 ## Layout
 
 - `boards/<platform>/<board>/`: one folder per board. No number prefixes.
-- `protocols/<name>.md`, or `protocols/<name>/` with a `README.md`: protocols that at least two documented boards have.
+- `protocols/<name>/`: protocols that at least two documented boards have.
 - `apps/<name>/`: apps that run on at least two documented boards, with one code folder per platform.
 - A protocol only one board has goes in that board's `protocols/`; a single-board app or note goes in its `projects/`.
 - When a second board gains a board-specific protocol or app, move it to the top level and update links.
@@ -33,7 +33,7 @@ A topic with more than one file gets its own folder:
 ```
 
 - Every file is linked from the `README.md`, and `guide.html` links back to it.
-- Change `README.md` and `guide.html` together.
+- In `protocols/`, `guide.html` is generated: edit `README.md`, then run `python3 tools/build_guides.py`. Elsewhere, change both together.
 
 ## Standards
 

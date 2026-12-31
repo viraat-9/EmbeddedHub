@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>CAN</h1>
+<p>CAN is a robust bus for cars and machines. Many devices share one pair of wires, and messages are labelled by what they contain, not who they are for.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/can_send/can_send.ino">examples/can_send/can_send.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Node</td><td>A device on the bus</td></tr><tr><td>Controller</td><td>Hardware that builds and checks frames</td></tr><tr><td>Transceiver</td><td>A chip that turns controller signals into the two bus wires</td></tr><tr><td>CANH / CANL</td><td>The two wires; the difference between them carries the bit</td></tr><tr><td>Identifier</td><td>A number naming the message. Lower numbers win</td></tr></table>
+<h2>Wiring</h2>
+<div class="row" role="img" aria-label="Controller and transceiver A to Controller and transceiver B"><div class="box">Controller and transceiver A</div><span>&mdash; CANH and CANL</span><div class="box">Controller and transceiver B</div></div>
+<p>A controller pin cannot drive the bus: each node needs a transceiver. Put a 120 Ω resistor at each of the two ends of the bus.</p>
+<h2>The frame</h2>
+<p>This is a classic data frame with an 11-bit identifier.</p>
+<div class="frame" role="img" aria-label="Frame: SOF 1, ID 11, RTR 1, IDE 1, r0 1, DLC 4, Data 0-64, CRC 15, CRC del 1, ACK 1, ACK del 1, EOF 7"><div><b>SOF</b><small>1</small></div><div><b>ID</b><small>11</small></div><div><b>RTR</b><small>1</small></div><div><b>IDE</b><small>1</small></div><div><b>r0</b><small>1</small></div><div><b>DLC</b><small>4</small></div><div><b>Data</b><small>0-64</small></div><div><b>CRC</b><small>15</small></div><div><b>CRC del</b><small>1</small></div><div><b>ACK</b><small>1</small></div><div><b>ACK del</b><small>1</small></div><div><b>EOF</b><small>7</small></div></div>
+<table><tr><th scope="col">Field</th><th scope="col">Bits</th><th scope="col">Job</th></tr><tr><td>SOF</td><td>1</td><td>Start of frame</td></tr><tr><td>ID</td><td>11</td><td>What the message is, and its priority</td></tr><tr><td>RTR</td><td>1</td><td>Marks a request for data</td></tr><tr><td>IDE</td><td>1</td><td>Marks a 29-bit identifier</td></tr><tr><td>r0</td><td>1</td><td>Reserved</td></tr><tr><td>DLC</td><td>4</td><td>Number of data bytes, 0 to 8</td></tr><tr><td>Data</td><td>0 to 64</td><td>The payload</td></tr><tr><td>CRC and delimiter</td><td>16</td><td>Error check</td></tr><tr><td>ACK and delimiter</td><td>2</td><td>Any node that received the frame correctly confirms it</td></tr><tr><td>EOF</td><td>7</td><td>End of frame</td></tr></table>
+<p>A frame with 8 data bytes is 108 bits, plus <b>stuffed bits</b>: after five equal bits an opposite one is added to keep receivers in step.</p>
+<h2>Arbitration and errors</h2>
+<p>If two nodes start together, each watches the bus. A 0 overrides a 1, so the node sending a 1 while the bus shows 0 stops and retries later. The lower identifier wins and nothing is lost. A frame that fails its check is sent again automatically.</p>
+<p>CAN FD is a newer form with up to 64 data bytes.</p>
+<h2>Try it</h2>
+<p>A Raspberry Pi has no CAN controller, so this example uses two UNO R4 WiFi boards, or one plus any other CAN node. Each needs a 3.3 V or 5 V compatible transceiver, chosen to match the board. Open <a href="examples/can_send/can_send.ino">examples/can_send/can_send.ino</a>. Check the CAN pins in the <a href="../../boards/arduino/uno-r4-wifi/README.md">UNO R4 WiFi notes</a>, where the two sources disagree.</p>
+<h2>Common mistakes</h2>
+<ul><li>No transceiver</li><li>Missing or extra termination resistors</li><li>Nodes set to different bit rates</li><li>Testing with only one node: with nobody to ACK, the frame is repeated</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>Two nodes send identifiers 0x100 and 0x080 at once. Which goes first?<details><summary>Answer</summary>
+<p>0x080, the lower number.</p>
+</details></li></ol>
+<ol start="2"><li>How many termination resistors does a bus need?<details><summary>Answer</summary>
+<p>Two, one at each end.</p>
+</details></li></ol>
+<ol start="3"><li>What is the largest classic CAN payload?<details><summary>Answer</summary>
+<p>8 bytes.</p>
+</details></li></ol>
+<ol start="4"><li>With power off, what resistance do you expect between CANH and CANL on a correct bus?<details><summary>Answer</summary>
+<p>About 60 Ω: two 120 Ω resistors in parallel.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>needs an external transceiver</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>TWAI controller, needs a transceiver</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>TWAI controller, needs a transceiver</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>

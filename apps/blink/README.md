@@ -6,7 +6,7 @@ Turn an LED on and off: the first test that the toolchain, the board and a GPIO 
 
 ## Protocols used
 
-[GPIO](../../protocols/gpio.md)
+[GPIO](../../protocols/gpio/README.md)
 
 ## Boards
 

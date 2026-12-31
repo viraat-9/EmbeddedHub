@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UART from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>UART</h1>
+<p>UART sends bytes between two devices over one wire in each direction, with no clock wire. It is used for serial consoles, GPS receivers and many modules.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/uart_loopback.py">examples/uart_loopback.py</a></td><td>Raspberry Pi example</td></tr><tr><td><a href="examples/uart_echo/uart_echo.ino">examples/uart_echo/uart_echo.ino</a></td><td>Arduino sketch</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Bit</td><td>A single 0 or 1</td></tr><tr><td>Byte</td><td>8 bits</td></tr><tr><td>TX / RX</td><td>Transmit and receive pins</td></tr><tr><td>Baud rate</td><td>Signal changes per second; for UART this equals bits per second</td></tr><tr><td>Frame</td><td>One byte plus the extra bits that mark its start and end</td></tr></table>
+<h2>Wiring</h2>
+<div role="img" aria-label="Board A TX to Board B RX; Board B TX to Board A RX"><div class="row"><div class="box">Board A TX</div><span>&rarr; data</span><div class="box">Board B RX</div></div><div class="row"><div class="box">Board B TX</div><span>&rarr; data</span><div class="box">Board A RX</div></div></div>
+<p>Cross the wires (TX to RX) and join the grounds. Both ends must use the same voltage, or use a level shifter.</p>
+<h2>The frame</h2>
+<p>The line rests high. A <b>start bit</b> pulls it low, the data bits follow with the lowest bit first, an optional <b>parity bit</b> follows, then one or two <b>stop bits</b> return it high.</p>
+<div class="frame" role="img" aria-label="Frame: Start 1 bit, Data 8 bits, Parity 0 or 1, Stop 1 or 2"><div><b>Start</b><small>1 bit</small></div><div><b>Data</b><small>8 bits</small></div><div><b>Parity</b><small>0 or 1</small></div><div><b>Stop</b><small>1 or 2</small></div></div>
+<p>The common setting <code>8N1</code> means 8 data bits, no parity, 1 stop bit: 10 bits on the wire for each byte.</p>
+<table><tr><th scope="col">Part</th><th scope="col">Job</th></tr><tr><td>Start bit</td><td>Tells the receiver to start timing</td></tr><tr><td>Data</td><td>The byte</td></tr><tr><td>Parity</td><td>Optional check: makes the number of ones even or odd</td></tr><tr><td>Stop bit</td><td>Returns the line to rest before the next byte</td></tr></table>
+<h3>A real example</h3>
+<p>The letter <code>A</code> is <code>0x41</code>, binary <code>01000001</code>. With 8N1, in the order sent:</p>
+<pre><code>start  d0 d1 d2 d3 d4 d5 d6 d7  stop
+  0    1  0  0  0  0  0  1  0    1</code></pre>
+<h3>How fast is it?</h3>
+<p>At 115200 baud one bit lasts about 8.7 µs, and 10 bits per byte gives 11520 bytes per second.</p>
+<p>With no clock wire, each side times the bits itself, so the baud rates must match closely.</p>
+<h2>Try it</h2>
+<p>Enable the serial port with <code>sudo raspi-config</code> (Interface Options, Serial Port): answer No to the login shell and Yes to the hardware. Join TX (pin 8) to RX (pin 10) with a jumper so the Pi hears itself, then run <a href="examples/uart_loopback.py">examples/uart_loopback.py</a>:</p>
+<pre><code>sudo apt install python3-serial
+python3 uart_loopback.py /dev/ttyAMA0</code></pre>
+<p><code>/dev/ttyAMA0</code> is the header UART on a Raspberry Pi 5. On a Pi 4 use <code>/dev/serial0</code>. For an Arduino, open <a href="examples/uart_echo/uart_echo.ino">examples/uart_echo/uart_echo.ino</a> and the serial monitor at 115200.</p>
+<h2>Common mistakes</h2>
+<ul><li>TX wired to TX</li><li>Different baud rates, which shows as garbled text</li><li>No shared ground</li><li>Leaving the Linux login console on the port you want to use</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>How many bits are sent for one byte with 8N1?<details><summary>Answer</summary>
+<p>10: one start, eight data, one stop.</p>
+</details></li></ol>
+<ol start="2"><li>How long does it take to send 1000 bytes at 9600 baud with 8N1?<details><summary>Answer</summary>
+<p>10000 bits / 9600 = about 1.04 s.</p>
+</details></li></ol>
+<ol start="3"><li>You see garbled characters. What do you check first?<details><summary>Answer</summary>
+<p>That both ends use the same baud rate.</p>
+</details></li></ol>
+<ol start="4"><li>Remove the jumper and run the loopback again. What happens?<details><summary>Answer</summary>
+<p>After one second it prints an empty result, because nothing comes back.</p>
+</details></li></ol>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>D0 (RX), D1 (TX)</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>D0 (RX), D1 (TX)</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>D0 (RX), D1 (TX)</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>TX (GPIO21), RX (GPIO20)</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>TX (GPIO1), RX (GPIO3)</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>TX (GPIO43), RX (GPIO44); UART1 on 17, 18</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>40-pin header; UART2 on J12 pins 3, 4</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>pins 8, 10; console header J44 (A02)</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>button header pins 3 (RXD), 4 (TXD)</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>pins 8 (TX), 10 (RX)</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>pins 8, 10; debug connector</td></tr></table>
+<p><i>The examples have not been run on hardware.</i></p>
+</main>
+</body>
+</html>
