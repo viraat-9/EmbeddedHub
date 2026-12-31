@@ -18,3 +18,4 @@ A repository for learning embedded boards, and through them protocols and apps.
 - Add only images made by the contributors. Link to vendor documentation instead of copying it.
 - Remove chat replies, citation labels, tracking parameters and shop listings from imported notes.
 - Check that relative links resolve.
+- Draw diagrams in Markdown with Mermaid by default. If Mermaid cannot show something well, explain it in text or a table instead.
