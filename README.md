@@ -230,7 +230,13 @@ Part numbers (such as ATmega328P or BCM2712), pin names (such as GPIO17 or D10) 
 
 ## References
 
-- [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya: an interactive site about internet protocols.
+Interactive sites for background learning:
+
+| Site | Topic |
+|---|---|
+| [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya | Internet protocols |
+| [OS Visualized](https://os-visualized.vercel.app/#/what-is-an-os/1) | Operating system concepts, such as processes, memory and file systems |
+| [System Design](https://designed-to-scale.vercel.app/) by Dilum Sanjaya | System design, such as load balancing, caching and queues |
 
 Each protocol and board page lists its own specifications and vendor documents.
 
