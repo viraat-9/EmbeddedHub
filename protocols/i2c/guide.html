@@ -44,6 +44,10 @@ text-align:center;flex:1 1 auto}
 <p>Data is sent with the highest bit first.</p>
 <h3>Reading a sensor register</h3>
 <table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>Controller</td><td>Sensor</td><td>start, address + write, register number</td></tr><tr><td>2</td><td>Controller</td><td>Sensor</td><td>repeated start, address + read</td></tr><tr><td>3</td><td>Sensor</td><td>Controller</td><td>data byte</td></tr><tr><td>4</td><td>Controller</td><td>Sensor</td><td>no ACK, then stop</td></tr></table>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>Raspberry Pi, Arduino or ESP32</td><td>1</td><td>Controller</td></tr><tr><td>I2C sensor or display (3.3 V for Pi and ESP32)</td><td>1</td><td>Target to find</td></tr><tr><td>Pull-up resistors, often 4.7 kΩ</td><td>2</td><td>Only if the module has none</td></tr><tr><td>Jumper wires</td><td>4</td><td>Power, ground, SDA, SCL</td></tr></table>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>Raspberry Pi</td><td>I2C controller driver and <code>i2c-dev</code>, enabled by <code>raspi-config</code></td><td><code>ls /dev/i2c-*</code></td></tr><tr><td>Arduino and ESP32</td><td><code>Wire</code> library, included</td><td>Run the scan sketch</td></tr><tr><td>Each sensor</td><td>Usually a library or Linux driver for that chip</td><td>See its datasheet</td></tr></table>
 <h2>Try it</h2>
 <p>Enable I2C with <code>sudo raspi-config</code> (Interface Options). Connect a sensor to SDA (pin 3), SCL (pin 5), 3.3 V and ground.</p>
 <pre><code>sudo apt install i2c-tools python3-smbus2
@@ -65,6 +69,8 @@ python3 i2c_scan.py</code></pre>
 <ol start="4"><li>How many addresses can 7 bits hold?<details><summary>Answer</summary>
 <p>128, of which some are reserved.</p>
 </details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="https://www.nxp.com/docs/en/user-guide/UM10204.pdf">NXP I2C-bus specification, UM10204</a></li><li><a href="https://docs.kernel.org/i2c/dev-interface.html">Linux I2C device interface</a></li><li><a href="https://docs.arduino.cc/language-reference/en/functions/communication/wire/">Arduino Wire</a></li></ul>
 <h2>Boards</h2>
 <table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>A4 (SDA), A5 (SCL)</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>A4 (SDA), A5 (SCL)</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>A4/A5 (<code>Wire</code>), Qwiic connector (<code>Wire1</code>, 3.3 V)</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>SDA 8, SCL 9</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>SDA 21, SCL 22</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>SDA 8, SCL 9</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>two buses on J6</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>pins 3/5 and 27/28</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>pins 3 (SDA), 5 (SCL)</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>pins 3 (SDA), 5 (SCL)</td></tr></table>
 <p><i>The examples have not been run on hardware.</i></p>

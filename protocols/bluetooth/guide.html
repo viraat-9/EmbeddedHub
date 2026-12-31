@@ -41,6 +41,11 @@ text-align:center;flex:1 1 auto}
 <div class="frame" role="img" aria-label="Frame: Preamble 1, Access address 4, PDU 2-257, CRC 3"><div><b>Preamble</b><small>1</small></div><div><b>Access address</b><small>4</small></div><div><b>PDU</b><small>2-257</small></div><div><b>CRC</b><small>3</small></div></div>
 <table><tr><th scope="col">Field</th><th scope="col">Size in bytes</th><th scope="col">Job</th></tr><tr><td>Preamble</td><td>1</td><td>Lets the receiver get in step</td></tr><tr><td>Access address</td><td>4</td><td>Identifies the connection, or advertising</td></tr><tr><td>PDU</td><td>2 to 257</td><td>A header and the data</td></tr><tr><td>CRC</td><td>3</td><td>Error check</td></tr></table>
 <p>The radio works at 2.4 GHz and hops between channels to avoid interference.</p>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>ESP32 board</td><td>1</td><td>Peripheral</td></tr><tr><td>Raspberry Pi, computer or phone with LE</td><td>1</td><td>Central</td></tr><tr><td>USB cable with data lines</td><td>1</td><td>To upload the sketch</td></tr></table>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>ESP32</td><td><code>BLEDevice</code> library in the ESP32 board package</td><td>Sketch uploads and advertises</td></tr><tr><td>Raspberry Pi</td><td>HCI driver, firmware and the BlueZ service, built in</td><td><code>bluetoothctl show</code></td></tr><tr><td>Computer</td><td>Built-in or USB adapter with its driver</td><td>Bluetooth appears in system settings</td></tr></table>
+<p>A computer may need a driver for the board's USB-to-serial chip: <a href="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">CP210x</a> or <a href="https://www.wch-ic.com/downloads/CH341SER_ZIP.html">CH340</a>. Check which chip your board has.</p>
 <h2>Try it</h2>
 <p>Put the sketch <a href="examples/ble_hello/ble_hello.ino">examples/ble_hello/ble_hello.ino</a> on an ESP32, then scan from the Pi:</p>
 <pre><code>bluetoothctl --timeout 10 scan on</code></pre>
@@ -60,6 +65,8 @@ text-align:center;flex:1 1 auto}
 <ol start="4"><li>Change the value the board offers and read it again.<details><summary>Answer</summary>
 <p>Edit the text in <code>setValue</code>, upload, and reconnect.</p>
 </details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="https://www.bluetooth.com/specifications/specs/">Bluetooth Core specification and others</a></li><li><a href="https://www.raspberrypi.com/documentation/computers/configuration.html">Raspberry Pi configuration</a></li></ul>
 <h2>Boards</h2>
 <table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>ESP32-S3 module, Bluetooth 5</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>Bluetooth 5 LE</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>onboard, Classic and LE</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>Bluetooth 5 LE</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>onboard 5.0</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>onboard 5.0</td></tr></table>
 <p><i>The examples have not been run on hardware.</i></p>

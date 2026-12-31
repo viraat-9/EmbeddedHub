@@ -19,7 +19,7 @@ A repository for learning embedded boards, and through them protocols and apps.
 - Remove chat replies, citation labels, tracking parameters and shop listings from imported notes.
 - Check that relative links resolve.
 - Draw diagrams in Markdown with Mermaid by default. If Mermaid cannot show something well, draw it in an HTML page, or explain it in text or a table.
-- Explain protocols from the basics (frames included) for complete beginners, with Raspberry Pi for examples and small exercises at the end. Keep a full Markdown copy and a full HTML copy, as in `protocols/ethernet/`.
+- Explain protocols from the basics (frames included) for complete beginners, with Raspberry Pi for examples and small exercises at the end. Include the hardware needed, drivers and software, and links to the specification publisher. Keep a full Markdown copy and a full HTML copy, as in `protocols/ethernet/`.
 
 ## Topic folders
 

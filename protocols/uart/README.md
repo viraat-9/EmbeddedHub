@@ -61,6 +61,24 @@ At 115200 baud one bit lasts about 8.7 µs, and 10 bits per byte gives 11520 byt
 
 With no clock wire, each side times the bits itself, so the baud rates must match closely.
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| Raspberry Pi or Arduino | 1 | Runs the example |
+| Jumper wire | 1 | Loopback from TX to RX |
+| USB-to-UART adapter (3.3 V) | optional | To talk to a computer |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| Raspberry Pi | PL011 serial driver (`ttyAMA`), built in; `python3-serial` | `ls -l /dev/serial* /dev/ttyAMA*` |
+| Arduino and ESP32 | `Serial` is built in | Open the serial monitor |
+| Computer | USB-to-serial driver, if not already present | A new port appears when plugged in |
+
+A computer may need a driver for the board's USB-to-serial chip: [CP210x](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers) or [CH340](https://www.wch-ic.com/downloads/CH341SER_ZIP.html). Check which chip your board has.
+
 ## Try it
 
 Enable the serial port with `sudo raspi-config` (Interface Options, Serial Port): answer No to the login shell and Yes to the hardware. Join TX (pin 8) to RX (pin 10) with a jumper so the Pi hears itself, then run [examples/uart_loopback.py](examples/uart_loopback.py):
@@ -108,6 +126,13 @@ python3 uart_loopback.py /dev/ttyAMA0
 
    After one second it prints an empty result, because nothing comes back.
    </details>
+
+## Specifications and references
+
+- No single standard covers UART: framing and voltage are in each chip's datasheet
+- [Linux serial driver documentation](https://docs.kernel.org/driver-api/serial/index.html)
+- [pySerial documentation](https://pyserial.readthedocs.io/)
+- [Arduino Serial](https://docs.arduino.cc/language-reference/en/functions/communication/serial/)
 
 ## Boards
 

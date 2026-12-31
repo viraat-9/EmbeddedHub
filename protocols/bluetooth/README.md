@@ -51,6 +51,24 @@ An LE packet on the basic 1 Mbit/s radio:
 
 The radio works at 2.4 GHz and hops between channels to avoid interference.
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| ESP32 board | 1 | Peripheral |
+| Raspberry Pi, computer or phone with LE | 1 | Central |
+| USB cable with data lines | 1 | To upload the sketch |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| ESP32 | `BLEDevice` library in the ESP32 board package | Sketch uploads and advertises |
+| Raspberry Pi | HCI driver, firmware and the BlueZ service, built in | `bluetoothctl show` |
+| Computer | Built-in or USB adapter with its driver | Bluetooth appears in system settings |
+
+A computer may need a driver for the board's USB-to-serial chip: [CP210x](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers) or [CH340](https://www.wch-ic.com/downloads/CH341SER_ZIP.html). Check which chip your board has.
+
 ## Try it
 
 Put the sketch [examples/ble_hello/ble_hello.ino](examples/ble_hello/ble_hello.ino) on an ESP32, then scan from the Pi:
@@ -97,6 +115,11 @@ Look for `EmbeddedHub`. A phone app that browses LE services can connect and rea
 
    Edit the text in `setValue`, upload, and reconnect.
    </details>
+
+## Specifications and references
+
+- [Bluetooth Core specification and others](https://www.bluetooth.com/specifications/specs/)
+- [Raspberry Pi configuration](https://www.raspberrypi.com/documentation/computers/configuration.html)
 
 ## Boards
 

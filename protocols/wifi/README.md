@@ -56,6 +56,22 @@ Radio is shared, so a device listens before sending, and the receiver sends an a
 
 2.4 GHz reaches further and is crowded. 5 GHz is faster with shorter range. The ESP32 boards here use 2.4 GHz only.
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| Board with Wi-Fi, or a USB adapter | 1 | Station |
+| Access point or router | 1 | The network |
+| Antenna | if the board needs one | Some Jetson kits and modules |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| Raspberry Pi | `brcmfmac` driver and firmware, built in; NetworkManager | `nmcli device status` shows `wlan0` |
+| ESP32 | `WiFi` library in the ESP32 board package | Sketch prints an IP address |
+| Jetson or USB adapter | Driver for the adapter's chip; check it supports Linux on Arm before buying | `lsusb`, then `nmcli device status` |
+
 ## Try it
 
 ```bash
@@ -102,6 +118,12 @@ The password typed this way is kept in your shell history. On an ESP32, open [ex
 
    The SIGNAL column of `nmcli device wifi list`.
    </details>
+
+## Specifications and references
+
+- [IEEE 802.11 working group](https://www.ieee802.org/11/)
+- [Wi-Fi Alliance](https://www.wi-fi.org/)
+- [nmcli manual](https://networkmanager.dev/docs/api/latest/nmcli.html)
 
 ## Boards
 

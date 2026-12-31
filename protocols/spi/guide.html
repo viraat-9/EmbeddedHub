@@ -43,6 +43,10 @@ text-align:center;flex:1 1 auto}
 <h3>Modes</h3>
 <p>Both sides must agree when data is read. CPOL is the clock's resting level; CPHA says which edge samples.</p>
 <table><tr><th scope="col">Mode</th><th scope="col">CPOL</th><th scope="col">CPHA</th><th scope="col">Clock rests</th><th scope="col">Data read on</th></tr><tr><td>0</td><td>0</td><td>0</td><td>low</td><td>rising edge</td></tr><tr><td>1</td><td>0</td><td>1</td><td>low</td><td>falling edge</td></tr><tr><td>2</td><td>1</td><td>0</td><td>high</td><td>falling edge</td></tr><tr><td>3</td><td>1</td><td>1</td><td>high</td><td>rising edge</td></tr></table>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>Raspberry Pi or Arduino</td><td>1</td><td>Controller</td></tr><tr><td>Jumper wire</td><td>1</td><td>Loopback from MOSI to MISO</td></tr><tr><td>SPI module</td><td>optional</td><td>A real peripheral</td></tr></table>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>Raspberry Pi</td><td>SPI controller driver and <code>spidev</code>, enabled by <code>raspi-config</code>; <code>python3-spidev</code></td><td><code>ls /dev/spidev*</code></td></tr><tr><td>Arduino and ESP32</td><td><code>SPI</code> library, included</td><td>Run the loopback sketch</td></tr></table>
 <h2>Try it</h2>
 <p>Enable SPI with <code>sudo raspi-config</code> (Interface Options). Join MOSI (pin 19) to MISO (pin 21) with a jumper, then run <a href="examples/spi_loopback.py">examples/spi_loopback.py</a>:</p>
 <pre><code>sudo apt install python3-spidev
@@ -63,6 +67,8 @@ python3 spi_loopback.py</code></pre>
 <ol start="4"><li>Remove the jumper. What changes?<details><summary>Answer</summary>
 <p>The values no longer match what was sent; often 0 or 255.</p>
 </details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li>SPI has no single official standard: follow the peripheral's datasheet</li><li><a href="https://docs.kernel.org/spi/spidev.html">Linux spidev documentation</a></li><li><a href="https://docs.arduino.cc/language-reference/en/functions/communication/SPI/">Arduino SPI</a></li></ul>
 <h2>Boards</h2>
 <table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>D10–D13</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>D10 (SS), D11 (MOSI), D12 (MISO), D13 (SCK)</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>D10–D13, ICSP header</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>SS 7, MOSI 6, MISO 5, SCK 4</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>SS 5, MOSI 23, MISO 19, SCK 18</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>SS 10, MOSI 11, MISO 13, SCK 12</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>two buses on J6</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>pins 19, 21, 23, 24, 26</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>pins 19, 21, 23, 24, 26</td></tr></table>
 <p><i>The examples have not been run on hardware.</i></p>

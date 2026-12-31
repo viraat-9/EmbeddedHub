@@ -11,6 +11,22 @@ Ethernet is the usual way to connect devices by cable. This page starts from zer
 | [examples/send_frame.py](examples/send_frame.py) | Sends one frame | Section 9 |
 | [examples/receive_frame.py](examples/receive_frame.py) | Prints the frames received | Section 9 |
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| Raspberry Pi or Jetson | 1, or 2 for section 9 | Runs the commands |
+| Ethernet cable, Cat 5e or better | 1 | Gigabit needs all four pairs |
+| Switch or router | optional | For more than two devices |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| Raspberry Pi | Built in: `bcmgenet` on Pi 4, `macb` on Pi 5 | `sudo ethtool -i eth0` |
+| Jetson | Included in JetPack | `sudo ethtool -i <interface>` |
+| Tools | `ethtool`, `tcpdump`, Wireshark | `tcpdump --version` |
+
 ## 1. Basic words
 
 | Word | Meaning |
@@ -251,9 +267,13 @@ The receiver prints the source, destination, type and text. `sudo` is needed bec
 | [Raspberry Pi 4 Model B](../../boards/raspberry-pi/pi-4/README.md) | Gigabit port |
 | [Raspberry Pi 5](../../boards/raspberry-pi/pi-5/README.md) | Gigabit port |
 
-## References
+## Specifications and references
 
 - [IEEE 802.3 working group](https://www.ieee802.org/3/)
 - [IANA list of EtherType values](https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml)
+- [RFC 791: IP](https://www.rfc-editor.org/rfc/rfc791)
+- [RFC 826: ARP](https://www.rfc-editor.org/rfc/rfc826)
+- [RFC 768: UDP](https://www.rfc-editor.org/rfc/rfc768)
+- [RFC 9293: TCP](https://www.rfc-editor.org/rfc/rfc9293)
 
 *The commands have not been tested on a board.*

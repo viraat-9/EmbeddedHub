@@ -41,6 +41,10 @@ text-align:center;flex:1 1 auto}
 <p><b>Hardware PWM</b> is made by a timer and stays steady. Only some pins have it. <b>Software PWM</b> is made by the program; it works on any pin but can jitter.</p>
 <h2>Servos</h2>
 <p>A hobby servo usually expects a pulse every 20 ms (50 Hz) about 1 to 2 ms wide, which sets the angle. Check its datasheet, and power it separately from the board with a shared ground.</p>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>Raspberry Pi or Arduino</td><td>1</td><td>Makes the pulses</td></tr><tr><td>LED and 330 Ω resistor</td><td>1 each</td><td>Shows the duty cycle</td></tr><tr><td>Servo and separate 5 V supply</td><td>optional</td><td>Position control</td></tr></table>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>Raspberry Pi</td><td><code>gpiozero</code> (software PWM by default); hardware PWM needs a device tree overlay</td><td><code>ls /sys/class/pwm</code></td></tr><tr><td>Arduino and ESP32</td><td><code>analogWrite</code>, built in</td><td>Upload the sketch</td></tr></table>
 <h2>Try it</h2>
 <p>Wire an LED with a 330 Ω resistor from GPIO18 (pin 12) to ground and run <a href="examples/fade.py">examples/fade.py</a>:</p>
 <pre><code>python3 fade.py</code></pre>
@@ -60,6 +64,8 @@ text-align:center;flex:1 1 auto}
 <ol start="4"><li>Set the LED to a steady 10% brightness.<details><summary>Answer</summary>
 <p>Use <code>led.value = 0.1</code> in place of <code>led.pulse(...)</code>.</p>
 </details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li>PWM has no standard: check the datasheet of the LED driver, motor driver or servo</li><li><a href="https://docs.kernel.org/driver-api/pwm.html">Linux PWM interface</a></li><li><a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/">Arduino analogWrite</a></li></ul>
 <h2>Boards</h2>
 <table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>D3, D5, D6, D9, D10, D11</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>D3, D5, D6, D9, D10, D11</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>D3, D5, D6, D9, D10, D11</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>header GPIOs</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>header GPIOs</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>header GPIOs</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>pins 32, 33</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>pins 15, 32, 33</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>pins 32, 33</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>pins 32, 33</td></tr></table>
 <p><i>The examples have not been run on hardware.</i></p>

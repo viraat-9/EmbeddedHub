@@ -43,6 +43,10 @@ text-align:center;flex:1 1 auto}
 <p>Radio is shared, so a device listens before sending, and the receiver sends an acknowledgement. Without one, the frame is sent again.</p>
 <h2>Bands</h2>
 <p>2.4 GHz reaches further and is crowded. 5 GHz is faster with shorter range. The ESP32 boards here use 2.4 GHz only.</p>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>Board with Wi-Fi, or a USB adapter</td><td>1</td><td>Station</td></tr><tr><td>Access point or router</td><td>1</td><td>The network</td></tr><tr><td>Antenna</td><td>if the board needs one</td><td>Some Jetson kits and modules</td></tr></table>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>Raspberry Pi</td><td><code>brcmfmac</code> driver and firmware, built in; NetworkManager</td><td><code>nmcli device status</code> shows <code>wlan0</code></td></tr><tr><td>ESP32</td><td><code>WiFi</code> library in the ESP32 board package</td><td>Sketch prints an IP address</td></tr><tr><td>Jetson or USB adapter</td><td>Driver for the adapter's chip; check it supports Linux on Arm before buying</td><td><code>lsusb</code>, then <code>nmcli device status</code></td></tr></table>
 <h2>Try it</h2>
 <pre><code>nmcli device wifi list
 sudo nmcli device wifi connect &quot;your-network&quot; password &quot;your-password&quot;
@@ -63,6 +67,8 @@ ip -4 addr show wlan0</code></pre>
 <ol start="4"><li>Find the signal strength of networks near your Pi.<details><summary>Answer</summary>
 <p>The SIGNAL column of <code>nmcli device wifi list</code>.</p>
 </details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="https://www.ieee802.org/11/">IEEE 802.11 working group</a></li><li><a href="https://www.wi-fi.org/">Wi-Fi Alliance</a></li><li><a href="https://networkmanager.dev/docs/api/latest/nmcli.html">nmcli manual</a></li></ul>
 <h2>Boards</h2>
 <table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>ESP32-S3 module, 2.4 GHz</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>onboard</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>onboard</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>2.4 GHz 802.11 b/g/n</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>USB adapter, included in some regions</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>add-on M.2 card or USB adapter</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>included M.2 Key-E module</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>onboard 802.11ac</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>onboard 802.11ac</td></tr></table>
 <p><i>The examples have not been run on hardware.</i></p>

@@ -56,6 +56,24 @@ If two nodes start together, each watches the bus. A 0 overrides a 1, so the nod
 
 CAN FD is a newer form with up to 64 data bytes.
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| UNO R4 WiFi or other CAN node | 2 | A node needs someone to ACK it |
+| CAN transceiver module | 2 | One per node, matching its voltage |
+| 120 Ω resistor | 2 | One at each end |
+| Twisted-pair wire and common ground | 1 | The bus |
+| CAN HAT or USB-CAN adapter | optional | For a Pi or computer |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| UNO R4 WiFi | `Arduino_CAN`, included with the board package | Sketch prints no start error |
+| ESP32 | TWAI driver in ESP-IDF | ESP-IDF TWAI examples |
+| Linux (Pi with HAT, USB adapter) | SocketCAN, plus the adapter's driver, such as `mcp251x` for MCP2515 HATs; `can-utils` | `ip -details link show can0` |
+
 ## Try it
 
 A Raspberry Pi has no CAN controller, so this example uses two UNO R4 WiFi boards, or one plus any other CAN node. Each needs a 3.3 V or 5 V compatible transceiver, chosen to match the board. Open [examples/can_send/can_send.ino](examples/can_send/can_send.ino). Check the CAN pins in the [UNO R4 WiFi notes](../../boards/arduino/uno-r4-wifi/README.md), where the two sources disagree.
@@ -96,6 +114,14 @@ A Raspberry Pi has no CAN controller, so this example uses two UNO R4 WiFi board
 
    About 60 Ω: two 120 Ω resistors in parallel.
    </details>
+
+## Specifications and references
+
+- [ISO 11898-1, the CAN data link layer](https://www.iso.org/standard/86384.html) (paid)
+- [CAN in Automation](https://www.can-cia.org/)
+- [Linux SocketCAN](https://docs.kernel.org/networking/can.html)
+- [ESP-IDF TWAI](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/twai.html)
+- [Arduino UNO R4 WiFi CAN](https://docs.arduino.cc/tutorials/uno-r4-wifi/can/)
 
 ## Boards
 

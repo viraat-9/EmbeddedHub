@@ -43,6 +43,22 @@ Buttons also **bounce**: one press can read as several. Ignore changes for a few
 - Put a resistor, such as 330 Ω, in series with an LED
 - A pin supplies only a little current. Drive motors and relays through a transistor or driver
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| Raspberry Pi with 40-pin header | 1 | Pi 4 or Pi 5 |
+| LED and 330 Ω resistor | 1 each | Output |
+| Push button | 1 | Input |
+| Breadboard and jumper wires | a few | No soldering |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| Raspberry Pi | Pin controller driver built into Raspberry Pi OS; `gpiozero` library | `gpiodetect` (package `gpiod`) |
+| Arduino and ESP32 | Built into the board package; nothing to install | Upload the sketch |
+
 ## Try it
 
 Wire a button between GPIO2 (pin 3) and ground, and an LED with a 330 Ω resistor from GPIO17 (pin 11) to ground. Run [examples/button_led.py](examples/button_led.py):
@@ -88,6 +104,12 @@ On an Arduino, open [examples/button_led/button_led.ino](examples/button_led/but
 
    Swap `led.on` and `led.off`, and call `led.on()` at the start.
    </details>
+
+## Specifications and references
+
+- There is no single GPIO standard: the voltage and current limits are in each chip's datasheet
+- [Linux GPIO user-space API](https://docs.kernel.org/userspace-api/gpio/index.html)
+- [gpiozero documentation](https://gpiozero.readthedocs.io/)
 
 ## Boards
 

@@ -44,6 +44,10 @@ text-align:center;flex:1 1 auto}
 <h2>Arbitration and errors</h2>
 <p>If two nodes start together, each watches the bus. A 0 overrides a 1, so the node sending a 1 while the bus shows 0 stops and retries later. The lower identifier wins and nothing is lost. A frame that fails its check is sent again automatically.</p>
 <p>CAN FD is a newer form with up to 64 data bytes.</p>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>UNO R4 WiFi or other CAN node</td><td>2</td><td>A node needs someone to ACK it</td></tr><tr><td>CAN transceiver module</td><td>2</td><td>One per node, matching its voltage</td></tr><tr><td>120 Ω resistor</td><td>2</td><td>One at each end</td></tr><tr><td>Twisted-pair wire and common ground</td><td>1</td><td>The bus</td></tr><tr><td>CAN HAT or USB-CAN adapter</td><td>optional</td><td>For a Pi or computer</td></tr></table>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>UNO R4 WiFi</td><td><code>Arduino_CAN</code>, included with the board package</td><td>Sketch prints no start error</td></tr><tr><td>ESP32</td><td>TWAI driver in ESP-IDF</td><td>ESP-IDF TWAI examples</td></tr><tr><td>Linux (Pi with HAT, USB adapter)</td><td>SocketCAN, plus the adapter's driver, such as <code>mcp251x</code> for MCP2515 HATs; <code>can-utils</code></td><td><code>ip -details link show can0</code></td></tr></table>
 <h2>Try it</h2>
 <p>A Raspberry Pi has no CAN controller, so this example uses two UNO R4 WiFi boards, or one plus any other CAN node. Each needs a 3.3 V or 5 V compatible transceiver, chosen to match the board. Open <a href="examples/can_send/can_send.ino">examples/can_send/can_send.ino</a>. Check the CAN pins in the <a href="../../boards/arduino/uno-r4-wifi/README.md">UNO R4 WiFi notes</a>, where the two sources disagree.</p>
 <h2>Common mistakes</h2>
@@ -61,6 +65,8 @@ text-align:center;flex:1 1 auto}
 <ol start="4"><li>With power off, what resistance do you expect between CANH and CANL on a correct bus?<details><summary>Answer</summary>
 <p>About 60 Ω: two 120 Ω resistors in parallel.</p>
 </details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="https://www.iso.org/standard/86384.html">ISO 11898-1, the CAN data link layer</a> (paid)</li><li><a href="https://www.can-cia.org/">CAN in Automation</a></li><li><a href="https://docs.kernel.org/networking/can.html">Linux SocketCAN</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/twai.html">ESP-IDF TWAI</a></li><li><a href="https://docs.arduino.cc/tutorials/uno-r4-wifi/can/">Arduino UNO R4 WiFi CAN</a></li></ul>
 <h2>Boards</h2>
 <table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>needs an external transceiver</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>TWAI controller, needs a transceiver</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>TWAI controller, needs a transceiver</td></tr></table>
 <p><i>The examples have not been run on hardware.</i></p>

@@ -60,6 +60,23 @@ sequenceDiagram
     C->>S: no ACK, then stop
 ```
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| Raspberry Pi, Arduino or ESP32 | 1 | Controller |
+| I2C sensor or display (3.3 V for Pi and ESP32) | 1 | Target to find |
+| Pull-up resistors, often 4.7 kΩ | 2 | Only if the module has none |
+| Jumper wires | 4 | Power, ground, SDA, SCL |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| Raspberry Pi | I2C controller driver and `i2c-dev`, enabled by `raspi-config` | `ls /dev/i2c-*` |
+| Arduino and ESP32 | `Wire` library, included | Run the scan sketch |
+| Each sensor | Usually a library or Linux driver for that chip | See its datasheet |
+
 ## Try it
 
 Enable I2C with `sudo raspi-config` (Interface Options). Connect a sensor to SDA (pin 3), SCL (pin 5), 3.3 V and ground.
@@ -108,6 +125,12 @@ The last command runs [examples/i2c_scan.py](examples/i2c_scan.py). On an Arduin
 
    128, of which some are reserved.
    </details>
+
+## Specifications and references
+
+- [NXP I2C-bus specification, UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+- [Linux I2C device interface](https://docs.kernel.org/i2c/dev-interface.html)
+- [Arduino Wire](https://docs.arduino.cc/language-reference/en/functions/communication/wire/)
 
 ## Boards
 

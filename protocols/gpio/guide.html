@@ -41,6 +41,10 @@ text-align:center;flex:1 1 auto}
 <p>Buttons also <b>bounce</b>: one press can read as several. Ignore changes for a few tens of milliseconds.</p>
 <h2>Wiring and safety</h2>
 <ul><li>Know your voltage: the Raspberry Pi, Jetson and ESP32 use 3.3 V; the UNO R3 and Nano use 5 V. 5 V on a 3.3 V pin can destroy it</li><li>Put a resistor, such as 330 Ω, in series with an LED</li><li>A pin supplies only a little current. Drive motors and relays through a transistor or driver</li></ul>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>Raspberry Pi with 40-pin header</td><td>1</td><td>Pi 4 or Pi 5</td></tr><tr><td>LED and 330 Ω resistor</td><td>1 each</td><td>Output</td></tr><tr><td>Push button</td><td>1</td><td>Input</td></tr><tr><td>Breadboard and jumper wires</td><td>a few</td><td>No soldering</td></tr></table>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>Raspberry Pi</td><td>Pin controller driver built into Raspberry Pi OS; <code>gpiozero</code> library</td><td><code>gpiodetect</code> (package <code>gpiod</code>)</td></tr><tr><td>Arduino and ESP32</td><td>Built into the board package; nothing to install</td><td>Upload the sketch</td></tr></table>
 <h2>Try it</h2>
 <p>Wire a button between GPIO2 (pin 3) and ground, and an LED with a 330 Ω resistor from GPIO17 (pin 11) to ground. Run <a href="examples/button_led.py">examples/button_led.py</a>:</p>
 <pre><code>python3 button_led.py</code></pre>
@@ -60,6 +64,8 @@ text-align:center;flex:1 1 auto}
 <ol start="4"><li>Change the program so that pressing the button turns the LED off.<details><summary>Answer</summary>
 <p>Swap <code>led.on</code> and <code>led.off</code>, and call <code>led.on()</code> at the start.</p>
 </details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li>There is no single GPIO standard: the voltage and current limits are in each chip's datasheet</li><li><a href="https://docs.kernel.org/userspace-api/gpio/index.html">Linux GPIO user-space API</a></li><li><a href="https://gpiozero.readthedocs.io/">gpiozero documentation</a></li></ul>
 <h2>Boards</h2>
 <table><tr><th scope="col">Board</th><th scope="col">Pins or connector</th></tr><tr><td><a href="../../boards/arduino/nano/README.md">Arduino Nano</a></td><td>D0–D13, A0–A5</td></tr><tr><td><a href="../../boards/arduino/uno-r3/README.md">Arduino UNO R3</a></td><td>D0–D13, A0–A5</td></tr><tr><td><a href="../../boards/arduino/uno-r4-wifi/README.md">Arduino UNO R4 WiFi</a></td><td>D0–D13, A0–A5</td></tr><tr><td><a href="../../boards/esp32/esp32-c3/README.md">ESP32-C3-DevKitM-1</a></td><td>J1 and J3 headers</td></tr><tr><td><a href="../../boards/esp32/esp32-devkit/README.md">ESP32-DevKitC V4</a></td><td>J2 and J3 headers</td></tr><tr><td><a href="../../boards/esp32/esp32-s3/README.md">ESP32-S3-DevKitC-1 (v1.1)</a></td><td>J1 and J3 headers</td></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>40-pin header (J6)</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>40-pin header (J41)</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>40-pin header</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>40-pin header</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>40-pin header</td></tr></table>
 <p><i>The examples have not been run on hardware.</i></p>

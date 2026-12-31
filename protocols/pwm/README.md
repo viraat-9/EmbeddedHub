@@ -41,6 +41,21 @@ The pin is never at 1.65 V: it alternates between 0 and 3.3 V, and the LED or mo
 
 A hobby servo usually expects a pulse every 20 ms (50 Hz) about 1 to 2 ms wide, which sets the angle. Check its datasheet, and power it separately from the board with a shared ground.
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| Raspberry Pi or Arduino | 1 | Makes the pulses |
+| LED and 330 Ω resistor | 1 each | Shows the duty cycle |
+| Servo and separate 5 V supply | optional | Position control |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| Raspberry Pi | `gpiozero` (software PWM by default); hardware PWM needs a device tree overlay | `ls /sys/class/pwm` |
+| Arduino and ESP32 | `analogWrite`, built in | Upload the sketch |
+
 ## Try it
 
 Wire an LED with a 330 Ω resistor from GPIO18 (pin 12) to ground and run [examples/fade.py](examples/fade.py):
@@ -87,6 +102,12 @@ The library's default makes the pulses in software, which is enough for an LED. 
 
    Use `led.value = 0.1` in place of `led.pulse(...)`.
    </details>
+
+## Specifications and references
+
+- PWM has no standard: check the datasheet of the LED driver, motor driver or servo
+- [Linux PWM interface](https://docs.kernel.org/driver-api/pwm.html)
+- [Arduino analogWrite](https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/)
 
 ## Boards
 

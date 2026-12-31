@@ -52,6 +52,21 @@ Both sides must agree when data is read. CPOL is the clock's resting level; CPHA
 | 2 | 1 | 0 | high | falling edge |
 | 3 | 1 | 1 | high | rising edge |
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| Raspberry Pi or Arduino | 1 | Controller |
+| Jumper wire | 1 | Loopback from MOSI to MISO |
+| SPI module | optional | A real peripheral |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| Raspberry Pi | SPI controller driver and `spidev`, enabled by `raspi-config`; `python3-spidev` | `ls /dev/spidev*` |
+| Arduino and ESP32 | `SPI` library, included | Run the loopback sketch |
+
 ## Try it
 
 Enable SPI with `sudo raspi-config` (Interface Options). Join MOSI (pin 19) to MISO (pin 21) with a jumper, then run [examples/spi_loopback.py](examples/spi_loopback.py):
@@ -99,6 +114,12 @@ On an Arduino, join MOSI to MISO and open [examples/spi_loopback/spi_loopback.in
 
    The values no longer match what was sent; often 0 or 255.
    </details>
+
+## Specifications and references
+
+- SPI has no single official standard: follow the peripheral's datasheet
+- [Linux spidev documentation](https://docs.kernel.org/spi/spidev.html)
+- [Arduino SPI](https://docs.arduino.cc/language-reference/en/functions/communication/SPI/)
 
 ## Boards
 

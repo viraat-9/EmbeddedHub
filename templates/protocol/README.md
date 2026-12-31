@@ -22,6 +22,18 @@
 
 <!-- frame: <Field>:<size>, <Field>:<size> -->
 
+## Hardware you need
+
+| Item | Quantity | Purpose |
+|---|---|---|
+| <Item> | <n> | <Why> |
+
+## Drivers and software
+
+| Where | What is needed | How to check |
+|---|---|---|
+| <Board or computer> | <Driver, library> | <Command> |
+
 ## Try it
 
 ## Common mistakes
@@ -34,6 +46,10 @@
 
    <Answer>
    </details>
+
+## Specifications and references
+
+- [<Standards body or vendor document>](<url>)
 
 ## Boards
 
