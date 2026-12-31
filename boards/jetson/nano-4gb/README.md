@@ -30,6 +30,9 @@ Check the revision printed on your board before wiring. The J40 pin mapping does
 | [PWM](../../../protocols/pwm/README.md) | pins 32, 33 |
 | [Wi-Fi](../../../protocols/wifi/README.md) | add-on M.2 card or USB adapter |
 | [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port (J43) |
+| [USB](../../../protocols/usb/README.md) | USB 3.0 Type-A, Micro-USB (J28) |
+| [PCIe](../../../protocols/pcie/README.md) | M.2 Key E (J18) |
+| [Camera (MIPI CSI-2)](../../../protocols/mipi-csi/README.md) | J13; B01 adds J49 |
 
 ## Apps
 

@@ -18,6 +18,7 @@ A small, breadboard-friendly 5 V board with the ATmega328.
 | [I2C](../../../protocols/i2c/README.md) | A4 (SDA), A5 (SCL) |
 | [SPI](../../../protocols/spi/README.md) | D10–D13 |
 | [PWM](../../../protocols/pwm/README.md) | D3, D5, D6, D9, D10, D11 |
+| [USB](../../../protocols/usb/README.md) | Mini-B, device side |
 
 ## Apps
 

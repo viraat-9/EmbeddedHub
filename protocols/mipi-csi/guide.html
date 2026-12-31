@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera (MIPI CSI-2) from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Camera (MIPI CSI-2)</h1>
+<p>MIPI CSI-2 carries pictures from a camera sensor to a processor over a short flat ribbon cable. It is how the Raspberry Pi and Jetson camera connectors work.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/capture_photo.py">examples/capture_photo.py</a></td><td>Raspberry Pi example</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>MIPI</td><td>The alliance that writes the specification</td></tr><tr><td>CSI-2</td><td>Camera Serial Interface, version 2: the protocol</td></tr><tr><td>D-PHY</td><td>The common electrical layer under CSI-2</td></tr><tr><td>Lane</td><td>One differential pair carrying data</td></tr><tr><td>Sensor</td><td>The chip that turns light into numbers</td></tr><tr><td>RAW</td><td>Sensor values before they are made into a normal picture</td></tr><tr><td>ISP</td><td>The part that turns RAW values into a picture</td></tr></table>
+<h2>Wiring</h2>
+<p>The cable holds two separate things: a fast one-way path for pictures and a slow <a href="../i2c/README.md">I2C</a> path for settings.</p>
+<div class="row" role="img" aria-label="Camera sensor to Processor; Processor to Camera sensor"><div class="box">Camera sensor</div><span>&rarr; clock and data lanes</span><div class="box">Processor</div><span>&rarr; I2C settings</span><div class="box">Camera sensor</div></div>
+<table><tr><th scope="col">Signal</th><th scope="col">Job</th></tr><tr><td>Clock lane</td><td>One differential pair that times the data</td></tr><tr><td>Data lanes</td><td>One to four pairs carrying the picture</td></tr><tr><td>I2C</td><td>Sets exposure, size and frame rate</td></tr><tr><td>Power and ground</td><td>Feed the camera</td></tr></table>
+<h2>The packets</h2>
+<p>A picture is sent line by line. A <b>short packet</b> marks an event such as the start or end of a picture, and a <b>long packet</b> carries data.</p>
+<p>A short packet is 4 bytes:</p>
+<div class="frame" role="img" aria-label="Frame: Data ID 1 byte, Value 2 bytes, ECC 1 byte"><div><b>Data ID</b><small>1 byte</small></div><div><b>Value</b><small>2 bytes</small></div><div><b>ECC</b><small>1 byte</small></div></div>
+<p>A long packet:</p>
+<div class="frame" role="img" aria-label="Frame: Data ID 1 byte, Word count 2 bytes, ECC 1 byte, Data 0 to 65535 bytes, Checksum 2 bytes"><div><b>Data ID</b><small>1 byte</small></div><div><b>Word count</b><small>2 bytes</small></div><div><b>ECC</b><small>1 byte</small></div><div><b>Data</b><small>0 to 65535 bytes</small></div><div><b>Checksum</b><small>2 bytes</small></div></div>
+<table><tr><th scope="col">Part</th><th scope="col">Job</th></tr><tr><td>Data ID</td><td>2 bits of virtual channel and 6 bits of data type</td></tr><tr><td>Value</td><td>For frame start and end, the picture number</td></tr><tr><td>Word count</td><td>How many data bytes follow</td></tr><tr><td>ECC</td><td>Repairs a one-bit error in the header</td></tr><tr><td>Data</td><td>Usually one line of the picture</td></tr><tr><td>Checksum</td><td>Detects damaged data</td></tr></table>
+<p>A <b>virtual channel</b> lets several streams share one link.</p>
+<h3>A real example</h3>
+<table><tr><th scope="col">Data type</th><th scope="col">Meaning</th></tr><tr><td><code>0x00</code></td><td>Frame start</td></tr><tr><td><code>0x01</code></td><td>Frame end</td></tr><tr><td><code>0x2A</code></td><td>RAW8</td></tr><tr><td><code>0x2B</code></td><td>RAW10</td></tr></table>
+<p>One picture goes like this:</p>
+<table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>Camera</td><td>Processor</td><td>Frame start (short packet)</td></tr><tr><td>2</td><td>Camera</td><td>Processor</td><td>Line 1 (long packet)</td></tr><tr><td>3</td><td>Camera</td><td>Processor</td><td>Line 2, and so on (long packets)</td></tr><tr><td>4</td><td>Camera</td><td>Processor</td><td>Frame end (short packet)</td></tr></table>
+<h3>How much data is that?</h3>
+<p>A 1920 × 1080 picture in RAW10 uses 10 bits per pixel. One line is 1920 × 10 / 8 = 2400 bytes. At 30 pictures per second that is 2400 × 1080 × 30 = about 78 MB/s, before packet headers.</p>
+<h2>Cables and connectors</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Connector</th></tr><tr><td>Raspberry Pi 4</td><td>15-pin, two lanes</td></tr><tr><td>Raspberry Pi 5</td><td>22-pin narrow; a 15-pin camera needs a 22-to-15 cable</td></tr><tr><td>Jetson Orin Nano kit</td><td>22-pin; a 15-pin camera needs a 15-to-22-pin cable</td></tr></table>
+<p>Raspberry Pi also has a <b>DSI</b> connector for displays. DSI is MIPI's matching interface in the other direction. On the Pi 5 the two connectors can each take a camera or a display.</p>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>Raspberry Pi</td><td>1</td><td>Takes the picture</td></tr><tr><td>Raspberry Pi camera module</td><td>1</td><td>The sensor</td></tr><tr><td>Matching ribbon cable</td><td>1</td><td>See the table above</td></tr></table>
+<p>Turn the power off before fitting the cable, and check which way the metal contacts face.</p>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>Raspberry Pi OS</td><td><code>libcamera</code>, <code>rpicam</code> apps and <code>python3-picamera2</code></td><td><code>rpicam-hello --list-cameras</code></td></tr><tr><td>Jetson</td><td>A sensor driver in JetPack; support depends on the sensor and release</td><td><code>ls /dev/video*</code></td></tr></table>
+<p>A sensor needs a driver even if its cable fits. Official Raspberry Pi cameras are detected automatically; other sensors may need a line in <code>config.txt</code>.</p>
+<h2>Try it</h2>
+<p>On a Raspberry Pi with a camera fitted:</p>
+<pre><code>rpicam-hello --list-cameras
+sudo apt install python3-picamera2
+python3 capture_photo.py</code></pre>
+<p><a href="examples/capture_photo.py">examples/capture_photo.py</a> saves one photo as <code>photo.jpg</code>.</p>
+<h2>Common mistakes</h2>
+<ul><li>Cable upside down or not fully seated</li><li>Using a Pi 4 cable on a Pi 5</li><li>Expecting any sensor to work because the plug fits</li><li>Long cables, which this interface was not designed for</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>Which part of the cable changes the exposure?<details><summary>Answer</summary>
+<p>The I2C lines, not the data lanes.</p>
+</details></li></ol>
+<ol start="2"><li>How many bytes is one 640-pixel line in RAW8?<details><summary>Answer</summary>
+<p>640, one byte per pixel.</p>
+</details></li></ol>
+<ol start="3"><li>What is the Data ID byte for RAW10 on virtual channel 1?<details><summary>Answer</summary>
+<p>Channel <code>01</code> followed by type <code>101011</code> is <code>0110 1011</code>, which is <code>0x6B</code>.</p>
+</details></li></ol>
+<ol start="4"><li>Change the script to take five photos with different names.<details><summary>Answer</summary>
+<p>Loop five times after starting the camera and use a name such as <code>photo1.jpg</code> in each pass.</p>
+</details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="https://www.mipi.org/specifications/csi-2">MIPI CSI-2 (MIPI Alliance)</a> (the full documents are for members)</li><li><a href="https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf">Picamera2 manual</a></li><li><a href="https://www.raspberrypi.com/documentation/computers/camera_software.html">Raspberry Pi camera software</a></li><li><a href="https://docs.kernel.org/driver-api/media/index.html">Linux media driver documentation</a></li></ul>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Connector</th></tr><tr><td><a href="../../boards/jetson/nano-2gb/README.md">NVIDIA Jetson Nano 2GB Developer Kit</a></td><td>CSI camera connector</td></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>J13; B01 adds J49</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>2 × 22-pin</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4 Model B</a></td><td>one two-lane connector</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>two four-lane camera or display connectors</td></tr></table>
+<p><i>The example has not been run on hardware.</i></p>
+</main>
+</body>
+</html>

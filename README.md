@@ -58,8 +58,11 @@ Each board folder has an overview (`README.md`), `specifications.md`, `pinout.md
 | [Wi-Fi](protocols/wifi/README.md) | Wireless networking | 9 |
 | [Bluetooth](protocols/bluetooth/README.md) | Short-range wireless | 6 |
 | [Ethernet](protocols/ethernet/README.md) | Wired networking | 5 |
+| [USB](protocols/usb/README.md) | Host and device cable bus | 11 |
+| [PCIe](protocols/pcie/README.md) | Fast link for drives and cards | 3 |
+| [Camera (MIPI CSI-2)](protocols/mipi-csi/README.md) | Pictures from a camera sensor | 5 |
 
-Each protocol folder has a `README.md`, a `guide.html` for the browser and code in `examples/`. They explain basic words, wiring, frames where there are any, hardware, drivers, specifications and exercises. Camera (MIPI), PCIe and USB pages are not written yet.
+Each protocol folder has a `README.md`, a `guide.html` for the browser and code in `examples/`. They explain basic words, wiring, frames where there are any, hardware, drivers, specifications and exercises.
 
 ## Apps
 
@@ -127,6 +130,7 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | CAN | Controller Area Network |
 | CAN FD | CAN with Flexible Data rate |
 | CANH, CANL | CAN high and low wires |
+| CDC | Communications device class (USB serial ports) |
 | CE, CS, SS | Chip enable, chip select, slave select |
 | CIPO, COPI | Controller in peripheral out, controller out peripheral in (newer names for MISO, MOSI) |
 | CPHA, CPOL | SPI clock phase and clock polarity |
@@ -135,13 +139,18 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | CSI | Camera Serial Interface |
 | CTS, RTS | Clear to send, request to send |
 | CUDA | NVIDIA platform for computing on its GPUs |
+| D-PHY | MIPI electrical layer |
 | DAC | Digital-to-analog converter |
 | DC | Direct current |
 | DHCP | Dynamic Host Configuration Protocol |
 | DLC | Data length code (CAN) |
+| DMA | Direct memory access |
 | DP | DisplayPort |
 | DSI | Display Serial Interface |
+| ECC | Error-correcting code |
+| ECRC, LCRC | End-to-end and link checksums (PCIe) |
 | EEPROM | Electrically erasable programmable read-only memory |
+| EOP | End of packet |
 | ES | Embedded Systems, as in OpenGL ES |
 | EOF, SOF | End of frame, start of frame |
 | ESP-IDF | Espressif IoT Development Framework |
@@ -154,12 +163,14 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | GPIO | General-purpose input/output |
 | GPS | Global Positioning System |
 | GPU | Graphics processing unit |
+| GT/s | Billions of transfers per second |
 | HAT | Hardware Attached on Top (Raspberry Pi add-on board) |
 | HCI | Host Controller Interface (Bluetooth) |
 | HDMI | High-Definition Multimedia Interface |
 | H.264, H.265 | Video compression standards |
 | HDR | High dynamic range |
 | HEVC | High Efficiency Video Coding (H.265) |
+| HID | Human interface device (USB) |
 | HTML | HyperText Markup Language |
 | I2C | Inter-Integrated Circuit |
 | I2S | Inter-IC Sound |
@@ -170,6 +181,7 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | IoT | Internet of Things |
 | IP | Internet Protocol |
 | ISO | International Organization for Standardization |
+| ISP | Image signal processor |
 | JST | A family of small connectors, named after its maker |
 | JTAG | A debugging and test interface (Joint Test Action Group) |
 | L4T | Linux for Tegra, the Jetson operating system base |
@@ -179,13 +191,17 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | Mbit/s, MB/s | Megabits per second, megabytes per second |
 | MIPI | An alliance that defines camera and display interfaces |
 | MISO, MOSI | Master in slave out, master out slave in |
+| MSI | Message signalled interrupt |
+| NAK | Not acknowledged |
 | NVMe | Non-Volatile Memory Express (solid-state drives) |
 | OS | Operating system |
+| PCI-SIG | The group that publishes PCIe |
 | PCIe | PCI Express |
 | PCM | Pulse-code modulation (digital audio) |
 | PDU | Protocol data unit |
 | PEP | Python Enhancement Proposal |
 | PHY | Physical layer chip |
+| PID | Packet identifier (USB) |
 | PoE | Power over Ethernet |
 | PSRAM | Pseudo-static RAM (extra memory) |
 | PWM | Pulse-width modulation |
@@ -212,6 +228,7 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | SSH | Secure Shell (remote login) |
 | SSID | Service set identifier (network name) |
 | TCP | Transmission Control Protocol |
+| TLP | Transaction layer packet (PCIe) |
 | TOPS | Trillions of operations per second |
 | TWAI | Two-Wire Automotive Interface, Espressif's CAN controller |
 | UART | Universal asynchronous receiver-transmitter |
@@ -220,8 +237,10 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | UHS | Ultra High Speed (SD cards) |
 | ULP | Ultra-low-power coprocessor |
 | USB | Universal Serial Bus |
+| USB-IF | USB Implementers Forum |
 | UUID | Universally unique identifier |
 | V | Volt |
+| VBUS | USB power wire |
 | VDD, VIN | Supply voltage, voltage input |
 | VLAN | Virtual local area network |
 | WPA2, WPA3 | Wi-Fi Protected Access, versions 2 and 3 |

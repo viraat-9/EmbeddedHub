@@ -40,6 +40,8 @@ Positions follow the [official mechanical drawing](https://datasheets.raspberryp
 | [Wi-Fi](../../../protocols/wifi/README.md) | onboard 802.11ac |
 | [Bluetooth](../../../protocols/bluetooth/README.md) | onboard 5.0 |
 | [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port |
+| [USB](../../../protocols/usb/README.md) | 2 × USB 3.0, 2 × USB 2.0 |
+| [Camera (MIPI CSI-2)](../../../protocols/mipi-csi/README.md) | one two-lane connector |
 
 ## Apps
 

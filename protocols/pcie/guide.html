@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCIe from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>PCIe</h1>
+<p>PCIe (PCI Express) is the fast link inside computers that connects the processor to drives, network cards and accelerators. On single-board computers it is mostly used for NVMe solid-state drives and M.2 cards.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/pcie_link.py">examples/pcie_link.py</a></td><td>Raspberry Pi example</td></tr></table>
+<h2>Basic words</h2>
+<table><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr><tr><td>Root complex</td><td>The processor's end of the link</td></tr><tr><td>Endpoint</td><td>The card or drive at the other end</td></tr><tr><td>Switch</td><td>Splits one link into several</td></tr><tr><td>Lane</td><td>One pair of wires in each direction</td></tr><tr><td>Link</td><td>The one or more lanes between two parts</td></tr><tr><td>Packet</td><td>A block of bytes sent over the link</td></tr></table>
+<h2>Wiring</h2>
+<p>Each PCIe link joins exactly two parts, unlike a shared bus. You do not wire it with jumpers: a card goes into a slot, or a flat cable goes into a connector.</p>
+<div class="row" role="img" aria-label="Processor to NVMe drive"><div class="box">Processor</div><span>&harr; lanes</span><div class="box">NVMe drive</div></div>
+<p>Each lane has one <a href="../usb/README.md">differential pair</a> to send and one to receive, so both directions work at once. A link is named by its lane count: x1, x2, x4 and so on. A link also needs a reference clock, a reset line and power.</p>
+<h2>Generations and speeds</h2>
+<table><tr><th scope="col">Generation</th><th scope="col">Rate per lane</th><th scope="col">Usable data per lane, each direction</th></tr><tr><td>Gen 1</td><td>2.5 GT/s</td><td>about 250 MB/s</td></tr><tr><td>Gen 2</td><td>5 GT/s</td><td>about 500 MB/s</td></tr><tr><td>Gen 3</td><td>8 GT/s</td><td>about 985 MB/s</td></tr></table>
+<p>GT/s means billions of transfers per second on the wire. Gen 1 and 2 send 10 bits for every 8 bits of data. Gen 3 sends 130 for every 128. Both ends agree on the highest generation and lane count they share.</p>
+<h2>The packet</h2>
+<p>A read or write travels as a <b>transaction layer packet</b> (TLP). Three layers each add their part:</p>
+<table><tr><th scope="col">Layer</th><th scope="col">Job</th><th scope="col">Adds</th></tr><tr><td>Transaction</td><td>What to do and at which address</td><td>Header and data</td></tr><tr><td>Data link</td><td>Delivery without errors</td><td>Sequence number and checksum</td></tr><tr><td>Physical</td><td>Bits on the wires</td><td>Start and end markers</td></tr></table>
+<p>A Gen 1 or Gen 2 packet:</p>
+<div class="frame" role="img" aria-label="Frame: Start 1 byte, Sequence 2 bytes, Header 12 or 16 bytes, Data 0 to 4096 bytes, ECRC 0 or 4 bytes, LCRC 4 bytes, End 1 byte"><div><b>Start</b><small>1 byte</small></div><div><b>Sequence</b><small>2 bytes</small></div><div><b>Header</b><small>12 or 16 bytes</small></div><div><b>Data</b><small>0 to 4096 bytes</small></div><div><b>ECRC</b><small>0 or 4 bytes</small></div><div><b>LCRC</b><small>4 bytes</small></div><div><b>End</b><small>1 byte</small></div></div>
+<p>Gen 3 marks the start differently and has no end byte.</p>
+<table><tr><th scope="col">Part</th><th scope="col">Job</th></tr><tr><td>Sequence</td><td>Numbers the packets so a lost one is noticed</td></tr><tr><td>Header</td><td>Type, length, address and who is asking</td></tr><tr><td>Data</td><td>The bytes being moved</td></tr><tr><td>ECRC</td><td>Optional check carried from one end to the other</td></tr><tr><td>LCRC</td><td>Check for this one link; a bad packet is sent again</td></tr></table>
+<h3>A real example</h3>
+<p>Reading from a drive takes two packets: a read request with no data, and a <b>completion</b> that carries the data back.</p>
+<table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>Processor</td><td>Drive</td><td>Memory read request, 64 bytes</td></tr><tr><td>2</td><td>Drive</td><td>Processor</td><td>Completion with 64 bytes</td></tr></table>
+<h2>How a device is found</h2>
+<p>At start-up the processor reads each device's <b>configuration space</b>: its vendor ID, device ID, class and the amount of address space it wants. Linux then assigns addresses and loads a driver. Devices can write straight into memory (<b>DMA</b>) and signal the processor with a message called <b>MSI</b>.</p>
+<h2>Connectors</h2>
+<table><tr><th scope="col">Connector</th><th scope="col">Typical use</th></tr><tr><td>M.2 Key M</td><td>NVMe drives, up to four lanes</td></tr><tr><td>M.2 Key E</td><td>Wireless cards (these slots may also carry USB)</td></tr><tr><td>Raspberry Pi 5 flat connector</td><td>One lane, through an M.2 HAT or adapter</td></tr></table>
+<p>A card that fits a slot may still not work: check the key, length, power and driver.</p>
+<h2>Hardware you need</h2>
+<table><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Purpose</th></tr><tr><td>Raspberry Pi 5</td><td>1</td><td>Has the connector</td></tr><tr><td>M.2 HAT or adapter</td><td>1</td><td>Holds the drive</td></tr><tr><td>M.2 NVMe drive</td><td>1</td><td>The device</td></tr><tr><td>5 V / 5 A supply</td><td>1</td><td>Enough power for board and drive</td></tr></table>
+<p>Turn the power off before fitting or removing anything.</p>
+<h2>Drivers and software</h2>
+<table><tr><th scope="col">Where</th><th scope="col">What is needed</th><th scope="col">How to check</th></tr><tr><td>Raspberry Pi 5</td><td>PCIe driver is built in; <code>dtparam=pciex1</code> for hardware that is not HAT+</td><td><code>lspci</code></td></tr><tr><td>Jetson</td><td>Built into JetPack; some wireless cards need extra drivers</td><td><code>lspci -k</code></td></tr><tr><td>NVMe drive</td><td>The <code>nvme</code> driver</td><td><code>lsblk</code> shows <code>nvme0n1</code></td></tr></table>
+<p>Gen 3 on a Raspberry Pi 5 (<code>dtparam=pciex1_gen=3</code>) is not certified and may be unstable.</p>
+<h2>Try it</h2>
+<p>With a drive fitted, on the board:</p>
+<pre><code>lspci
+sudo lspci -vv | grep -E &quot;LnkCap|LnkSta&quot;
+python3 pcie_link.py</code></pre>
+<p><a href="examples/pcie_link.py">examples/pcie_link.py</a> prints each device's IDs and the speed and width its link is running at, next to the most it supports.</p>
+<h2>Common mistakes</h2>
+<ul><li>Plugging in while the power is on</li><li>A flat cable inserted the wrong way round or not latched</li><li>Expecting a four-lane drive to use four lanes on a one-lane connector</li><li>A card with the wrong M.2 key</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>About how much data can Gen 2 x1 move each second, in one direction?<details><summary>Answer</summary>
+<p>About 500 MB, before packet overhead.</p>
+</details></li></ol>
+<ol start="2"><li>Why is it less than 5 gigabits divided by 8, which is 625 MB?<details><summary>Answer</summary>
+<p>Gen 2 sends 10 bits for every 8 bits of data.</p>
+</details></li></ol>
+<ol start="3"><li>A Gen 3 x4 drive sits on a Gen 2 x1 connector. What does the script show?<details><summary>Answer</summary>
+<p>A current link of 5 GT/s x1, with a higher maximum for the drive.</p>
+</details></li></ol>
+<ol start="4"><li>How many packets carry one small memory read?<details><summary>Answer</summary>
+<p>Two transaction packets: the request and the completion.</p>
+</details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="https://pcisig.com/specifications">PCI-SIG specifications</a> (the full documents are for members)</li><li><a href="https://docs.kernel.org/PCI/index.html">Linux PCI documentation</a></li><li><a href="https://man7.org/linux/man-pages/man8/lspci.8.html"><code>lspci</code> manual</a></li></ul>
+<h2>Boards</h2>
+<table><tr><th scope="col">Board</th><th scope="col">Connector</th></tr><tr><td><a href="../../boards/jetson/nano-4gb/README.md">NVIDIA Jetson Nano 4 GB</a></td><td>M.2 Key E (J18)</td></tr><tr><td><a href="../../boards/jetson/orin-nano/README.md">NVIDIA Jetson Orin Nano Developer Kit</a></td><td>two M.2 Key M (Gen 3 x4 and x2), one M.2 Key E</td></tr><tr><td><a href="../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a></td><td>flat connector, Gen 2 x1</td></tr></table>
+<p>The Raspberry Pi 4 uses PCIe inside the board for its USB 3.0 ports but has no connector for it.</p>
+<p><i>The example has not been run on hardware.</i></p>
+</main>
+</body>
+</html>

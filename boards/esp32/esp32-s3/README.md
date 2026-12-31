@@ -21,6 +21,7 @@ A dual-core ESP32 board with native USB, Wi-Fi and Bluetooth LE.
 | [CAN](../../../protocols/can/README.md) | TWAI controller, needs a transceiver |
 | [Wi-Fi](../../../protocols/wifi/README.md) | 2.4 GHz 802.11 b/g/n |
 | [Bluetooth](../../../protocols/bluetooth/README.md) | Bluetooth 5 LE |
+| [USB](../../../protocols/usb/README.md) | Two Micro-B: bridge and native USB |
 
 ## Apps
 

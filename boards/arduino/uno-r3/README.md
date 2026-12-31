@@ -18,6 +18,7 @@ The classic 8-bit, 5 V beginner board, based on the ATmega328P.
 | [I2C](../../../protocols/i2c/README.md) | A4 (SDA), A5 (SCL) |
 | [SPI](../../../protocols/spi/README.md) | D10 (SS), D11 (MOSI), D12 (MISO), D13 (SCK) |
 | [PWM](../../../protocols/pwm/README.md) | D3, D5, D6, D9, D10, D11 |
+| [USB](../../../protocols/usb/README.md) | USB-B, device side |
 
 ## Apps
 

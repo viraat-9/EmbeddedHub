@@ -21,6 +21,7 @@ A 32-bit, 5 V board in the UNO shape, with Wi-Fi, Bluetooth and a 12×8 LED matr
 | [CAN](../../../protocols/can/README.md) | needs an external transceiver |
 | [Wi-Fi](../../../protocols/wifi/README.md) | ESP32-S3 module, 2.4 GHz |
 | [Bluetooth](../../../protocols/bluetooth/README.md) | ESP32-S3 module, Bluetooth 5 |
+| [USB](../../../protocols/usb/README.md) | USB-C |
 
 ## Apps
 

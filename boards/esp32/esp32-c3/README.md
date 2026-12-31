@@ -20,6 +20,7 @@ A small RISC-V ESP32 board with Wi-Fi and Bluetooth LE. The original part number
 | [PWM](../../../protocols/pwm/README.md) | header GPIOs |
 | [Wi-Fi](../../../protocols/wifi/README.md) | onboard |
 | [Bluetooth](../../../protocols/bluetooth/README.md) | Bluetooth 5 LE |
+| [USB](../../../protocols/usb/README.md) | Micro-USB through a bridge; native pins 18, 19 |
 
 ## Apps
 

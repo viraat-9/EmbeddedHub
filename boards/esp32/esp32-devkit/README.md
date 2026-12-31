@@ -21,6 +21,7 @@ The common starter board for the original ESP32, with Wi-Fi and Bluetooth.
 | [Wi-Fi](../../../protocols/wifi/README.md) | onboard |
 | [Bluetooth](../../../protocols/bluetooth/README.md) | onboard, Classic and LE |
 | [CAN](../../../protocols/can/README.md) | TWAI controller, needs a transceiver |
+| [USB](../../../protocols/usb/README.md) | Micro-USB through a bridge |
 
 ## Apps
 

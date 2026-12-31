@@ -19,6 +19,8 @@ A lower-cost Jetson Nano with 2 GB of memory. **End-of-life: no longer sold.** I
 | [SPI](../../../protocols/spi/README.md) | two buses on J6 |
 | [Wi-Fi](../../../protocols/wifi/README.md) | USB adapter, included in some regions |
 | [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port |
+| [USB](../../../protocols/usb/README.md) | 1 × USB 3.0, 2 × USB 2.0, Micro-USB device |
+| [Camera (MIPI CSI-2)](../../../protocols/mipi-csi/README.md) | CSI camera connector |
 
 
 

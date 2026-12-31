@@ -13,8 +13,9 @@ Protocols and interfaces that at least two boards have.
 | [Wi-Fi](wifi/README.md) | 9 |
 | [Bluetooth](bluetooth/README.md) | 6 |
 | [Ethernet](ethernet/README.md) | 5 |
-
-Camera (MIPI), PCIe and USB pages are not written yet.
+| [USB](usb/README.md) | 11 |
+| [PCIe](pcie/README.md) | 3 |
+| [Camera (MIPI CSI-2)](mipi-csi/README.md) | 5 |
 
 ## External references
 

@@ -19,6 +19,9 @@ A current-generation Jetson for edge AI: an Orin Nano module on a reference carr
 | [PWM](../../../protocols/pwm/README.md) | pins 15, 32, 33 |
 | [Wi-Fi](../../../protocols/wifi/README.md) | included M.2 Key-E module |
 | [Ethernet](../../../protocols/ethernet/README.md) | Gigabit port |
+| [USB](../../../protocols/usb/README.md) | 4 × USB 3.2 Type-A, USB-C data |
+| [PCIe](../../../protocols/pcie/README.md) | two M.2 Key M (Gen 3 x4 and x2), one M.2 Key E |
+| [Camera (MIPI CSI-2)](../../../protocols/mipi-csi/README.md) | 2 × 22-pin |
 
 ## Apps
 
