@@ -269,6 +269,7 @@ The receiver prints the source, destination, type and text. `sudo` is needed bec
 
 ## Specifications and references
 
+- [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya: an interactive site about internet protocols
 - [IEEE 802.3 working group](https://www.ieee802.org/3/)
 - [IANA list of EtherType values](https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml)
 - [RFC 791: IP](https://www.rfc-editor.org/rfc/rfc791)

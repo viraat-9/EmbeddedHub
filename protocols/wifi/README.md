@@ -121,6 +121,7 @@ The password typed this way is kept in your shell history. On an ESP32, open [ex
 
 ## Specifications and references
 
+- [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya: an interactive site about internet protocols
 - [IEEE 802.11 working group](https://www.ieee802.org/11/)
 - [Wi-Fi Alliance](https://www.wi-fi.org/)
 - [nmcli manual](https://networkmanager.dev/docs/api/latest/nmcli.html)

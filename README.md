@@ -228,6 +228,12 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 
 Part numbers (such as ATmega328P or BCM2712), pin names (such as GPIO17 or D10) and connector labels (such as J41) are names, not abbreviations. Each board's pinout explains its own labels.
 
+## References
+
+- [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya: an interactive site about internet protocols.
+
+Each protocol and board page lists its own specifications and vendor documents.
+
 ## Contributions
 
 Suggestions, corrections, hardware references and projects are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

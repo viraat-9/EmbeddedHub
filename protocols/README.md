@@ -15,3 +15,7 @@ Protocols and interfaces that at least two boards have.
 | [Ethernet](ethernet/README.md) | 5 |
 
 Camera (MIPI), PCIe and USB pages are not written yet.
+
+## External references
+
+- [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya: an interactive site about internet protocols, including IP, TCP, UDP, DHCP, DNS, SSH and WPA3.
