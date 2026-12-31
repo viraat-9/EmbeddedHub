@@ -44,7 +44,8 @@ EmbeddedHub/
 │   └── esp32/
 ├── protocols/     # shared by two or more boards
 ├── apps/          # apps shared by two or more boards
-└── templates/     # starting point for new boards, protocols and apps
+├── templates/     # starting point for new boards, protocols and apps
+└── tools/         # builds the protocol HTML guides
 ```
 
 ---
