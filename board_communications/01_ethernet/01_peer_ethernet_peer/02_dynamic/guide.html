@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer-to-peer Ethernet with dynamic IP addresses from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Peer-to-peer Ethernet with dynamic IP addresses</h1>
+<p>Two boards, one Ethernet cable, and addresses that are handed out automatically instead of typed in.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/find_peer.py">examples/find_peer.py</a></td><td>Finds the other board's address by its name</td></tr></table>
+<h2>What "dynamic" means</h2>
+<p>A <b>dynamic</b> address is given to a device when it connects, and it can be different next time. With a <a href="../01_static/README.md">static address</a> you choose it yourself.</p>
+<p>A direct cable has no router, so something else has to provide the address. There are two ways:</p>
+<table><tr><th scope="col">Way</th><th scope="col">Who provides the address</th><th scope="col">Good for</th></tr><tr><td>Link-local</td><td>Each board picks its own, starting <code>169.254</code></td><td>The same small setup on both sides</td></tr><tr><td>Shared</td><td>One board runs a small DHCP server</td><td>The other side keeps its normal settings, and can reach the internet through the first</td></tr></table>
+<p>Use one of the two, not both.</p>
+<h2>What you need</h2>
+<ul><li>Two boards with Ethernet, such as a <a href="../../../../boards/raspberry-pi/pi-4/README.md">Raspberry Pi 4</a>, <a href="../../../../boards/raspberry-pi/pi-5/README.md">Raspberry Pi 5</a> or <a href="../../../../boards/jetson/nano-4gb/README.md">Jetson</a></li><li>One ordinary Ethernet cable</li><li>A keyboard and screen, or a Wi-Fi or serial connection, to type commands</li><li>A different hostname on each board, such as <code>board-a</code> and <code>board-b</code></li></ul>
+<p>Set a hostname with <code>sudo hostnamectl set-hostname board-a</code>, then restart the board.</p>
+<h2>Way 1: link-local</h2>
+<div class="row" role="img" aria-label="board-a 169.254.x.x to board-b 169.254.y.y"><div class="box">board-a<br>169.254.x.x</div><span>&harr; Ethernet cable</span><div class="box">board-b<br>169.254.y.y</div></div>
+<p>On <b>both</b> boards (Raspberry Pi OS Bookworm or later, or Jetson):</p>
+<pre><code>sudo nmcli connection add type ethernet ifname eth0 con-name peer-link \
+  ipv4.method link-local connection.autoconnect-priority 10
+sudo nmcli connection up peer-link</code></pre>
+<p>Replace <code>eth0</code> with the name shown by <code>nmcli device status</code>.</p>
+<p>The numbers can change, so use names. Raspberry Pi OS announces each board as <code>&lt;hostname&gt;.local</code> using <b>mDNS</b>, a way of asking the whole cable "who has this name?".</p>
+<pre><code>ping -c 4 board-b.local
+ssh &lt;user&gt;@board-b.local</code></pre>
+<h2>Way 2: one board shares</h2>
+<div class="row" role="img" aria-label="board-a 10.42.0.1 DHCP server to board-b 10.42.0.x"><div class="box">board-a<br>10.42.0.1<br>DHCP server</div><span>&harr; Ethernet cable</span><div class="box">board-b<br>10.42.0.x</div></div>
+<p>On <b>board A</b> only:</p>
+<pre><code>sudo nmcli connection add type ethernet ifname eth0 con-name peer-shared \
+  ipv4.method shared connection.autoconnect-priority 10
+sudo nmcli connection up peer-shared</code></pre>
+<p>Board B needs no change if its Ethernet is set to automatic (DHCP), which is the default. Board A usually takes <code>10.42.0.1</code>. If board A also has Wi-Fi, board B can reach the internet through it.</p>
+<p><b>Do not plug a board set to shared into your home or office network.</b> It would hand out addresses there and can disrupt other devices.</p>
+<h3>How the address is handed out</h3>
+<p>DHCP uses four messages over UDP, ports 67 (server) and 68 (client):</p>
+<table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>board-b</td><td>board-a</td><td>Discover: is there a DHCP server?</td></tr><tr><td>2</td><td>board-a</td><td>board-b</td><td>Offer: you can have 10.42.0.50</td></tr><tr><td>3</td><td>board-b</td><td>board-a</td><td>Request: I will take it</td></tr><tr><td>4</td><td>board-a</td><td>board-b</td><td>Acknowledge: it is yours for a while</td></tr></table>
+<p>The "for a while" is the <b>lease</b>. The client renews it before it runs out.</p>
+<h3>Find board B's address</h3>
+<p>On board A:</p>
+<pre><code>ip neigh show dev eth0</code></pre>
+<p>It lists the addresses seen on the cable. If it is empty, <code>ping board-b.local</code> first.</p>
+<h2>Find the other board from a program</h2>
+<p><a href="examples/find_peer.py">examples/find_peer.py</a> turns a name into an address:</p>
+<pre><code>python3 find_peer.py board-b.local</code></pre>
+<p>Programs that use the name keep working when the number changes. The <a href="../01_static/guide.html">messaging programs</a> in the static guide work here too: replace the fixed address with <code>board-b.local</code>.</p>
+<h2>Using a computer as one end</h2>
+<table><tr><th scope="col">Computer</th><th scope="col">Link-local</th><th scope="col">Board shares</th></tr><tr><td>Linux desktop</td><td>Set wired IPv4 to "Link-Local Only"</td><td>Leave it on automatic</td></tr><tr><td>Windows</td><td>Leave it on automatic; it picks <code>169.254.x.x</code> after a short wait</td><td>Leave it on automatic</td></tr><tr><td>macOS</td><td>Leave it on automatic; it picks <code>169.254.x.x</code></td><td>Leave it on automatic</td></tr></table>
+<p><code>.local</code> names work on macOS and most Linux desktops, and usually on Windows 10 and 11.</p>
+<h2>Undo it</h2>
+<pre><code>sudo nmcli connection delete peer-link
+sudo nmcli connection delete peer-shared</code></pre>
+<p>Run the line for the way you used.</p>
+<h2>If it does not work</h2>
+<ul><li><b>No link lights:</b> check the cable and power.</li><li><b>The name is not found:</b> check the hostnames differ, and that <code>systemctl status avahi-daemon</code> shows it running.</li><li><b>One side has <code>169.254</code> and the other <code>10.42</code>:</b> both ways are mixed. Delete the profiles and pick one.</li><li><b>Board B gets no address:</b> check board A with <code>nmcli connection show --active</code>. Sharing needs NetworkManager's <code>dnsmasq-base</code> package.</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>You see <code>169.254.10.7</code> on a board. What does that tell you?<details><summary>Answer</summary>
+<p>It picked the address itself because no DHCP server answered.</p>
+</details></li></ol>
+<ol start="2"><li>Why use <code>board-b.local</code> instead of the number?<details><summary>Answer</summary>
+<p>The number can change, and the name stays.</p>
+</details></li></ol>
+<ol start="3"><li>Which DHCP message does the client send first?<details><summary>Answer</summary>
+<p>Discover.</p>
+</details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="https://www.rfc-editor.org/rfc/rfc2131">RFC 2131: DHCP</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3927">RFC 3927: link-local IPv4 addresses</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6762">RFC 6762: multicast DNS</a></li><li><a href="https://networkmanager.dev/docs/api/latest/settings-ipv4.html">NetworkManager IPv4 settings</a></li></ul>
+<p><i>These steps have not been tested on hardware yet.</i></p>
+</main>
+</body>
+</html>

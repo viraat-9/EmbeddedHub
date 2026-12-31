@@ -72,7 +72,7 @@ flowchart LR
 | Switch | Connects devices in one local network. It learns which address is on which socket and forwards frames there |
 | Router | Connects one network to another, such as your home to the internet |
 
-Two devices can also connect [directly with one cable](../../board_communications/01_ethernet/01_peer_ethernet_peer/01_static/README.md).
+Two devices can also connect [directly with one cable](../../board_communications/01_ethernet/01_peer_ethernet_peer/01_static/README.md), or [with automatic addresses](../../board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic/README.md).
 
 ## 4. MAC addresses
 

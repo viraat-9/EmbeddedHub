@@ -75,8 +75,8 @@ Each protocol folder has a `README.md`, a `guide.html` for the browser and code 
 | Connection | Status |
 |---|---|
 | [Ethernet, static IP](board_communications/01_ethernet/01_peer_ethernet_peer/01_static/README.md) | Written, also covers board to computer ([browser version](board_communications/01_ethernet/01_peer_ethernet_peer/01_static/guide.html)) |
-| Ethernet, dynamic IP | Planned |
-| Serial | Planned |
+| [Ethernet, dynamic IP](board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic/README.md) | Written, also covers board to computer ([browser version](board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic/guide.html)) |
+| [Serial](board_communications/01_ethernet/02_peer_serial_peer/README.md) | Written, also covers board to computer ([browser version](board_communications/01_ethernet/02_peer_serial_peer/guide.html)) |
 
 ## Status
 
@@ -189,6 +189,7 @@ The content rules and writing standards are in [CLAUDE.md](CLAUDE.md), and contr
 | LPDDR | Low-power double data rate memory |
 | MAC | Media access controller; also the hardware address |
 | Mbit/s, MB/s | Megabits per second, megabytes per second |
+| mDNS | Multicast DNS, finds `.local` names |
 | MIPI | An alliance that defines camera and display interfaces |
 | MISO, MOSI | Master in slave out, master out slave in |
 | MSI | Message signalled interrupt |

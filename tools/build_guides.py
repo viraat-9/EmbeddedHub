@@ -1,4 +1,6 @@
-"""Build protocols/*/guide.html from the README.md beside it.
+"""Build guide.html from the README.md beside it.
+
+Covers protocols/*/ and the board_communications folders listed in EXTRA.
 
 Usage: python3 tools/build_guides.py          write the HTML files
        python3 tools/build_guides.py --check  fail if any is out of date
@@ -13,6 +15,11 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+EXTRA = (
+    "board_communications/01_ethernet/01_peer_ethernet_peer/02_dynamic",
+    "board_communications/01_ethernet/02_peer_serial_peer",
+)
 
 STYLE = """:root{color-scheme:light dark;--line:#8886;--fill:#8881}
 body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
@@ -218,10 +225,12 @@ def build(readme):
 
 
 def main():
-    """Write or check every protocol guide."""
+    """Write or check every generated guide."""
     check = "--check" in sys.argv[1:]
     stale = []
-    for readme in sorted(ROOT.glob("protocols/*/README.md")):
+    readmes = sorted(ROOT.glob("protocols/*/README.md"))
+    readmes += [ROOT / folder / "README.md" for folder in EXTRA]
+    for readme in readmes:
         target = readme.with_name("guide.html")
         page = build(readme)
         if not check:

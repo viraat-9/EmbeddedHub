@@ -58,6 +58,7 @@ text-align:center;flex:1 1 auto}
 <pre><code>sudo apt install python3-serial
 python3 uart_loopback.py /dev/ttyAMA0</code></pre>
 <p><code>/dev/ttyAMA0</code> is the header UART on a Raspberry Pi 5. On a Pi 4 use <code>/dev/serial0</code>. For an Arduino, open <a href="examples/uart_echo/uart_echo.ino">examples/uart_echo/uart_echo.ino</a> and the serial monitor at 115200.</p>
+<p>To connect two boards, see the <a href="../../board_communications/01_ethernet/02_peer_serial_peer/guide.html">serial link guide</a>.</p>
 <h2>Common mistakes</h2>
 <ul><li>TX wired to TX</li><li>Different baud rates, which shows as garbled text</li><li>No shared ground</li><li>Leaving the Linux login console on the port you want to use</li></ul>
 <h2>Exercises</h2>

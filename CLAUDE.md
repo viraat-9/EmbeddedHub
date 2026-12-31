@@ -34,7 +34,7 @@ A topic with more than one file gets its own folder:
 ```
 
 - Every file is linked from the `README.md`, and `guide.html` links back to it.
-- In `protocols/`, `guide.html` is generated: edit `README.md`, then run `python3 tools/build_guides.py`. Elsewhere, change both together.
+- In `protocols/`, and in the folders listed in `EXTRA` in `tools/build_guides.py`, `guide.html` is generated: edit `README.md`, then run `python3 tools/build_guides.py`. Elsewhere, change both together.
 
 ## Standards
 

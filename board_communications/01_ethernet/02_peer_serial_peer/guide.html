@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer-to-peer serial link from the basics</title>
+<style>
+:root{color-scheme:light dark;--line:#8886;--fill:#8881}
+body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;
+padding:0 1rem}
+h2{margin-top:2.5rem;border-bottom:1px solid var(--line)}
+pre{background:var(--fill);border:1px solid var(--line);border-radius:6px;
+padding:.8rem;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:left;
+vertical-align:top}
+.row,.col{display:flex;gap:.6rem;align-items:center;justify-content:center;
+flex-wrap:wrap;margin:.6rem 0}
+.col{flex-direction:column}
+.box{border:1px solid;border-radius:8px;padding:.4rem 1rem;text-align:center}
+.frame{display:flex;flex-wrap:wrap}
+.frame div{border:1px solid var(--line);background:#2f7de133;padding:.5rem;
+text-align:center;flex:1 1 auto}
+.frame small{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Peer-to-peer serial link</h1>
+<p>Two boards joined by three wires, sending text to each other over <a href="../../../protocols/uart/README.md">UART</a>. No network or IP address is needed.</p>
+<h2>Files in this folder</h2>
+<table><tr><th scope="col">File</th><th scope="col">What it is</th></tr><tr><td><a href="README.md">README.md</a></td><td>The full explanation</td></tr><tr><td><code>guide.html</code> (this page)</td><td>The same explanation for a browser</td></tr><tr><td><a href="examples/serial_chat.py">examples/serial_chat.py</a></td><td>Two-way chat for Raspberry Pi, Jetson or a computer</td></tr><tr><td><a href="examples/esp32_echo/esp32_echo.ino">examples/esp32_echo/esp32_echo.ino</a></td><td>ESP32 as the other end</td></tr></table>
+<h2>Check the voltage first</h2>
+<p>Raspberry Pi, Jetson and ESP32 pins use <b>3.3 V</b>. An Arduino UNO or Nano uses <b>5 V</b>, which can damage them. To connect a 5 V board to a 3.3 V board, put a level shifter between them.</p>
+<h2>Wiring</h2>
+<div role="img" aria-label="Board A TX to Board B RX; Board B TX to Board A RX; Board A GND to Board B GND"><div class="row"><div class="box">Board A TX</div><span>&rarr; data</span><div class="box">Board B RX</div></div><div class="row"><div class="box">Board B TX</div><span>&rarr; data</span><div class="box">Board A RX</div></div><div class="row"><div class="box">Board A GND</div><span>&mdash; ground</span><div class="box">Board B GND</div></div></div>
+<table><tr><th scope="col">Signal</th><th scope="col">Raspberry Pi pin</th><th scope="col">Jetson Nano 4 GB pin</th><th scope="col">ESP32-DevKitC</th></tr><tr><td>TX</td><td>8 (GPIO14)</td><td>8</td><td>GPIO17</td></tr><tr><td>RX</td><td>10 (GPIO15)</td><td>10</td><td>GPIO16</td></tr><tr><td>GND</td><td>6</td><td>6</td><td>GND</td></tr></table>
+<p>On ESP32 modules with PSRAM (WROVER), GPIO16 and 17 are taken: pick two other free pins and change the sketch.</p>
+<p>TX always goes to the other board's RX. Do not join the power pins. Wire with both boards switched off.</p>
+<h2>Prepare each board</h2>
+<p><b>Raspberry Pi:</b> run <code>sudo raspi-config</code>, choose Interface Options, then Serial Port. Answer No to the login shell and Yes to the hardware, then restart. The port is <code>/dev/ttyAMA0</code> on a Pi 5 and <code>/dev/serial0</code> on a Pi 4.</p>
+<p><b>Jetson Nano:</b> the port on pins 8 and 10 is usually <code>/dev/ttyTHS1</code>. Stop the login console on it, then restart:</p>
+<pre><code>sudo systemctl disable --now nvgetty</code></pre>
+<p><b>Both:</b> install the library and allow your user to open the port, then log in again:</p>
+<pre><code>sudo apt install python3-serial
+sudo usermod -aG dialout $USER</code></pre>
+<p><b>ESP32:</b> upload <a href="examples/esp32_echo/esp32_echo.ino">examples/esp32_echo/esp32_echo.ino</a>. It sends back every line it receives.</p>
+<h2>Talk</h2>
+<p>Run <a href="examples/serial_chat.py">examples/serial_chat.py</a> on each Linux board, with that board's port:</p>
+<pre><code>python3 serial_chat.py /dev/ttyAMA0</code></pre>
+<p>Type a line and press Enter. It appears on the other board. Press Ctrl+C to stop.</p>
+<p>With an ESP32 as the other end, each line you type comes back starting with <code>echo:</code>.</p>
+<h2>How a message travels</h2>
+<p>Each character is one UART frame:</p>
+<div class="frame" role="img" aria-label="Frame: Start 1 bit, Data 8 bits, Stop 1 bit"><div><b>Start</b><small>1 bit</small></div><div><b>Data</b><small>8 bits</small></div><div><b>Stop</b><small>1 bit</small></div></div>
+<p>UART only moves bytes. It does not say where a message ends, so these programs end each message with a <b>newline</b> character.</p>
+<table><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr><tr><td>1</td><td>Board A</td><td>Board B</td><td>h, e, l, l, o</td></tr><tr><td>2</td><td>Board A</td><td>Board B</td><td>newline</td></tr><tr><td>3</td><td>Board B</td><td>Board A</td><td>echo: hello, newline</td></tr></table>
+<p>Both ends must use the same settings: here 115200 baud, 8 data bits, no parity, 1 stop bit.</p>
+<h2>Using a computer as one end</h2>
+<p>Use a USB-to-UART adapter set to <b>3.3 V</b>: adapter TX to board RX, adapter RX to board TX, and ground to ground. The port is often <code>/dev/ttyUSB0</code> on Linux, <code>/dev/cu.usbserial-*</code> on macOS and <code>COM3</code> or similar on Windows. Install the library with <code>python3 -m pip install pyserial</code>, then run the same script.</p>
+<h2>Serial or Ethernet?</h2>
+<table><tr><th scope="col"></th><th scope="col">Serial</th><th scope="col">Ethernet</th></tr><tr><td>Wires</td><td>Three jumper wires</td><td>One network cable</td></tr><tr><td>Speed at these settings</td><td>About 11 KB/s</td><td>Up to 1 Gbit/s</td></tr><tr><td>Setup</td><td>Enable the port</td><td>Set addresses</td></tr><tr><td>Good for</td><td>Commands, sensor readings, debugging</td><td>Files, video, many programs at once</td></tr></table>
+<p>Keep serial wires short.</p>
+<h2>If it does not work</h2>
+<ul><li><b>Nothing arrives:</b> check that TX goes to RX and the grounds are joined.</li><li><b>Garbled text:</b> the baud rates differ, or the ground is missing.</li><li><b>Permission denied:</b> add your user to <code>dialout</code> and log in again.</li><li><b>Odd login text appears:</b> the login console is still using the port.</li><li><b>One direction works:</b> check the wire for the other direction.</li></ul>
+<h2>Exercises</h2>
+<ol start="1"><li>About how long does a 115-byte message take at 115200 baud?<details><summary>Answer</summary>
+<p>1150 bits, so about 10 ms.</p>
+</details></li></ol>
+<ol start="2"><li>Why do the programs send a newline?<details><summary>Answer</summary>
+<p>So the receiver knows where the message ends.</p>
+</details></li></ol>
+<ol start="3"><li>Change the baud rate on one board only. What happens?<details><summary>Answer</summary>
+<p>Garbled characters or nothing, because the bit timing no longer matches.</p>
+</details></li></ol>
+<h2>Specifications and references</h2>
+<ul><li><a href="../../../protocols/uart/README.md">UART in this repository</a></li><li><a href="https://pyserial.readthedocs.io/">pySerial documentation</a></li><li><a href="https://docs.arduino.cc/language-reference/en/functions/communication/serial/">Arduino Serial</a></li></ul>
+<p><i>These steps have not been tested on hardware yet.</i></p>
+</main>
+</body>
+</html>
